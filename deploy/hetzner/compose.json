@@ -47,7 +47,8 @@
         "PORT": "8080",
         "VALIDATOR_RPC": "http://validator:8080",
         "FAUCET_KEY": "${FAUCET_KEY}",
-        "POW_SECRET": "${POW_SECRET}"
+        "POW_SECRET": "${POW_SECRET}",
+        "AIRDROP_SOL": "69420"
       }
     },
     "explorer": {

@@ -40,7 +40,7 @@ See **[RELEASE.md](RELEASE.md)** for the v-next package (Alpenglow option, Hetzn
 - Explorer: https://clawdchain.trade (also https://explorer.clawdchain.trade)
 - RPC: `https://rpc.clawdchain.trade`
 - WebSocket: `wss://rpc.clawdchain.trade`
-- Faucet: **https://faucet.clawdchain.trade** (69 CLAWD per wallet per 12h, 138 per IP per 12h, proof-of-work anti-bot)
+- Faucet: **https://faucet.clawdchain.trade** (69,420 CLAWD per wallet per 12h, 138,840 per IP per 12h, proof-of-work anti-bot)
 - Genesis hash: `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` (Alpenglow genesis, 2026-10-22; the earlier genesis was `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY`)
 - Alpenglow: https://clawdchain.trade/alpenglow · ORE mining: https://clawdchain.trade/ore
 
