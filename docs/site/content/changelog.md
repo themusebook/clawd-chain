@@ -6,6 +6,10 @@ description: Notable changes to Clawd Chain.
 
 Dates are when the change landed on the network or in the repository. Sources: `CHANGELOG.md`, `RELEASE.md`, the SDK and the live endpoints.
 
+## Upcoming · Agave 4.4.2
+
+- In-place upgrade of the validator from Agave 4.3.2 to 4.4.2, with the same genesis, ledger and shred version. `getVersion` changes to `solana-core 4.4.2`, feature-set `2681577653`. Wallets need no change. Expect a few minutes of RPC downtime during the switch. Runbook: `UPGRADE-4.4.2.md` in the repository.
+
 ## 2026-12-06 · Docs site
 
 - This documentation site (`docs/site`), served at `/docs/` on the main site and built for `docs.clawdchain.trade`.

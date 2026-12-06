@@ -4,7 +4,7 @@ Status: Phase 1 configs only. Nothing created on Fly, nothing deployed.
 ## What runs where
 | App | Fly size | Volume | ~$/mo (iad) |
 |---|---|---|---|
-| clawd-chain-validator (Agave v4.3.2 test-validator, Alpenglow at genesis + proxy.js) | performance-8x, 32 GB (16 GB preset + 16 GB x $6) | 200 GB ($30) | ~$390 |
+| clawd-chain-validator (Agave v4.4.2 test-validator, Alpenglow at genesis + proxy.js) | performance-8x, 32 GB (16 GB preset + 16 GB x $6) | 200 GB ($30) | ~$390 |
 | clawd-chain-faucet / -api / -explorer | shared-cpu-1x 512 MB each | — | ~$11 |
 | Dedicated IPv4 (optional, only for Phase 2 UDP gossip) | | | $2 |
 Cheaper start: performance-4x/16 GB (~$180 + $30 volume). Egress $0.02/GB.
@@ -25,7 +25,7 @@ Firedancer: not possible on Fly (see firedancer-hetzner/README.md).
 ## Verify
     curl -s https://clawd-chain-validator.fly.dev -XPOST -H 'content-type: application/json' \
       -d '{"jsonrpc":"2.0","id":1,"method":"getAgGenesisCert"}'
-    curl -s ... '{"method":"getVersion"}'   # expect 4.3.x
+    curl -s ... '{"method":"getVersion"}'   # expect 4.4.x
 
 ## Phase 2 (multi-validator, Firedancer joins)
 Replace solana-test-validator with solana-genesis + agave-validator (gossip 8001/udp, TPU/turbine

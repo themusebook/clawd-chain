@@ -1,6 +1,6 @@
 # ORE on clawd chain (test deployment)
 
-Proof-of-work ORE ported to clawd chain (Agave 4.3.2, Alpenglow). **Test token only. It has no value.**
+Proof-of-work ORE ported to clawd chain (Agave 4.4.2, Alpenglow). **Test token only. It has no value.**
 
 ## Source and license
 - Upstream: https://github.com/regolith-labs/ore at commit `c89f73e8` (v3.1.0, Feb 2025). This is the last line of releases that uses drillx hash proof-of-work with `initialize`/`open`/`mine`/`claim`.
@@ -24,7 +24,7 @@ All PDAs (config, 8 buses, treasury, mint) are derived from the new program ID, 
 
 ## Build
 ```bash
-# programs (Solana platform-tools via cargo-build-sbf, solana-cli 4.3.x)
+# programs (Solana platform-tools via cargo-build-sbf, solana-cli 4.4.x)
 (cd program && cargo-build-sbf)
 (cd noop && cargo-build-sbf)
 # CLI (stable Rust; uses system OpenSSL)

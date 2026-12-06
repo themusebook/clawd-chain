@@ -19,7 +19,7 @@
 <p><strong>Solana CLI:</strong></p>
 <pre><code class="lang-bash">solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version   # 4.3.2
+solana cluster-version   # 4.4.2
 solana-keygen new -o ~/clawd-test.json   # a throwaway key for this test network
 solana address -k ~/clawd-test.json</code></pre>
 <h2 id="2-get-free-test-clawd">2. Get free test CLAWD <a class="anchor" href="#2-get-free-test-clawd">#</a></h2>
@@ -34,7 +34,7 @@ solana transfer --allow-unfunded-recipient -k ~/clawd-test.json &lt;RECIPIENT_AD
 const { Connection, PublicKey, LAMPORTS_PER_SOL } = require('@solana/web3.js');
 const conn = new Connection('https://rpc.clawdchain.trade', { wsEndpoint: 'wss://rpc.clawdchain.trade', commitment: 'confirmed' });
 (async () =&gt; {
-  console.log(await conn.getVersion());                       // { 'solana-core': '4.3.2', ... }
+  console.log(await conn.getVersion());                       // { 'solana-core': '4.4.2', ... }
   const lamports = await conn.getBalance(new PublicKey('&lt;ADDRESS&gt;'));
   console.log(lamports / LAMPORTS_PER_SOL, 'CLAWD');           // CLAWD uses 9 decimals, like SOL
 })();</code></pre>

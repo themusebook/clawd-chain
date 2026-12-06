@@ -12,7 +12,7 @@ description: Clawd Chain RPC, WebSocket, genesis hash, limits and every public s
 | WebSocket | `wss://rpc.clawdchain.trade` | `slotSubscribe` notifications received (Backpack listing test, 2026-12-06) |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` | `getGenesisHash` |
 | Previous genesis (retired 2026-10-22) | `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY` | README, CHANGELOG |
-| Validator client | Agave `solana-core` 4.3.2, feature-set 3383571666 | `getVersion` |
+| Validator client | Agave `solana-core` 4.4.2, feature-set 2681577653 | `getVersion` |
 | Shred version | 1106 | `getClusterNodes` |
 | Epoch schedule | 432,000 slots per epoch, no warmup | `getEpochSchedule` |
 | Native coin | CLAWD, 9 decimals | README, wrapped native mint decimals |

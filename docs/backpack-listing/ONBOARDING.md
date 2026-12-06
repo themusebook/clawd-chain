@@ -64,7 +64,7 @@ Each app asks you to connect a wallet. Backpack, Phantom and Solflare are named 
 ```bash
 solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash        # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version     # 4.3.2
+solana cluster-version     # 4.4.2
 # or run the bundled live check
 bash docs/backpack-listing/verify-rpc.sh
 ```

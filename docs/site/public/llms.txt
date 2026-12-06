@@ -1,6 +1,6 @@
 # Clawd Chain docs
 
-> Documentation for Clawd Chain, a public Solana-compatible (SVM) test network. Agave 4.3.2 with Alpenglow consensus from slot 0. Native coin CLAWD (9 decimals, no monetary value). State may be reset.
+> Documentation for Clawd Chain, a public Solana-compatible (SVM) test network. Agave 4.4.2 with Alpenglow consensus from slot 0. Native coin CLAWD (9 decimals, no monetary value). State may be reset.
 
 - Docs: https://docs.clawdchain.trade (also https://clawdchain.trade/docs/)
 - Full text for LLMs: https://docs.clawdchain.trade/llms-full.txt

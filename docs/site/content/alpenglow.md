@@ -1,10 +1,10 @@
 ---
 title: Alpenglow consensus
-description: Clawd Chain runs Agave 4.3.2 with Alpenglow (SIMD-0326) active from slot 0.
+description: Clawd Chain runs Agave 4.4.2 with Alpenglow (SIMD-0326) active from slot 0.
 ---
 # Alpenglow consensus
 
-On **2026-10-22** Clawd Chain moved to **Agave 4.3.2** with **Alpenglow** consensus active from epoch 0 on a new genesis, `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. Live counters: https://clawdchain.trade/alpenglow.
+On **2026-10-22** Clawd Chain moved to **Agave 4.3.2** with **Alpenglow** consensus active from epoch 0 on a new genesis, `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. The validator was later upgraded in place to Agave 4.4.2 on the same genesis and ledger (see `UPGRADE-4.4.2.md`). Live counters: https://clawdchain.trade/alpenglow.
 
 ## What Alpenglow is
 
@@ -20,7 +20,7 @@ The design aims for much faster, deterministic finality than TowerBFT. Clawd Cha
 | | |
 |---|---|
 | Feature gate | `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS`, active from slot 0 (feature account read live) |
-| Validator | Agave 4.3.2, started as `solana-test-validator --alpenglow` (see `deploy/alpenglow/`) |
+| Validator | Agave 4.4.2, started as `solana-test-validator --alpenglow` (see `deploy/alpenglow/`) |
 | Also active from slot 0 | Transaction v1 (SIMD-0385, 4,096-byte transactions), per the SDK README (read 2026-12-04) |
 | Programs | Reloaded into the new genesis at the **same addresses** with the same upgrade authorities |
 | Votes | Not on-chain transactions, so "user TPS" on https://clawdchain.trade/network counts only real transactions |
