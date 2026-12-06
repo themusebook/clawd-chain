@@ -8,9 +8,9 @@ const RPC = process.env.VALIDATOR_RPC || 'http://95.216.154.157:8080';
 const FAUCET_KEY = process.env.FAUCET_KEY || '';
 const SECRET = process.env.POW_SECRET || crypto.randomBytes(32).toString('hex');
 const EXPLORER = process.env.EXPLORER_URL || 'https://clawdchain.trade';
-// Defaults: 69,420 CLAWD per claim, 1 claim per wallet per rolling 12h window. Env can override.
-// IP cap defaults to AMOUNT * 2 = 138,840 = 2 pours per IP per window.
-const AMOUNT = +process.env.AIRDROP_SOL || 69420;
+// Defaults: 6,942 CLAWD per claim, 1 claim per wallet per rolling 12h window. Env can override.
+// IP cap defaults to AMOUNT * 2 = 13,884 = 2 pours per IP per window.
+const AMOUNT = +process.env.AIRDROP_SOL || 6942;
 const CLAIMS = +process.env.CLAIMS_PER_WINDOW || +process.env.CLAIMS_PER_DAY || 1;
 const WINDOW_H = +process.env.CLAIM_WINDOW_HOURS || 12, WINDOW = WINDOW_H * 3_600_000;
 const WALLET_CAP = AMOUNT * CLAIMS, IP_CAP = +process.env.IP_CAP_SOL || AMOUNT * 2;

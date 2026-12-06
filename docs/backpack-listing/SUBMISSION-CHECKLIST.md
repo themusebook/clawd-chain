@@ -13,11 +13,12 @@ Nothing has been submitted. This is what the owner needs to do, in order.
 
 ## Before you submit (owner decisions)
 
-- [ ] Decide the faucet amount (6,942 live vs 69 vs 69,420) and make the repo, MCP and pages agree.
-- [ ] Decide whether `https://clawdchain.trade/docs` should exist (it 404s today) and fix the stale OpenAPI text (says Agave 2.2.20).
+- [x] Faucet amount: live is 6,942; the repo, README, API/MCP text and pages now say 6,942 (redeploy `api/`, `faucet/` and `explorer/` for the live MCP and pages to match).
+- [ ] `https://clawdchain.trade/docs` still 404s; link https://clawdchain.trade/sdk instead. The OpenAPI text is fixed in the repo (live after redeploy of `api/`).
 - [ ] Add and confirm public community links (Discord/Telegram/support email) or leave them out. Confirm `@clawddevs` as the X account.
-- [ ] Confirm what "our own Anchor layer" is, and whether Molt (private repo) may be mentioned publicly. This package mentions Molt only as not live.
-- [ ] Confirm the public wording "one of the first to run Alpenglow".
+- [ ] The Anchor layer is described only as "in development"; add details when you want them public.
+- [x] No "one of the first to run Alpenglow" claim: Alpenglow went live on Solana mainnet on 2026-10-21, a day before this chain's genesis.
+- [x] Contact for the form: Cheshireterminal@gmail.com (confirmed by the owner).
 - [ ] Merge this PR so the logo and metadata raw URLs resolve, then switch `logoURI` in `token/clawd.token.json` and `image` in `token/clawd.offchain-metadata.json` to the PNG raw URL (Backpack renders raster images more reliably than SVG; this is a general practice, not a Backpack requirement).
 - [ ] Re-run `bash docs/backpack-listing/verify-rpc.sh` right before submitting; the genesis hash must still match.
 - [ ] Optionally test in a real Backpack install (extension + mobile): custom RPC accepts the URL, balance appears after a faucet claim, a send confirms, the native coin label. Record screenshots.

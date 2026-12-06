@@ -1,0 +1,11 @@
+{
+  "name": "Clawd",
+  "symbol": "CLAWD",
+  "description": "Native test coin of Clawd Chain, a public SVM test network running Alpenglow. No monetary value.",
+  "image": "https://clawdchain.trade/logo.svg",
+  "external_url": "https://clawdchain.trade",
+  "properties": {
+    "category": "image",
+    "files": [{ "uri": "https://clawdchain.trade/logo.svg", "type": "image/svg+xml" }]
+  }
+}

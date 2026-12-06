@@ -105,7 +105,7 @@ Copy `/root/backup` off-host (encrypted) before touching anything. Record curren
 
 ## 8. Post-deploy smoke tests
 - [ ] `getHealth`, `getVersion` (4.3.x for Alpenglow), `getGenesisHash`, slot advancing; Alpenglow: `getAgGenesisCert`.
-- [ ] Faucet claim end-to-end at https://faucet.clawdchain.trade (PoW + 69 CLAWD).
+- [ ] Faucet claim end-to-end at https://faucet.clawdchain.trade (PoW + 6,942 CLAWD).
 - [ ] `node /workspace/perctest/flow.js` — open account, deposit, long, close, stake, unstake (10-slot cooldown) on the live market.
 - [ ] Explorer home, a tx page, an address page; API `/health`; payments `/supported`; percolator `/` 200.
 - [ ] price-keeper `prices.json` fresh (<30 s) and not `stale`.

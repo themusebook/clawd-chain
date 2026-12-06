@@ -1,0 +1,110 @@
+{
+  "$comment": "Machine-readable Clawd Chain network facts for the Backpack Wallet listing package. Every value was read from the repo or the live endpoints on 2026-12-06. Fields marked to_verify have no confirmed value.",
+  "name": "Clawd Chain",
+  "shortName": "clawd",
+  "type": "SVM (Solana Virtual Machine) public test network",
+  "nature": "test / developer network, single validator, CLAWD has no monetary value, state may be reset",
+  "consensus": "Alpenglow (SIMD-0326), feature A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS active from slot 0",
+  "validatorClient": {
+    "name": "Agave",
+    "version": "4.3.2",
+    "featureSet": 3383571666,
+    "shredVersion": 1106
+  },
+  "genesisHash": "BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP",
+  "genesisDate": "2026-10-22",
+  "previousGenesisHash": "7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY",
+  "caip2": {
+    "value": "solana:BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5",
+    "note": "Derived by the Solana CAIP-2 convention (first 32 characters of the genesis hash). Not registered anywhere."
+  },
+  "rpc": {
+    "http": "https://rpc.clawdchain.trade",
+    "ws": "wss://rpc.clawdchain.trade",
+    "rateLimit": "about 40 requests / 10 s per IP, batches max 10, 5 concurrent WebSockets per IP",
+    "disabledMethods": [
+      "getProgramAccounts",
+      "getLargestAccounts",
+      "requestAirdrop"
+    ],
+    "cors": "access-control-allow-origin: *"
+  },
+  "nativeToken": {
+    "name": "Clawd",
+    "symbol": "CLAWD",
+    "decimals": 9,
+    "baseUnit": "lamport (1 CLAWD = 1,000,000,000 lamports)",
+    "monetaryValue": "none",
+    "liveTotalSupplyCLAWD": 506613130.3855806
+  },
+  "wrappedNativeMint": "So11111111111111111111111111111111111111112",
+  "explorer": {
+    "base": "https://explorer.clawdchain.trade",
+    "alias": "https://clawdchain.trade/explorer",
+    "tx": "https://explorer.clawdchain.trade/tx/{signature}",
+    "address": "https://explorer.clawdchain.trade/address/{address}",
+    "block": "https://explorer.clawdchain.trade/block/{slot}"
+  },
+  "faucet": {
+    "url": "https://faucet.clawdchain.trade",
+    "amountPerClaim": "6,942 CLAWD per wallet per 12 h (live faucet page and faucet balance endpoint on 2026-12-06)",
+    "ipCap": "13,884 CLAWD per IP per 12 h (live faucet page)",
+    "antiBot": "20-bit proof of work, solved in the browser",
+    "note": "Repo, README, API/MCP text and pages were aligned to 6,942 on 2026-12-06; the live MCP faucet_info and explorer pages show it after the next deploy."
+  },
+  "api": {
+    "docs": "https://api.clawdchain.trade",
+    "openapi": "https://api.clawdchain.trade/openapi.json",
+    "mcp": "https://mcp.clawdchain.trade/mcp",
+    "llms": "https://clawdchain.trade/llms.txt"
+  },
+  "website": "https://clawdchain.trade",
+  "source": "https://github.com/Solizardking/clawd-chain",
+  "sdk": "https://github.com/Solizardking/clawd-chain-sdk",
+  "walletExtension": {
+    "name": "Clawd Chain Wallet",
+    "source": "https://github.com/Solizardking/clawd-chain-wallet",
+    "release": "https://github.com/Solizardking/clawd-chain-wallet/releases/tag/v1.0.0"
+  },
+  "programs": {
+    "metaplexCore": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+    "coreCandyMachine": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
+    "coreCandyGuard": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
+    "tokenMetadata": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+    "splToken": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "token2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "agentIdentity": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
+    "agentTools": "TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S",
+    "genesis": "GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B",
+    "pqKeyRegistry": "ArWFpGyeMPSno5dVwcYoHoCuSR2qA8RMHn845AADPWvD",
+    "ore": "2QHkgHHPxFUak2MC16QvB6zh7aeKQn1ehEn1sEsTaaCP",
+    "shield": "2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH"
+  },
+  "postQuantum": {
+    "registry": "clawd-pq-key-registry-program, live on Clawd Chain since 2026-12-04, experimental, unaudited, commitments only (no on-chain PQ signature verification), no Solana mainnet/devnet/testnet deployment",
+    "schemes": [
+      "FN-DSA-512 / Falcon-512 (0x0001)",
+      "SLH-DSA-SHA2-128s (0x0010)",
+      "SLH-DSA-SHAKE-128s (0x0011)",
+      "ML-DSA-44 (0x0020)"
+    ]
+  },
+  "anchorLayer": "in development; no details published",
+  "brand": {
+    "mascot": "Clawd",
+    "icon": "logos/clawd-chain-icon-512.png",
+    "colors": [
+      "#ff3b5c",
+      "#ff8a3d",
+      "#07060d",
+      "#2ef2ff"
+    ]
+  },
+  "socials": {
+    "x": "https://x.com/clawddevs (from the owner's profile; not linked from the site)",
+    "discord": "to_verify",
+    "telegram": "to_verify",
+    "supportEmail": "to_verify",
+    "featureRequests": "https://request.clawdchain.trade"
+  }
+}

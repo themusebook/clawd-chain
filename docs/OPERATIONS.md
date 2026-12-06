@@ -1,7 +1,7 @@
 # clawd chain
 
 A public, standalone SVM (Solana-compatible) chain for the clawd ecosystem. Native token label: **CLAWD**.
-It runs a single Agave `solana-test-validator` (v2.2.20) on Railway behind a small Node gateway (`proxy.js`) that serves HTTP RPC and WebSocket on one HTTPS domain.
+It runs a single Agave `solana-test-validator` (v4.3.2, Alpenglow) on a dedicated Hetzner host behind a small Node gateway (`proxy.js`) that serves HTTP RPC and WebSocket on one HTTPS domain.
 Metaplex Core, Core Candy Machine, Core Candy Guard, Agent Identity, Agent Tools, Genesis, and Token Metadata are preloaded (cloned from mainnet at genesis). SPL Token and Token-2022 are built into the validator. Wrapped SOL is cloned so an agent can bind one mint.
 
 > Test/dev-grade network: one validator, no bridge, tokens have no monetary value. State may be reset.

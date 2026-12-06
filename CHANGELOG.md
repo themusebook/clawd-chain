@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-06 · docs alignment
+- Faucet figure aligned to the live value: **6,942 CLAWD per wallet per 12 h, 13,884 per IP** (README, API `faucet_info`, OpenAPI, explorer pages, `faucet/server.js` default, Hetzner compose). Earlier entries below keep the numbers that were true when written.
+- OpenAPI intro now says Agave 4.3.2 with Alpenglow (was 2.2.20). The live API shows this after the next deploy of `api/`.
+- Added `docs/backpack-listing/` (Backpack Wallet onboarding and listing package).
+
 ## 2026-10-23 · release/ore-alpenglow
 
 ### Chain: Alpenglow
