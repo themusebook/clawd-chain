@@ -4,7 +4,7 @@ Pulumi + [SVMKit](https://github.com/abklabs/svmkit) stack that reproduces clawd
 
 | Stack | What it builds |
 |---|---|
-| `single` | Today's chain: one Hetzner host, Agave 4.3.2, `--alpenglow` at genesis, faucet, firewall, tuner |
+| `single` | Today's chain: one Hetzner host, Agave 4.4.2, `--alpenglow` at genesis, faucet, firewall, tuner |
 | `multi` | Multi-node genesis design: N bootstrap validators with equal stake in one genesis, plus an optional Firedancer joiner |
 
 ```bash

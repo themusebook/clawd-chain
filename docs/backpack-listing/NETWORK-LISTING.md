@@ -9,7 +9,7 @@ Facts below were read from this repo, from [clawd-chain-sdk](https://github.com/
 
 ## 1. One-line pitch
 
-Clawd Chain is a public SVM test network that runs Agave 4.3.2 with Alpenglow consensus (active from epoch 0), with a post-quantum key registry live on the network, a Rust SDK, a launchpad, perps, private-transfer and payment test apps, and tooling for agents.
+Clawd Chain is a public SVM test network that runs Agave 4.4.2 with Alpenglow consensus (active from epoch 0), with a post-quantum key registry live on the network, a Rust SDK, a launchpad, perps, private-transfer and payment test apps, and tooling for agents.
 
 ## 2. Project goals
 
@@ -25,7 +25,7 @@ Mission from the repo: **Educate · Onboard · Entertain.** A real chain, with r
 | Genesis time | 2026-10-22 23:50:58 UTC | live `getBlockTime(0)` = 1792713058 |
 | Previous genesis (retired) | `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY` | README / CHANGELOG |
 | Cluster id (CAIP-2 style) | `solana:BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5` | derived from the genesis hash; **not registered anywhere** |
-| Validator client | Agave 4.3.2, feature-set 3383571666, shred version 1106 | live `getVersion`, `getClusterNodes` |
+| Validator client | Agave 4.4.2, feature-set 2681577653, shred version 1106 | live `getVersion`, `getClusterNodes` |
 | Consensus | Alpenglow (SIMD-0326); feature `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS` activated at slot 0 | live feature account read |
 | HTTP RPC | `https://rpc.clawdchain.trade` | live, `getHealth` = ok |
 | WebSocket | `wss://rpc.clawdchain.trade` | live `slotSubscribe` notifications received |
@@ -62,7 +62,7 @@ Mission from the repo: **Educate · Onboard · Entertain.** A real chain, with r
 
 ## 4. Consensus and validator stack
 
-- **Alpenglow.** On 2026-10-22 the chain moved to Agave 4.3.2 with Alpenglow (SIMD-0326) active from epoch 0 on a new genesis. Programs were reloaded at the same addresses with the same upgrade authorities. Alpenglow replaces TowerBFT with Votor: validators exchange votes directly and finalise a block in one or two voting rounds, and vote transactions no longer appear in blocks. **Rotor** (block propagation, replacing Turbine) is a separate, unscheduled upgrade per the Solana Foundation, so it is not described as running here. Alpenglow activated on Solana devnet on 2026-09-25 and on mainnet at epoch 1064 on 2026-10-21 (about 13:36 UTC), before this chain's genesis ([solana.com/upgrades/alpenglow](https://solana.com/upgrades/alpenglow), checked 2026-12-06), so this listing does not claim to be first. Live finality counters: https://clawdchain.trade/alpenglow.
+- **Alpenglow.** On 2026-10-22 the chain moved to Agave 4.3.2 with Alpenglow (SIMD-0326) active from epoch 0 on a new genesis, and was later upgraded in place to Agave 4.4.2 on the same genesis. Programs were reloaded at the same addresses with the same upgrade authorities. Alpenglow replaces TowerBFT with Votor: validators exchange votes directly and finalise a block in one or two voting rounds, and vote transactions no longer appear in blocks. **Rotor** (block propagation, replacing Turbine) is a separate, unscheduled upgrade per the Solana Foundation, so it is not described as running here. Alpenglow activated on Solana devnet on 2026-09-25 and on mainnet at epoch 1064 on 2026-10-21 (about 13:36 UTC), before this chain's genesis ([solana.com/upgrades/alpenglow](https://solana.com/upgrades/alpenglow), checked 2026-12-06), so this listing does not claim to be first. Live finality counters: https://clawdchain.trade/alpenglow.
 - **Tooling lineage.** The README tells the SVM-fork story with [SVMKit](https://github.com/abklabs/svmkit) (ABK Labs). Pulumi stacks for single and multi validator clusters are in `deploy/svmkit` (CHANGELOG 2026-10-23: nothing had been provisioned yet). The Rust SDK, [clawd-chain-sdk](https://github.com/Solizardking/clawd-chain-sdk), is built on Anza's `solana-sdk` (fork of commit `916c242f`, upstream crates unmodified). **Naming caution:** "SVM Kit" is ABK Labs' toolchain and Agave is Anza's validator client. Public copy should not say "Anza SVM Kit".
 - **Firedancer** is on the roadmap, to run alongside Agave when its Alpenglow support is ready ([FIREDANCER.md](../../FIREDANCER.md)).
 - **Single validator.** One identity (`G8n4ULCi7maxGKK6PR5QJ3MzTbhWwPRf4J4cAZkg2HHR`); a second host is planned, not running.
@@ -84,7 +84,7 @@ Repository: https://github.com/Solizardking/clawd-chain-sdk (public, Apache-2.0,
 
 | Crate | Version | What it does | Status |
 |---|---|---|---|
-| `clawd-chain-cluster` | 0.1.0 | Cluster constants: genesis hash, shred version 1106, feature set 3383571666, validator software string, gossip entrypoint, bootstrap validator keys, public endpoints, faucet constants (payout 6,942 CLAWD, per-IP cap, 20-bit PoW, 12 h cooldown), explorer URL helpers, exact CLAWD ⇄ lamport parsing and formatting (`parse_clawd`, `format_clawd`) | Stable data, no network access |
+| `clawd-chain-cluster` | 0.1.0 | Cluster constants: genesis hash, shred version 1106, feature set 2681577653, validator software string, gossip entrypoint, bootstrap validator keys, public endpoints, faucet constants (payout 6,942 CLAWD, per-IP cap, 20-bit PoW, 12 h cooldown), explorer URL helpers, exact CLAWD ⇄ lamport parsing and formatting (`parse_clawd`, `format_clawd`) | Stable data, no network access |
 | `clawd-pq-key-registry-interface` | 0.1.0 | Registry wire format: scheme ids, SHA-256 Merkle commitment bound to the Ed25519 authority, inclusion proofs, `Register`/`Replace`/`Remove` instructions, 120-byte record, PDA, reference processor | Experimental. Program id `ArWFpGyeMPSno5dVwcYoHoCuSR2qA8RMHn845AADPWvD` |
 | `clawd-pq-key-registry-program` | 0.1.0 | The registry as an ordinary upgradeable SBF program (no validator fork); stores commitments only; LiteSVM tests | **Live on Clawd Chain**, experimental, unaudited |
 | `clawd-pq-signatures` | 0.1.0 | `PqSigner` trait, `verify()`, HKDF-SHA512 key derivation from an Ed25519 seed. Features: `slh-dsa` (default), `falcon` (Falcon-512), `ml-dsa` (ML-DSA-44), `all-schemes` | Experimental, unaudited |
@@ -185,4 +185,4 @@ Resolved on 2026-12-06 in this change: genesis time verified from `getBlockTime(
 7. Public deployment of the Faremeter gate, current SVM Kit deployment status, and the official bot's current status (table in section 8).
 8. Hosting detail: the README says the validator is on a dedicated Hetzner host; older text says the API runs on Railway. Do not state a Railway dependency until confirmed.
 9. The SDK's `clawd-*` crates were resolved by cargo but not built in this environment.
-10. The Dockerfile `ARG AGAVE_VERSION` at the repo root still says v2.2.20 (the Alpenglow image in `deploy/alpenglow/` uses v4.3.2 release binaries). It is a build setting, so it was left alone.
+10. The Dockerfile `ARG AGAVE_VERSION` at the repo root said v2.2.20 until the 4.4.2 upgrade PR; both it and the Alpenglow image in `deploy/alpenglow/` now use v4.4.2 release binaries.

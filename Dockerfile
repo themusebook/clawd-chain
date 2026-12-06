@@ -2,7 +2,7 @@
 # Candy Guard, Agent Identity, Agent Tools, Genesis, Token Metadata, wrapped SOL)
 # and the public RPC gateway in proxy.js. The x402 facilitator is a separate Node process.
 FROM debian:bookworm-slim
-ARG AGAVE_VERSION=v2.2.20
+ARG AGAVE_VERSION=v4.4.2
 RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certificates bzip2 nodejs && rm -rf /var/lib/apt/lists/* \
  && curl -sSfL https://github.com/anza-xyz/agave/releases/download/${AGAVE_VERSION}/solana-release-x86_64-unknown-linux-gnu.tar.bz2 | tar -xj -C /opt \
  && ln -s /opt/solana-release/bin/* /usr/local/bin/

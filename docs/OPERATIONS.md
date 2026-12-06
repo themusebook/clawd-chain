@@ -1,7 +1,7 @@
 # clawd chain
 
 A public, standalone SVM (Solana-compatible) chain for the clawd ecosystem. Native token label: **CLAWD**.
-It runs a single Agave `solana-test-validator` (v4.3.2, Alpenglow) on a dedicated Hetzner host behind a small Node gateway (`proxy.js`) that serves HTTP RPC and WebSocket on one HTTPS domain.
+It runs a single Agave `solana-test-validator` (v4.4.2, Alpenglow) on a dedicated Hetzner host behind a small Node gateway (`proxy.js`) that serves HTTP RPC and WebSocket on one HTTPS domain.
 Metaplex Core, Core Candy Machine, Core Candy Guard, Agent Identity, Agent Tools, Genesis, and Token Metadata are preloaded (cloned from mainnet at genesis). SPL Token and Token-2022 are built into the validator. Wrapped SOL is cloned so an agent can bind one mint.
 
 > Test/dev-grade network: one validator, no bridge, tokens have no monetary value. State may be reset.
@@ -15,7 +15,7 @@ The animated README is a page on the explorer, not a separate site. Open `/readm
 Load the extension unpacked from `extension/` at `chrome://extensions` (Developer mode, Load unpacked). The public release is [Solizardking/clawd-chain-wallet](https://github.com/Solizardking/clawd-chain-wallet).
 
 ## Next release
-See **[RELEASE.md](RELEASE.md)** for the v-next package: Alpenglow (Agave 4.3.2) option, Hetzner/Fly deploy configs, Percolator + price keeper services, and the pre-deploy checklist.
+See **[RELEASE.md](RELEASE.md)** for the v-next package: Alpenglow (Agave 4.4.2) option, Hetzner/Fly deploy configs, Percolator + price keeper services, and the pre-deploy checklist.
 
 ## Endpoints
 - RPC: `https://rpc.clawdchain.trade`
@@ -101,7 +101,7 @@ To reset the chain, set the `LEDGER_RESET_TOKEN` variable on clawd-validator to 
 
 Host `ubuntu-24gb-hel1-1` in Helsinki DC Park 1. Public IPv4 `95.216.154.157`. IPv6 network `2a01:4f9:c015:fe8f::/64` (a prefix, not a bind address). The host address on that network is `2a01:4f9:c015:fe8f::1`. The stack definition is `deploy/hetzner/compose.json`.
 
-The validator image publishes the gateway on port 8080 and keeps the ledger in the named volume `clawd-ledger` mounted at `/data` (`/data/ledger` inside the container). Faucet (`9900`), explorer (`9901`), and API (`9902`) set `VALIDATOR_RPC` to `http://validator:8080`, the gateway on that container. The x402 payments facilitator (`9903`) sets `CLAWD_RPC` to that same gateway. When those variables are unset, faucet, explorer, and the shield deploy script fall back to `http://95.216.154.157:8080`. They do not use the Railway validator URLs. The Alpenglow overlay binds the validator to `95.216.154.157` on the host network and advertises gossip `95.216.154.157:8000`. A non-voting Agave 4.3.2 node joins with `--alpenglow --entrypoint 95.216.154.157:8000 --expected-genesis-hash BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. On the host, run `bash deploy/hetzner/open-gossip.sh`, then recreate only the validator with the existing compose files. Do not change `LEDGER_RESET_TOKEN`. The public gateway still rate-limits. The gateway still rate-limits and still blocks `getProgramAccounts`, `getLargestAccounts`, and `requestAirdrop`. The faucet sends the same `FAUCET_KEY` the gateway expects, so its airdrop can pass those limits. The explorer serves the public mint page at `/mint/` and the mint script at `/mint/mint.js`.
+The validator image publishes the gateway on port 8080 and keeps the ledger in the named volume `clawd-ledger` mounted at `/data` (`/data/ledger` inside the container). Faucet (`9900`), explorer (`9901`), and API (`9902`) set `VALIDATOR_RPC` to `http://validator:8080`, the gateway on that container. The x402 payments facilitator (`9903`) sets `CLAWD_RPC` to that same gateway. When those variables are unset, faucet, explorer, and the shield deploy script fall back to `http://95.216.154.157:8080`. They do not use the Railway validator URLs. The Alpenglow overlay binds the validator to `95.216.154.157` on the host network and advertises gossip `95.216.154.157:8000`. A non-voting Agave 4.4.2 node joins with `--alpenglow --entrypoint 95.216.154.157:8000 --expected-genesis-hash BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. On the host, run `bash deploy/hetzner/open-gossip.sh`, then recreate only the validator with the existing compose files. Do not change `LEDGER_RESET_TOKEN`. The public gateway still rate-limits. The gateway still rate-limits and still blocks `getProgramAccounts`, `getLargestAccounts`, and `requestAirdrop`. The faucet sends the same `FAUCET_KEY` the gateway expects, so its airdrop can pass those limits. The explorer serves the public mint page at `/mint/` and the mint script at `/mint/mint.js`.
 
 `FAUCET_KEY` and `POW_SECRET` are read from the environment at start. Leave `SUPERMEMORY_API_KEY` unset unless you want the chain brain. When that key is set, only the validator container receives it, and the brain's search port stays off the public port list. Do not commit any of the three.
 

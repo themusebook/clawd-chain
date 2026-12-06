@@ -18,7 +18,7 @@ Five minutes from nothing to a confirmed transaction on Clawd Chain.
 ```bash
 solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version   # 4.3.2
+solana cluster-version   # 4.4.2
 solana-keygen new -o ~/clawd-test.json   # a throwaway key for this test network
 solana address -k ~/clawd-test.json
 ```
@@ -45,7 +45,7 @@ Open the signature in the explorer: `https://explorer.clawdchain.trade/tx/<signa
 const { Connection, PublicKey, LAMPORTS_PER_SOL } = require('@solana/web3.js');
 const conn = new Connection('https://rpc.clawdchain.trade', { wsEndpoint: 'wss://rpc.clawdchain.trade', commitment: 'confirmed' });
 (async () => {
-  console.log(await conn.getVersion());                       // { 'solana-core': '4.3.2', ... }
+  console.log(await conn.getVersion());                       // { 'solana-core': '4.4.2', ... }
   const lamports = await conn.getBalance(new PublicKey('<ADDRESS>'));
   console.log(lamports / LAMPORTS_PER_SOL, 'CLAWD');           // CLAWD uses 9 decimals, like SOL
 })();

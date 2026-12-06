@@ -1,5 +1,5 @@
 // clawd chain as code (SVMKit + Pulumi).
-//  mode=single : one Hetzner box, Agave 4.3.2 with --alpenglow at genesis (matches live chain).
+//  mode=single : one Hetzner box, Agave 4.4.2 with --alpenglow at genesis (matches live chain).
 //  mode=multi  : N Agave validators from one solana-genesis with N bootstrap validators (stake split
 //                evenly), optional Firedancer joiner. Votor needs >=60% stake for the slow path and
 //                >=80% for the fast path, so no single node should hold more than 20% at steady state.
@@ -10,7 +10,7 @@ import * as svmkit from "@svmkit/pulumi-svmkit";
 const cfg = new pulumi.Config("clawd");
 const remote = new pulumi.Config("remote");
 const mode = cfg.get("mode") ?? "single";
-const version = cfg.get("agaveVersion") ?? "4.3.2";
+const version = cfg.get("agaveVersion") ?? "4.4.2";
 const hosts = cfg.requireObject<string[]>("hosts");
 const fdHost = cfg.get("firedancerHost");
 const user = remote.get("user") ?? "root";

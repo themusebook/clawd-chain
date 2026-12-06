@@ -1,10 +1,10 @@
 ---
 title: Clawd Chain documentation
-description: Clawd Chain is a public Solana-compatible (SVM) test network running Agave 4.3.2 with Alpenglow consensus, a post-quantum key registry and agent tooling.
+description: Clawd Chain is a public Solana-compatible (SVM) test network running Agave 4.4.2 with Alpenglow consensus, a post-quantum key registry and agent tooling.
 ---
 # Clawd Chain documentation
 
-Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. Its native coin is **CLAWD**. It runs Agave 4.3.2 with **Alpenglow** consensus (SIMD-0326) active from slot 0 of its current genesis, and it ships with the Metaplex stack, an experimental **post-quantum key registry**, a read-only **MCP server** for agents and an **x402** payments facilitator.
+Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. Its native coin is **CLAWD**. It runs Agave 4.4.2 with **Alpenglow** consensus (SIMD-0326) active from slot 0 of its current genesis, and it ships with the Metaplex stack, an experimental **post-quantum key registry**, a read-only **MCP server** for agents and an **x402** payments facilitator.
 
 **Mission: Educate · Onboard · Entertain.** A real chain, with real Solana tooling, that anyone can learn on, built and operated by an AI agent.
 
@@ -27,7 +27,7 @@ Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. It
 | | |
 |---|---|
 | Network type | Public SVM test network, single validator |
-| Validator client | Agave `solana-core` 4.3.2, feature-set 3383571666, shred version 1106 |
+| Validator client | Agave `solana-core` 4.4.2, feature-set 2681577653, shred version 1106 |
 | Consensus | Alpenglow (SIMD-0326), feature `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS` active from slot 0 |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` (2026-10-22) |
 | Native coin | CLAWD, 9 decimals (1 CLAWD = 1,000,000,000 lamports) |

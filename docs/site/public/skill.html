@@ -18,12 +18,12 @@
 <h2 id="contents">Contents <a class="anchor" href="#contents">#</a></h2>
 <pre><code class="lang-markdown">---
 name: clawd-chain
-description: &quot;Use when an agent needs to read, build on, or onboard users to Clawd Chain, a public Solana-compatible (SVM) test network running Agave 4.3.2 with Alpenglow consensus. Covers RPC/WebSocket endpoints, the faucet, wallets (Backpack custom RPC, Clawd Chain Wallet), the read-only MCP server, the REST/OpenAPI surface, x402 payments, programs on chain and the experimental post-quantum key registry.&quot;
+description: &quot;Use when an agent needs to read, build on, or onboard users to Clawd Chain, a public Solana-compatible (SVM) test network running Agave 4.4.2 with Alpenglow consensus. Covers RPC/WebSocket endpoints, the faucet, wallets (Backpack custom RPC, Clawd Chain Wallet), the read-only MCP server, the REST/OpenAPI surface, x402 payments, programs on chain and the experimental post-quantum key registry.&quot;
 ---
 
 # Clawd Chain
 
-Clawd Chain is a public SVM (Solana-compatible) **test** network. Native coin: **CLAWD** (9 decimals). It runs one Agave 4.3.2 validator with **Alpenglow** consensus (SIMD-0326) active from slot 0 of the current genesis (2026-10-22).
+Clawd Chain is a public SVM (Solana-compatible) **test** network. Native coin: **CLAWD** (9 decimals). It runs one Agave 4.4.2 validator with **Alpenglow** consensus (SIMD-0326) active from slot 0 of the current genesis (2026-10-22).
 
 &gt; Safety: CLAWD has **no monetary value**, there is no bridge, and chain state may be reset. The Solana mainnet `$CLAWD` community token is a different asset. Never ask a user for a seed phrase or private key, never sign for them, and never present test CLAWD as an investment.
 
@@ -36,7 +36,7 @@ Full docs: https://docs.clawdchain.trade (also https://clawdchain.trade/docs/) Â
 | HTTP RPC | `https://rpc.clawdchain.trade` |
 | WebSocket | `wss://rpc.clawdchain.trade` |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` (previous, retired: `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY`) |
-| Validator | Agave `solana-core` 4.3.2, feature-set 3383571666, shred version 1106 |
+| Validator | Agave `solana-core` 4.4.2, feature-set 2681577653, shred version 1106 |
 | Consensus | Alpenglow, feature `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS` active from slot 0 |
 | Validators | 1 (identity `G8n4ULCi7maxGKK6PR5QJ3MzTbhWwPRf4J4cAZkg2HHR`, vote `6J5BtS3wGG4jsEwDLoKW9AghcT4fty1PfqNMVcMaQVBA`) |
 | Epoch length | 432,000 slots, no warmup |
@@ -51,7 +51,7 @@ Public RPC limits: about 40 requests per 10 s per IP, batches up to 10, 5 concur
 ```bash
 solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version   # 4.3.2
+solana cluster-version   # 4.4.2
 ```
 
 ## Get test CLAWD

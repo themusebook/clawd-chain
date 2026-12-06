@@ -14,7 +14,7 @@ description: How Clawd Chain is operated, its single validator, and how to run y
 | Commission | 0 (`getVoteAccounts`) |
 | Gossip | `95.216.154.157:8000` |
 | Host | Dedicated Hetzner server in Helsinki, 12 cores, 24 GB RAM, about 450 GB disk, behind Caddy with automatic HTTPS (API description) |
-| Process | `solana-test-validator --alpenglow`, Agave 4.3.2 |
+| Process | `solana-test-validator --alpenglow`, Agave 4.4.2 |
 
 Because the network runs `solana-test-validator`, a single-node tool, outside validators cannot join today. A cluster-grade genesis (`solana-genesis` + `agave-validator`) is the prerequisite for more validators and for Firedancer; see `FIREDANCER.md` and `deploy/svmkit`.
 

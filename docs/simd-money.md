@@ -363,5 +363,5 @@ Markets use a fresh PDA namespace (`smarket`, `snote_mint`, `snote_vault`, `samm
 - [@toly, 2026-10-24](https://x.com/toly/status/2114064055342121262) — stake-weighted oracle mint + profit tax
 - [@toly, 2026-10-24](https://x.com/toly/status/2114064790373240943) — stake lockup term markets
 - SIMD-0133 — `sol_get_epoch_stake` syscall (used for reporter weights)
-- Clawd Chain — Agave 4.3.2, Alpenglow from epoch 0
+- Clawd Chain — Agave 4.4.2, Alpenglow from epoch 0
 
