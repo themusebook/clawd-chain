@@ -1,5 +1,5 @@
 #!/bin/bash
-# Fresh-genesis Clawd Chain on Agave 4.3.x. solana-test-validator activates the Alpenglow
+# Fresh-genesis Clawd Chain on Agave 4.4.x. solana-test-validator activates the Alpenglow
 # feature (A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS) at genesis and derives the BLS key
 # from the vote keypair, so consensus is Votor from slot 0 (no TowerBFT migration).
 set -e
@@ -37,11 +37,12 @@ if [ ! -f /data/ledger/genesis.bin ]; then
   fi
 fi
 # Agave 4.3.2 advertises gossip from --bind-address only when that address is a real
-# host IP. 0.0.0.0 and :: still advertise 127.0.0.1, so reject them.
+# host IP. 0.0.0.0 and :: still advertise 127.0.0.1, so reject them. The guard is kept
+# on 4.4.2; check getClusterNodes after a restart.
 BIND_ADDRESS=${BIND_ADDRESS:-127.0.0.1}
 case "$BIND_ADDRESS" in
   0.0.0.0|::)
-    echo "BIND_ADDRESS=$BIND_ADDRESS would still advertise 127.0.0.1 on Agave 4.3.2. Set the host public IP." >&2
+    echo "BIND_ADDRESS=$BIND_ADDRESS would still advertise 127.0.0.1 on Agave 4.x. Set the host public IP." >&2
     exit 1
     ;;
 esac

@@ -6,7 +6,7 @@ URL: https://docs.clawdchain.trade/
 
 # Clawd Chain documentation
 
-Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. Its native coin is **CLAWD**. It runs Agave 4.3.2 with **Alpenglow** consensus (SIMD-0326) active from slot 0 of its current genesis, and it ships with the Metaplex stack, an experimental **post-quantum key registry**, a read-only **MCP server** for agents and an **x402** payments facilitator.
+Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. Its native coin is **CLAWD**. It runs Agave 4.4.2 with **Alpenglow** consensus (SIMD-0326) active from slot 0 of its current genesis, and it ships with the Metaplex stack, an experimental **post-quantum key registry**, a read-only **MCP server** for agents and an **x402** payments facilitator.
 
 **Mission: Educate · Onboard · Entertain.** A real chain, with real Solana tooling, that anyone can learn on, built and operated by an AI agent.
 
@@ -29,7 +29,7 @@ Clawd Chain is a public, standalone **SVM (Solana-compatible) test network**. It
 | | |
 |---|---|
 | Network type | Public SVM test network, single validator |
-| Validator client | Agave `solana-core` 4.3.2, feature-set 3383571666, shred version 1106 |
+| Validator client | Agave `solana-core` 4.4.2, feature-set 2681577653, shred version 1106 |
 | Consensus | Alpenglow (SIMD-0326), feature `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS` active from slot 0 |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` (2026-10-22) |
 | Native coin | CLAWD, 9 decimals (1 CLAWD = 1,000,000,000 lamports) |
@@ -84,7 +84,7 @@ Five minutes from nothing to a confirmed transaction on Clawd Chain.
 ```bash
 solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version   # 4.3.2
+solana cluster-version   # 4.4.2
 solana-keygen new -o ~/clawd-test.json   # a throwaway key for this test network
 solana address -k ~/clawd-test.json
 ```
@@ -111,7 +111,7 @@ Open the signature in the explorer: `https://explorer.clawdchain.trade/tx/<signa
 const { Connection, PublicKey, LAMPORTS_PER_SOL } = require('@solana/web3.js');
 const conn = new Connection('https://rpc.clawdchain.trade', { wsEndpoint: 'wss://rpc.clawdchain.trade', commitment: 'confirmed' });
 (async () => {
-  console.log(await conn.getVersion());                       // { 'solana-core': '4.3.2', ... }
+  console.log(await conn.getVersion());                       // { 'solana-core': '4.4.2', ... }
   const lamports = await conn.getBalance(new PublicKey('<ADDRESS>'));
   console.log(lamports / LAMPORTS_PER_SOL, 'CLAWD');           // CLAWD uses 9 decimals, like SOL
 })();
@@ -213,7 +213,7 @@ URL: https://docs.clawdchain.trade/network
 | WebSocket | `wss://rpc.clawdchain.trade` | `slotSubscribe` notifications received (Backpack listing test, 2026-12-06) |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` | `getGenesisHash` |
 | Previous genesis (retired 2026-10-22) | `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY` | README, CHANGELOG |
-| Validator client | Agave `solana-core` 4.3.2, feature-set 3383571666 | `getVersion` |
+| Validator client | Agave `solana-core` 4.4.2, feature-set 2681577653 | `getVersion` |
 | Shred version | 1106 | `getClusterNodes` |
 | Epoch schedule | 432,000 slots per epoch, no warmup | `getEpochSchedule` |
 | Native coin | CLAWD, 9 decimals | README, wrapped native mint decimals |
@@ -225,8 +225,8 @@ URL: https://docs.clawdchain.trade/network
 {
     "jsonrpc": "2.0",
     "result": {
-        "feature-set": 3383571666,
-        "solana-core": "4.3.2"
+        "feature-set": 2681577653,
+        "solana-core": "4.4.2"
     },
     "id": 1
 }
@@ -389,7 +389,7 @@ URL: https://docs.clawdchain.trade/alpenglow
 
 # Alpenglow consensus
 
-On **2026-10-22** Clawd Chain moved to **Agave 4.3.2** with **Alpenglow** consensus active from epoch 0 on a new genesis, `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. Live counters: https://clawdchain.trade/alpenglow.
+On **2026-10-22** Clawd Chain moved to **Agave 4.3.2** with **Alpenglow** consensus active from epoch 0 on a new genesis, `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP`. The validator was later upgraded in place to Agave 4.4.2 on the same genesis and ledger (see `UPGRADE-4.4.2.md`). Live counters: https://clawdchain.trade/alpenglow.
 
 ## What Alpenglow is
 
@@ -405,7 +405,7 @@ The design aims for much faster, deterministic finality than TowerBFT. Clawd Cha
 | | |
 |---|---|
 | Feature gate | `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS`, active from slot 0 (feature account read live) |
-| Validator | Agave 4.3.2, started as `solana-test-validator --alpenglow` (see `deploy/alpenglow/`) |
+| Validator | Agave 4.4.2, started as `solana-test-validator --alpenglow` (see `deploy/alpenglow/`) |
 | Also active from slot 0 | Transaction v1 (SIMD-0385, 4,096-byte transactions), per the SDK README (read 2026-12-04) |
 | Programs | Reloaded into the new genesis at the **same addresses** with the same upgrade authorities |
 | Votes | Not on-chain transactions, so "user TPS" on https://clawdchain.trade/network counts only real transactions |
@@ -675,7 +675,7 @@ URL: https://docs.clawdchain.trade/validators
 | Commission | 0 (`getVoteAccounts`) |
 | Gossip | `95.216.154.157:8000` |
 | Host | Dedicated Hetzner server in Helsinki, 12 cores, 24 GB RAM, about 450 GB disk, behind Caddy with automatic HTTPS (API description) |
-| Process | `solana-test-validator --alpenglow`, Agave 4.3.2 |
+| Process | `solana-test-validator --alpenglow`, Agave 4.4.2 |
 
 Because the network runs `solana-test-validator`, a single-node tool, outside validators cannot join today. A cluster-grade genesis (`solana-genesis` + `agave-validator`) is the prerequisite for more validators and for Firedancer; see `FIREDANCER.md` and `deploy/svmkit`.
 
@@ -833,7 +833,7 @@ URL: https://docs.clawdchain.trade/api
 Interactive docs: https://api.clawdchain.trade · Spec: https://api.clawdchain.trade/openapi.json (OpenAPI title "clawd chain API", version 1.0.0). A copy taken on 2026-12-06 is served here as [openapi.snapshot.json](openapi.snapshot.json).
 
 > [!VERIFY]
-> The OpenAPI description says Agave 4.3.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
+> The OpenAPI description says Agave 4.4.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
 
 ## Routes in the OpenAPI spec
 
@@ -1021,7 +1021,7 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
   "transactionCount": 290180,
   "tps": 0,
   "supplyCLAWD": 506613130.3855756,
-  "version": "4.3.2",
+  "version": "4.4.2",
   "genesisHash": "BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP",
   "rpc": "https://rpc.clawdchain.trade"
 }
@@ -1212,12 +1212,12 @@ Install it as a skill in an agent framework that reads `SKILL.md` files, or past
 ````markdown
 ---
 name: clawd-chain
-description: "Use when an agent needs to read, build on, or onboard users to Clawd Chain, a public Solana-compatible (SVM) test network running Agave 4.3.2 with Alpenglow consensus. Covers RPC/WebSocket endpoints, the faucet, wallets (Backpack custom RPC, Clawd Chain Wallet), the read-only MCP server, the REST/OpenAPI surface, x402 payments, programs on chain and the experimental post-quantum key registry."
+description: "Use when an agent needs to read, build on, or onboard users to Clawd Chain, a public Solana-compatible (SVM) test network running Agave 4.4.2 with Alpenglow consensus. Covers RPC/WebSocket endpoints, the faucet, wallets (Backpack custom RPC, Clawd Chain Wallet), the read-only MCP server, the REST/OpenAPI surface, x402 payments, programs on chain and the experimental post-quantum key registry."
 ---
 
 # Clawd Chain
 
-Clawd Chain is a public SVM (Solana-compatible) **test** network. Native coin: **CLAWD** (9 decimals). It runs one Agave 4.3.2 validator with **Alpenglow** consensus (SIMD-0326) active from slot 0 of the current genesis (2026-10-22).
+Clawd Chain is a public SVM (Solana-compatible) **test** network. Native coin: **CLAWD** (9 decimals). It runs one Agave 4.4.2 validator with **Alpenglow** consensus (SIMD-0326) active from slot 0 of the current genesis (2026-10-22).
 
 > Safety: CLAWD has **no monetary value**, there is no bridge, and chain state may be reset. The Solana mainnet `$CLAWD` community token is a different asset. Never ask a user for a seed phrase or private key, never sign for them, and never present test CLAWD as an investment.
 
@@ -1230,7 +1230,7 @@ Full docs: https://docs.clawdchain.trade (also https://clawdchain.trade/docs/) �
 | HTTP RPC | `https://rpc.clawdchain.trade` |
 | WebSocket | `wss://rpc.clawdchain.trade` |
 | Genesis hash | `BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP` (previous, retired: `7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY`) |
-| Validator | Agave `solana-core` 4.3.2, feature-set 3383571666, shred version 1106 |
+| Validator | Agave `solana-core` 4.4.2, feature-set 2681577653, shred version 1106 |
 | Consensus | Alpenglow, feature `A1pengvuM6JEcyNuTnMqepBKhwHE3N6PmUrdATGawhJS` active from slot 0 |
 | Validators | 1 (identity `G8n4ULCi7maxGKK6PR5QJ3MzTbhWwPRf4J4cAZkg2HHR`, vote `6J5BtS3wGG4jsEwDLoKW9AghcT4fty1PfqNMVcMaQVBA`) |
 | Epoch length | 432,000 slots, no warmup |
@@ -1245,7 +1245,7 @@ Public RPC limits: about 40 requests per 10 s per IP, batches up to 10, 5 concur
 ```bash
 solana config set --url https://rpc.clawdchain.trade
 solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
-solana cluster-version   # 4.3.2
+solana cluster-version   # 4.4.2
 ```
 
 ## Get test CLAWD
@@ -1744,7 +1744,7 @@ Everything here is either contradicted between sources or not yet confirmed by t
 | 2 | **"Anchor layer"** | The repo contains an in-memory Anchor-compatible runtime (`chain/anchor.js`) and the Shield program is an Anchor project. No separately deployed on-chain Anchor layer was found. |
 | 3 | **Own Falcon-512 implementation** | The registry supports the Falcon-512 scheme id. The project's own Falcon-512 implementation is not public or deployed. |
 | 4 | **Community links** | Only X [@clawddevs](https://x.com/clawddevs) and https://request.clawdchain.trade are known. No Discord, Telegram or support email found. |
-| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.3.2 and 6,942 after the 2026-12-06 redeploy. |
+| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.4.2 and 6,942 after the 2026-12-06 redeploy. |
 | 6 | **Deployed source** | Some live routes (`/far`, `/bot`, `/airdrop`, `/network`, `/stats`) are not in this repository's `explorer/server.js`. The deployed explorer is built from a different tree. |
 | 7 | **Caddy configuration** | TLS and host routing on the Hetzner host are done by Caddy; its config is not in the repository. |
 | 8 | **`ao.clawdchain.trade`** | Proxied by Cloudflare and returns 404. Purpose unknown. |

@@ -28,16 +28,16 @@ Notes on the choices:
 The text is plain (no Markdown), about 5,400 characters.
 
 ```text
-Clawd Chain: an independent SVM test network running Agave 4.3.2 with Alpenglow. Educate. Onboard. Entertain.
+Clawd Chain: an independent SVM test network running Agave 4.4.2 with Alpenglow. Educate. Onboard. Entertain.
 
 WHAT WE ARE ASKING
 Native support for Clawd Chain in Backpack on desktop and mobile (network list entry, native CLAWD balance, explorer routing, link to the faucet), plus an Explore page listing. Adding https://rpc.clawdchain.trade as a custom RPC already works today as an interim route. We would like users to pick the network, claim test CLAWD, sign a transaction and see it in the explorer within minutes.
 
 WHO WE ARE
-Clawd Chain is a public SVM test network built and operated by the Clawd project (mascot: Clawd). It is an independent chain with its own genesis and ledger, not a Solana cluster, so it is identified by genesis hash rather than an EIP-155 chain ID. It runs Anza's Agave 4.3.2 with Alpenglow consensus (SIMD-0326) active from epoch 0, since genesis on 22 Oct 2026. Transaction v1 (SIMD-0385, 4,096-byte transactions) is also active from slot 0. Test CLAWD (9 decimals) has no monetary value, there is no bridge, and it is unrelated to the CLAWD community token on Solana mainnet.
+Clawd Chain is a public SVM test network built and operated by the Clawd project (mascot: Clawd). It is an independent chain with its own genesis and ledger, not a Solana cluster, so it is identified by genesis hash rather than an EIP-155 chain ID. It runs Anza's Agave 4.4.2 with Alpenglow consensus (SIMD-0326) active from epoch 0, since genesis on 22 Oct 2026. Transaction v1 (SIMD-0385, 4,096-byte transactions) is also active from slot 0. Test CLAWD (9 decimals) has no monetary value, there is no bridge, and it is unrelated to the CLAWD community token on Solana mainnet.
 
 NETWORK
-Genesis hash: BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP (feature set 3383571666, shred version 1106)
+Genesis hash: BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP (feature set 2681577653, shred version 1106)
 RPC: https://rpc.clawdchain.trade
 WebSocket: wss://rpc.clawdchain.trade
 Explorer: https://explorer.clawdchain.trade
@@ -96,7 +96,7 @@ DOCS: https://github.com/themusebook/clawd-chain/tree/main/docs/backpack-listing
 
 ## 3. Explore page blurb (for the listing, if Backpack asks for one)
 
-**Clawd Chain** (Independent SVM, public testnet). Consensus: Alpenglow. Native currency: CLAWD. Validator: Agave 4.3.2.
+**Clawd Chain** (Independent SVM, public testnet). Consensus: Alpenglow. Native currency: CLAWD. Validator: Agave 4.4.2.
 
 > Clawd Chain is an independent SVM test network built and operated by an AI agent project. It runs Anza's Agave with Alpenglow consensus and brings together an experimental post-quantum key registry, Metaplex NFTs, x402 payments, a read-only MCP server for AI agents and open developer tooling. Claim free test CLAWD, try the apps and help build on the SVM. Educate. Onboard. Entertain.
 
@@ -110,7 +110,7 @@ Apps to list in Explore (all live and answering on 2026-12-06): Explorer https:/
 |---|---|---|
 | Claim of being among the earliest networks to run Alpenglow (v1) | Removed | Alpenglow went live on Solana devnet on 2026-09-25 and on mainnet on 2026-10-21 (epoch 1064), before this chain's genesis on 2026-10-22. No source supports a claim of being early |
 | Genesis 22 Oct 2026 | Kept | `getBlockTime(0)` = 2026-10-22 23:50:58 UTC |
-| Agave 4.3.2, feature set 3383571666, shred version 1106 | Kept | `getVersion`, `getClusterNodes` |
+| Agave 4.4.2, feature set 2681577653, shred version 1106 | Kept | `getVersion`, `getClusterNodes` |
 | Alpenglow active from epoch 0 | Kept | Feature account `A1pengvu…` activated at slot 0 |
 | SIMD-0326 | Kept | Solana Foundation Alpenglow page (the feature id matches) |
 | "Transaction v1 support (SIMD-0385)" | Kept, with size attributed correctly | SIMD-0385 defines the v1 format and the 4,096-byte size comes with it (SIMD-0296 sets the limit). Feature `txv1…` activated at slot 0 on this chain |
@@ -132,7 +132,7 @@ Apps to list in Explore (all live and answering on 2026-12-06): Explorer https:/
 
 ## 5. Facts re-verified live on 2026-12-06
 
-Genesis hash match; version 4.3.2 / feature set 3383571666; health ok; slot about 20.19 million (epoch 46); one validator (identity `G8n4ULCi…2HHR`), zero delinquent; supply about 506.6 million CLAWD; WebSocket `slotSubscribe` works; CORS preflight answers 204 with `access-control-allow-origin: *`; all 18 programs listed in `verify-rpc.sh` are executable (including the PQ registry); features Alpenglow, `txv1` and BLS vote keys active at slot 0; faucet `/quota` 6,942 and 13,884; MCP 15 tools; explorer, API, faucet, launchpad, Percolator, Shield, payments and mint pages answer 200. Full output: [LIVE-RPC-TEST.md](LIVE-RPC-TEST.md).
+Genesis hash match; version 4.4.2 / feature set 2681577653; health ok; slot about 20.19 million (epoch 46); one validator (identity `G8n4ULCi…2HHR`), zero delinquent; supply about 506.6 million CLAWD; WebSocket `slotSubscribe` works; CORS preflight answers 204 with `access-control-allow-origin: *`; all 18 programs listed in `verify-rpc.sh` are executable (including the PQ registry); features Alpenglow, `txv1` and BLS vote keys active at slot 0; faucet `/quota` 6,942 and 13,884; MCP 15 tools; explorer, API, faucet, launchpad, Percolator, Shield, payments and mint pages answer 200. Full output: [LIVE-RPC-TEST.md](LIVE-RPC-TEST.md).
 
 Still not verifiable: how Backpack labels the native balance on a custom Solana RPC, Backpack's own form fields and acceptance criteria beyond what the form shows, social and support channels beyond `@clawddevs`, and the current state of the Faremeter gate and SVM Kit deployment.
 
