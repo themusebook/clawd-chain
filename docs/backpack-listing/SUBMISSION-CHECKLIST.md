@@ -13,8 +13,8 @@ Nothing has been submitted. This is what the owner needs to do, in order.
 
 ## Before you submit (owner decisions)
 
-- [x] Faucet amount: live is 6,942; the repo, README, API/MCP text and pages now say 6,942 (redeploy `api/`, `faucet/` and `explorer/` for the live MCP and pages to match).
-- [ ] `https://clawdchain.trade/docs` still 404s; link https://clawdchain.trade/sdk instead. The OpenAPI text is fixed in the repo (live after redeploy of `api/`).
+- [x] Faucet amount: live is 6,942 and the repo, README, API/MCP text and pages agree (api and explorer redeployed 2026-12-06).
+- [x] `https://clawdchain.trade/docs/` now serves the docs site. `docs.clawdchain.trade` still needs a DNS record before it can be linked.
 - [ ] Add and confirm public community links (Discord/Telegram/support email) or leave them out. Confirm `@clawddevs` as the X account.
 - [ ] The Anchor layer is described only as "in development"; add details when you want them public.
 - [x] No "one of the first to run Alpenglow" claim: Alpenglow went live on Solana mainnet on 2026-10-21, a day before this chain's genesis.

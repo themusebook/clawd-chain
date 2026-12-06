@@ -27,6 +27,21 @@ https://faucet.clawdchain.trade gives free **test** CLAWD. No account and no wal
 
 Challenges expire after 10 minutes and cannot be reused. The faucet also checks per-wallet and per-IP quotas.
 
+### Errors (checked against the live faucet on 2026-12-06)
+
+| HTTP | Body | Cause |
+|---|---|---|
+| 400 | `{"error":"invalid address"}` | Not a base58 address of 32 to 44 characters |
+| 400 | `{"error":"invalid or expired challenge"}` | Unsigned or tampered challenge, older than 10 minutes, or already used |
+| 400 | `{"error":"proof of work failed"}` | `sha256(challenge:nonce)` has fewer than 20 leading zero bits |
+| 429 | `{"error":"wallet limit: 1 claim(s) of 6942 CLAWD per 12h"}` | The wallet already claimed in the last 12 hours |
+| 429 | `{"error":"IP limit: 13884 CLAWD per 12h"}` | The IP address already received 2 claims in the last 12 hours |
+| 503 | `{"error":"faucet is empty (... CLAWD left), try again later"}` | The faucet wallet is nearly empty |
+| 502 | `{"error":"..."}` | The airdrop failed on-chain, was not confirmed in 30 s, or the RPC refused it. The quota slot is released, so retry |
+| 500 | `{"error":"faucet error"}` | Unexpected faucet failure |
+
+A successful claim returns `200 {"signature":"...","amount":6942}`. Quotas and the recent-drops feed are kept in the faucet's memory, so a faucet restart opens a new quota window.
+
 ## Faucet API
 
 | Method | Path | Returns |

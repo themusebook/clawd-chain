@@ -3,6 +3,10 @@
 !package-lock.json
 !extension/manifest.json
 !deploy/hetzner/compose.json
+!docs/chain-metadata.json
+!docs/backpack-listing/network.json
+!docs/backpack-listing/token/*.json
+!docs/site/public/*.json
 *keypair*
 .env
 .env.*
