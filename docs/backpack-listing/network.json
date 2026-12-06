@@ -21,7 +21,7 @@
   "rpc": {
     "http": "https://rpc.clawdchain.trade",
     "ws": "wss://rpc.clawdchain.trade",
-    "rateLimit": "about 40 requests / 10 s per IP, batches max 10, 5 concurrent WebSockets per IP",
+    "rateLimit": "documented: about 40 requests / 10 s per IP, batches max 10, 5 concurrent WebSockets per IP (not reproduced in a 2026-12-06 burst test: 60 parallel calls and 8 WebSockets were all accepted)",
     "disabledMethods": [
       "getProgramAccounts",
       "getLargestAccounts",

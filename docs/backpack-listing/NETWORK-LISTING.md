@@ -174,10 +174,10 @@ Mascot: Clawd. Icons at 1024/512/256/128/64/32 px plus the vector mark are in [l
 
 ## 12. Facts still to verify (summary)
 
-Resolved on 2026-12-06 in this change: genesis time verified from `getBlockTime(0)`; the faucet figure and the OpenAPI "Agave 2.2.20" text were corrected in the repo (the live API and explorer pages show the OpenAPI fix after their next deploy).
+Resolved on 2026-12-06 in this change: genesis time verified from `getBlockTime(0)`; the faucet figure and the OpenAPI "Agave 2.2.20" text were corrected in the repo and are now live (api and explorer redeployed the same day; see [LIVE-VERIFICATION-2026-12-06.md](LIVE-VERIFICATION-2026-12-06.md)).
 
 1. **Documented RPC limits not reproduced.** ~40 requests / 10 s per IP and 5 WebSockets per IP are documented, but 60 parallel `getSlot` calls and 8 concurrent WebSockets were all accepted. Confirm the intended limits before telling Backpack.
-2. `https://clawdchain.trade/docs` returns **404**. Documentation is spread across the README, https://clawdchain.trade/alpenglow, /sdk, /readme, https://api.clawdchain.trade, `llms.txt` and the SDK repo. `docs.clawdchain.trade` fails the TLS handshake. Use https://clawdchain.trade/sdk as the documentation link.
+2. `https://clawdchain.trade/docs/` serves the docs site as of 2026-12-06 (the bare `/docs` before the redeploy returned 404). `docs.clawdchain.trade` has no DNS record yet.
 3. How Backpack labels the native balance under a custom Solana RPC (it may say SOL rather than CLAWD). No browser or wallet was available to test this.
 4. Backpack's form fields, listing criteria and logo specification are unpublished (the Airtable form needs a browser).
 5. Social links and support contact: no Discord, Telegram or support email found. `@clawddevs` comes from the owner's profile. The form contact is Cheshireterminal@gmail.com (confirmed by the owner).
