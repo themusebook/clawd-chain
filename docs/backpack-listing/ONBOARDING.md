@@ -73,7 +73,7 @@ bash docs/backpack-listing/verify-rpc.sh
 
 - **Alpenglow** consensus has been active since the chain's current genesis (2026-10-22). Live finality counters: https://clawdchain.trade/alpenglow.
 - **Post-quantum key registry** (experimental, unaudited): program `ArWFpGyeMPSno5dVwcYoHoCuSR2qA8RMHn845AADPWvD` stores a commitment to an authority's Falcon-512, SLH-DSA or ML-DSA-44 public keys. Backpack does not create or use these keys; this is for developers using [clawd-chain-sdk](https://github.com/Solizardking/clawd-chain-sdk). Do not protect funds with it. Details: https://clawdchain.trade/sdk.
-- **Anchor:** an Anchor-compatible in-memory runtime ships in this repo (`chain/anchor.js`) for testing programs.
+- **Anchor:** a dedicated Clawd Chain Anchor layer is in development; no details are published yet.
 
 ## Troubleshooting
 
@@ -88,4 +88,4 @@ bash docs/backpack-listing/verify-rpc.sh
 
 Safety: CLAWD on this chain is a test coin. The Solana mainnet `$CLAWD` community token is a different asset and cannot be moved here. Nobody from the project will ask for your recovery phrase.
 
-Support: open an issue at https://github.com/Solizardking/clawd-chain/issues or a request at https://request.clawdchain.trade.
+Support: open an issue at https://github.com/themusebook/clawd-chain/issues or a request at https://request.clawdchain.trade.

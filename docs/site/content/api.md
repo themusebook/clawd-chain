@@ -7,7 +7,7 @@ description: Every HTTP endpoint on Clawd Chain, from the published OpenAPI spec
 Interactive docs: https://api.clawdchain.trade · Spec: https://api.clawdchain.trade/openapi.json (OpenAPI title "clawd chain API", version 1.0.0). A copy taken on 2026-12-06 is served here as [openapi.snapshot.json](openapi.snapshot.json).
 
 > [!VERIFY]
-> The live OpenAPI description still says "Agave 2.2.20" and its faucet route says 69 CLAWD. The live validator reports 4.3.2 and the live faucet pays 6,942. This PR updates the version text in `api/server.js`; the faucet number is to verify.
+> The OpenAPI description says Agave 4.3.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
 
 ## Routes in the OpenAPI spec
 

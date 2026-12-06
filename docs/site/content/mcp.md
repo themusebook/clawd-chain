@@ -42,7 +42,7 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
 {{live:mcp-tools.json}}
 
 > [!VERIFY]
-> `faucet_info` still reports 69 CLAWD per wallet and 138 per IP; the live faucet pays 6,942 and 13,884. See [Faucet](faucet).
+> `faucet_info` reports 6,942 CLAWD per wallet and 13,884 per IP, matching the live faucet (it said 69 and 138 before the 2026-12-06 redeploy). See [Faucet](faucet).
 
 ## Launchpad MCP
 

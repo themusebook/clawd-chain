@@ -298,7 +298,7 @@ https://faucet.clawdchain.trade gives free **test** CLAWD. No account and no wal
 | Anti-bot | 20-bit proof of work, solved in your browser |
 
 > [!VERIFY]
-> The live faucet page, `/quota` and `/recent` all report **6,942** CLAWD per claim. The repository says other numbers: `faucet/server.js` defaults to 69,420 (and the Hetzner compose file sets `AIRDROP_SOL=69420`), the README says 69,420, the CHANGELOG and the MCP `faucet_info` tool say 69 (IP cap 138). The live value is documented here; the intended value is to verify.
+> The live faucet page, `/quota`, `/recent`, the MCP `faucet_info` tool, the README and the repository defaults (`faucet/server.js`, Hetzner compose) all report **6,942** CLAWD per claim and **13,884** per IP per 12 h as of the 2026-12-06 alignment. Older entries in the [Changelog](changelog) show earlier values (5, 69, 69,420).
 
 ## How a claim works
 
@@ -818,7 +818,7 @@ URL: https://docs.clawdchain.trade/api
 Interactive docs: https://api.clawdchain.trade · Spec: https://api.clawdchain.trade/openapi.json (OpenAPI title "clawd chain API", version 1.0.0). A copy taken on 2026-12-06 is served here as [openapi.snapshot.json](openapi.snapshot.json).
 
 > [!VERIFY]
-> The live OpenAPI description still says "Agave 2.2.20" and its faucet route says 69 CLAWD. The live validator reports 4.3.2 and the live faucet pays 6,942. This PR updates the version text in `api/server.js`; the faucet number is to verify.
+> The OpenAPI description says Agave 4.3.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
 
 ## Routes in the OpenAPI spec
 
@@ -1080,7 +1080,7 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
 ```
 
 > [!VERIFY]
-> `faucet_info` still reports 69 CLAWD per wallet and 138 per IP; the live faucet pays 6,942 and 13,884. See [Faucet](faucet).
+> `faucet_info` reports 6,942 CLAWD per wallet and 13,884 per IP, matching the live faucet (it said 69 and 138 before the 2026-12-06 redeploy). See [Faucet](faucet).
 
 ## Launchpad MCP
 
@@ -1725,11 +1725,11 @@ Everything here is either contradicted between sources or not yet confirmed by t
 
 | # | Question | What the sources say |
 |---|---|---|
-| 1 | **Faucet amount** | Live page, `/quota`, `/recent` and the SDK's `clawd-chain-cluster` crate: **6,942** CLAWD per wallet per 12 h (IP cap 13,884). `faucet/server.js` default, Hetzner compose and README: 69,420. CHANGELOG and MCP `faucet_info`: 69 (IP cap 138). Repo pages `/alpenglow`, `/ore`, `/readme` and the home page still say 69. |
+| 1 | **Faucet amount** | Resolved: live page, `/quota`, `/recent`, the SDK's `clawd-chain-cluster` crate, the repository defaults, the README and the MCP `faucet_info` tool all say **6,942** CLAWD per wallet per 12 h (IP cap 13,884) after the 2026-12-06 alignment and redeploy. Older changelog entries keep earlier values. |
 | 2 | **"Anchor layer"** | The repo contains an in-memory Anchor-compatible runtime (`chain/anchor.js`) and the Shield program is an Anchor project. No separately deployed on-chain Anchor layer was found. |
 | 3 | **Own Falcon-512 implementation** | The registry supports the Falcon-512 scheme id. The project's own Falcon-512 implementation is not public or deployed. |
 | 4 | **Community links** | Only X [@clawddevs](https://x.com/clawddevs) and https://request.clawdchain.trade are known. No Discord, Telegram or support email found. |
-| 5 | **OpenAPI text** | The live spec says "Agave 2.2.20"; the validator reports 4.3.2. Fixed in `api/server.js` in this change; needs a deploy. |
+| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.3.2 and 6,942 after the 2026-12-06 redeploy. |
 | 6 | **Deployed source** | Some live routes (`/far`, `/bot`, `/airdrop`, `/network`, `/stats`) are not in this repository's `explorer/server.js`. The deployed explorer is built from a different tree. |
 | 7 | **Caddy configuration** | TLS and host routing on the Hetzner host are done by Caddy; its config is not in the repository. |
 | 8 | **`ao.clawdchain.trade`** | Proxied by Cloudflare and returns 404. Purpose unknown. |

@@ -48,7 +48,7 @@
         "VALIDATOR_RPC": "http://validator:8080",
         "FAUCET_KEY": "${FAUCET_KEY}",
         "POW_SECRET": "${POW_SECRET}",
-        "AIRDROP_SOL": "69420"
+        "AIRDROP_SOL": "6942"
       }
     },
     "explorer": {

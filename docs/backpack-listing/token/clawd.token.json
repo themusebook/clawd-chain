@@ -1,0 +1,19 @@
+{
+  "$comment": "CLAWD is the native coin of Clawd Chain (like SOL on Solana). It has no mint address. Backpack reads Metaplex Token Metadata for SPL tokens, so the same name/symbol/decimals/image are also given as an off-chain Metaplex JSON next to this file. Test coin, no monetary value.",
+  "network": "Clawd Chain",
+  "genesisHash": "BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP",
+  "name": "Clawd",
+  "symbol": "CLAWD",
+  "decimals": 9,
+  "type": "native",
+  "mint": null,
+  "wrappedMint": "So11111111111111111111111111111111111111112",
+  "description": "Native test coin of Clawd Chain, a public SVM test network running Alpenglow. No monetary value.",
+  "logoURI": "https://clawdchain.trade/logo.svg",
+  "logoURIAfterMerge": "https://raw.githubusercontent.com/themusebook/clawd-chain/main/docs/backpack-listing/logos/clawd-chain-icon-512.png",
+  "website": "https://clawdchain.trade",
+  "explorer": "https://explorer.clawdchain.trade",
+  "faucet": "https://faucet.clawdchain.trade",
+  "tags": ["native", "testnet", "no-value"],
+  "disclaimer": "Do not confuse with the Solana mainnet $CLAWD community token. They are different assets; Clawd Chain CLAWD cannot be bridged or sold."
+}

@@ -23,7 +23,7 @@ services:
     restart: unless-stopped
     depends_on: [validator]
     ports: ["9900:8080"]
-    environment: { <<: *rpc, PORT: "8080", FAUCET_KEY: "${FAUCET_KEY}", POW_SECRET: "${POW_SECRET}", AIRDROP_SOL: "69420" }
+    environment: { <<: *rpc, PORT: "8080", FAUCET_KEY: "${FAUCET_KEY}", POW_SECRET: "${POW_SECRET}", AIRDROP_SOL: "6942" }
   explorer:
     build: { context: ../.., dockerfile: explorer/Dockerfile }
     image: clawd-chain-explorer

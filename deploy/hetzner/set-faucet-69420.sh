@@ -1,4 +1,7 @@
 #!/bin/bash
+# SUPERSEDED (2026-12-06): the live faucet pays 6,942 CLAWD per claim and the repo now defaults to 6,942.
+# This one-off script targeted 69,420 and is kept for history only; it refuses to run.
+echo "superseded: faucet is 6,942 CLAWD per claim; see faucet/server.js and deploy/hetzner/docker-compose.yml"; exit 1
 # Run ON the Hetzner host (ubuntu-24gb-hel1-1, 95.216.154.157) as root.
 # Sets the clawd faucet pour to 69,420 CLAWD per claim and restarts ONLY the
 # faucet service. The validator is not touched.

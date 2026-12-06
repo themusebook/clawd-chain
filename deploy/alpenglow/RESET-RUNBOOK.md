@@ -67,7 +67,7 @@ cd /opt/clawd-chain-git/deploy/hetzner && docker compose -p clawd-chain -f compo
 ## 5. Smoke tests
 - [ ] `getHealth`, `getVersion` = 4.3.2, `getGenesisHash` (new, publish it), slot advancing; `solana feature status A1pengvu…` active.
 - [ ] `solana program show` each manifest ID → same authority + length as `upgradeable-programs.txt`.
-- [ ] Faucet claim end-to-end (69 CLAWD, 12h); explorer home/tx/address; api `/health`, `/openapi.json`; payments `/supported`; percolator `/` 200.
+- [ ] Faucet claim end-to-end (6,942 CLAWD, 12h); explorer home/tx/address; api `/health`, `/openapi.json`; payments `/supported`; percolator `/` 200.
 - [ ] `node /workspace/perctest/flow.js` against the new markets.
 - [ ] Update README/explorer genesis hash, wallet extension default network.
 
