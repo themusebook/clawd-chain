@@ -223,12 +223,8 @@ URL: https://docs.clawdchain.trade/network
 
 ```json
 {
-    "jsonrpc": "2.0",
-    "result": {
-        "feature-set": 2681577653,
-        "solana-core": "4.4.2"
-    },
-    "id": 1
+  "feature-set": 3383571666,
+  "solana-core": "4.3.2"
 }
 ```
 
@@ -240,12 +236,12 @@ URL: https://docs.clawdchain.trade/network
 
 ```json
 {
-    "jsonrpc": "2.0",
-    "id": 1,
-    "error": {
-        "code": -32403,
-        "message": "method getProgramAccounts disabled on public RPC"
-    }
+  "jsonrpc": "2.0",
+  "id": 1,
+  "error": {
+    "code": -32403,
+    "message": "method getProgramAccounts disabled on public RPC"
+  }
 }
 ```
 
@@ -342,23 +338,23 @@ Live responses:
 
 ```json
 {
-    "challenge": "1796577889207.28b548a5b19d0ffd.f6cf7fff8df62521d643226c4aea1147",
-    "bits": 20
+  "challenge": "1796596122681.7b1973fd6f02a71f.4c41149bdbffecf4fca63c40ed45c6e6",
+  "bits": 20
 }
 ```
 
 ```json
 {
-    "walletRemaining": 6942,
-    "ipRemaining": 13884
+  "walletRemaining": 6942,
+  "ipRemaining": 13884
 }
 ```
 
 ```json
 {
-    "address": "3gGxCtJ8Npqp26rDFfpa4u4Px8eniF3oxjPS3RMDqYJJ",
-    "clawd": 499885216.99964,
-    "claimsLeft": 72008
+  "address": "3gGxCtJ8Npqp26rDFfpa4u4Px8eniF3oxjPS3RMDqYJJ",
+  "clawd": 499864390.999625,
+  "claimsLeft": 72005
 }
 ```
 
@@ -368,10 +364,64 @@ Live responses:
   "explorer": "https://clawdchain.trade",
   "items": [
     {
-      "signature": "<signature>",
-      "to": "<wallet address>",
+      "signature": "26Wn5DFnWnkYiyezvkWxcTbfBwtjQew1ei18xznUkN6oLUiHQzQefCb6ahFxabKdw3ZzfyV6EavmgXoy83wAZLqi",
+      "to": "4dDZ7EadeViSQjzvXSGgZR9dvQvhgacZxAetqQZ7mAMX",
+      "amount": 6942,
+      "t": 1796585079982
+    },
+    {
+      "signature": "3icyBZfuVupc8xp1okTNWbnMFdADafcfLY7n62ZSYFi8BJCirRJoAJEfS4etDn87R8gYLGSkoYS3aiUjjH8E4NZn",
+      "to": "aAxSNrfUnwHE636VxxgBqDdvWoQ8aHFc9jaD7GsHxfv",
+      "amount": 6942,
+      "t": 1796584917768
+    },
+    {
+      "signature": "5mT1uSSHbtdQRLuuGaWwaD87LEUDNoyTNJZJjoZ5cHhTUEw1SqDRJjzfWvuYdJcvG2ne7C7dSaDZuzKmCwHm2UUx",
+      "to": "BvfU7apVP48GBhFfoUgkyx6qx7ie6LuxKB55HmYFhFwH",
+      "amount": 6942,
+      "t": 1796584306468
+    },
+    {
+      "signature": "kMvUhaF7DmcuHGpAThhkHa1WQh3nh5HVoUdrD7ypc8NZF6X6yaih3JhGeX9Hw2AC7ribwyNECWjo2p5onB7U9bc",
+      "to": "5Q6L2rGTs9jHM8e9kETjqpEoR3rrxUajEF3JYCknQN48",
       "amount": 6942,
       "t": 1796577386974
+    },
+    {
+      "signature": "2JMTMAcuTjiqavryTjocoLZFUYmUG34t2gadAuuFGTVDEr2MbuYyGvJ7hrroMtSAYWKL6e4XbN2NQ9ZVbtWA79ej",
+      "to": "KDie6VejvbuwVZymAywM8rFfc55sA6b2mSwm8487f88",
+      "amount": 6942,
+      "t": 1796577267680
+    },
+    {
+      "signature": "wEgPM6Zs5gHCSmQoazwLP92zxgv7tmJD3oyAMABLbKfwvR5jA93ucVBquCgDqDwRfYDmFAAvSa8vGiNUvCPuFNs",
+      "to": "E4tKGJGG37itnXmrdVTjRHEuY1LxFfwgZeMy4a34Q91U",
+      "amount": 6942,
+      "t": 1796541766097
+    },
+    {
+      "signature": "5PzYeym8SkrqfXFbgdRuCry6CCv37fP1G3WBdc2fwMLQ4CBmEtWFjVWkUriLuhue2caaoUhTGJXFxwzNeAFXPGTw",
+      "to": "8jSKCRsgBJHUMn3jChB4GQeiCq4LqRBcXSUHWbBHyjPv",
+      "amount": 6942,
+      "t": 1796504561250
+    },
+    {
+      "signature": "48FzUbGpNuYHrXxqnCymwVUqG1YxLeEvDaaZs7q8y4yNyCGEA9F5nh834DqUvQj3PKGcMH75RqMvRBZLfM3fJxJo",
+      "to": "6Q6ZGN867DuX35vMz84BqJCzWVnD5snnxUbhKCMXwYeZ",
+      "amount": 6942,
+      "t": 1796487002855
+    },
+    {
+      "signature": "8uUyWWrxHuozucPq4cTU2ZbrRnRuwcUViEESbvJLYpeaj5E9Vcv2wYBzEgzViD2kgKE6rnWfnkU8aKNzZNvUu3M",
+      "to": "EUZ7DP1Q7mjyvz4ZNaGos4vLJpsqjKQa7AL51ofmrCFy",
+      "amount": 6942,
+      "t": 1796486915050
+    },
+    {
+      "signature": "5vjzMyfRdkSfa3Rv5g36zrsPTP4VPVADm7CJwnxqYXbhze1z3NkMRNE1HZZv2TAJzZBNWzJgy6TtErC1gnb9VvtY",
+      "to": "93wrNr7J55ZY3h8AGHLtehhoEecehymbEphTuaL41BsX",
+      "amount": 6942,
+      "t": 1796478273754
     }
   ]
 }
@@ -833,7 +883,7 @@ URL: https://docs.clawdchain.trade/api
 Interactive docs: https://api.clawdchain.trade · Spec: https://api.clawdchain.trade/openapi.json (OpenAPI title "clawd chain API", version 1.0.0). A copy taken on 2026-12-06 is served here as [openapi.snapshot.json](openapi.snapshot.json).
 
 > [!VERIFY]
-> The OpenAPI description says Agave 4.4.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
+> The OpenAPI description says Agave 4.3.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).
 
 ## Routes in the OpenAPI spec
 
@@ -866,10 +916,10 @@ Generated from the spec. URLs use each route's server.
 |---|---|---|
 | `GET` | `https://api.clawdchain.trade/health` | `ok` |
 | `GET` | `https://api.clawdchain.trade/llms.txt` | LLM summary |
-| `GET` | `https://api.clawdchain.trade/.well-known/mcp.json` | MCP manifest (15 tools) |
+| `GET` | `https://api.clawdchain.trade/.well-known/mcp.json` | MCP manifest (22 tools) |
 | `GET` | `https://api.clawdchain.trade/nft` · `/token` · `/agent` | Lookup description and program id |
 | `GET` | `https://api.clawdchain.trade/payments` | Same body as `/x402` |
-| `POST` | `https://mcp.clawdchain.trade/mcp` | MCP JSON-RPC ([MCP](mcp)) |
+| `POST` | `https://clawdchain.trade/mcp` · `https://mcp.clawdchain.trade/mcp` | MCP JSON-RPC ([MCP](mcp)) |
 | `GET` | `https://faucet.clawdchain.trade/quota?address=` · `/balance` · `/recent` · `/stream` · `/health` | [Faucet](faucet) |
 | `GET` | `https://payments.clawdchain.trade/supported` · `/health` · `/discovery/facilitators` · `/registry` | [Payments](payments) |
 | `POST` | `https://payments.clawdchain.trade/verify` · `/settle` | [Payments](payments) |
@@ -892,16 +942,12 @@ curl -s https://rpc.clawdchain.trade -H 'content-type: application/json' \
 
 ```json
 {
-    "jsonrpc": "2.0",
-    "result": {
-        "absoluteSlot": 20194007,
-        "blockHeight": 20193874,
-        "epoch": 46,
-        "slotIndex": 322007,
-        "slotsInEpoch": 432000,
-        "transactionCount": 290180
-    },
-    "id": 1
+  "absoluteSlot": 20291454,
+  "blockHeight": 20291321,
+  "epoch": 46,
+  "slotIndex": 419454,
+  "slotsInEpoch": 432000,
+  "transactionCount": 290207
 }
 ```
 
@@ -917,23 +963,23 @@ curl -s https://rpc.clawdchain.trade -H 'content-type: application/json' \
 
 ```json
 {
-    "address": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
-    "exists": true,
-    "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
-    "program": "other",
-    "lamports": 1141440,
-    "dataSize": 36,
-    "match": false,
-    "expected": "agent"
+  "address": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
+  "exists": true,
+  "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "program": "other",
+  "lamports": 1141440,
+  "dataSize": 36,
+  "match": false,
+  "expected": "agent"
 }
 ```
 
 ```json
 {
-    "kind": "nft",
-    "program": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
-    "lookup": "/nft/{address}",
-    "readOnly": true
+  "kind": "nft",
+  "program": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+  "lookup": "/nft/{address}",
+  "readOnly": true
 }
 ```
 
@@ -941,38 +987,38 @@ curl -s https://rpc.clawdchain.trade -H 'content-type: application/json' \
 
 ```json
 {
-    "network": "clawd",
-    "asset": "CLAWD",
-    "schemes": [
-        "exact",
-        "x402",
-        "mpp"
-    ],
-    "facilitator": "https://payments.clawdchain.trade",
-    "page": "https://payments.clawdchain.trade",
-    "registry": "https://payments.clawdchain.trade/registry",
-    "discovery": "https://payments.clawdchain.trade/discovery/resources",
-    "routes": [
-        "GET /supported",
-        "POST /verify",
-        "POST /settle",
-        "GET /resource"
-    ],
-    "feePayer": "facilitator",
-    "note": "The client signs the CLAWD transfer. The facilitator pays the network fee and submits that authorized transaction. This tool does not sign, settle, or move funds.",
-    "programs": {
-        "core": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
-        "candyMachine": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
-        "candyGuard": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
-        "agentIdentity": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
-        "agentTools": "TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S",
-        "genesis": "GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B",
-        "token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
-        "token2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
-        "tokenMetadata": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
-        "wrappedSol": "So11111111111111111111111111111111111111112",
-        "shield": "2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH"
-    }
+  "network": "clawd",
+  "asset": "CLAWD",
+  "schemes": [
+    "exact",
+    "x402",
+    "mpp"
+  ],
+  "facilitator": "https://payments.clawdchain.trade",
+  "page": "https://payments.clawdchain.trade",
+  "registry": "https://payments.clawdchain.trade/registry",
+  "discovery": "https://payments.clawdchain.trade/discovery/resources",
+  "routes": [
+    "GET /supported",
+    "POST /verify",
+    "POST /settle",
+    "GET /resource"
+  ],
+  "feePayer": "facilitator",
+  "note": "The client signs the CLAWD transfer. The facilitator pays the network fee and submits that authorized transaction. This tool does not sign, settle, or move funds.",
+  "programs": {
+    "core": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+    "candyMachine": "CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J",
+    "candyGuard": "CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ",
+    "agentIdentity": "1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p",
+    "agentTools": "TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S",
+    "genesis": "GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B",
+    "token": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "token2022": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "tokenMetadata": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s",
+    "wrappedSol": "So11111111111111111111111111111111111111112",
+    "shield": "2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH"
+  }
 }
 ```
 
@@ -982,17 +1028,17 @@ URL: https://docs.clawdchain.trade/mcp
 
 # MCP server and agents
 
-Clawd Chain runs a **read-only** remote MCP server so agents can read the chain natively.
+Clawd Chain runs a remote MCP server so agents can work with the chain natively: read the chain and the x402 registry, claim from the faucet with a self-solved proof of work, and register x402 resources and facilitators.
 
 | | |
 |---|---|
-| Endpoint | `https://mcp.clawdchain.trade/mcp` |
+| Endpoint | `https://clawdchain.trade/mcp` · `https://mcp.clawdchain.trade/mcp` (same server) |
 | Transport | Streamable HTTP (JSON-RPC 2.0; batches up to 10) |
 | Protocol version | `2025-03-26` |
 | Rate limit | 30 requests per 10 s per IP |
 | Manifest | https://mcp.clawdchain.trade/ , https://api.clawdchain.trade/.well-known/mcp.json, https://clawdchain.trade/.well-known/mcp.json |
 
-No tool signs, sends, settles, or requests an airdrop. No tool solves the faucet proof of work.
+No tool signs, sends, or settles a transfer. No tool solves the faucet proof of work — `faucet_claim` forwards a challenge **you** solved to the faucet, under the faucet's own limits. The two `register_x402_*` tools perform the same public registry writes as the payments site (listing only; they never move funds).
 
 ## Connect
 
@@ -1001,7 +1047,7 @@ Add it to any MCP client that supports remote streamable-HTTP servers:
 ```json
 {
   "mcpServers": {
-    "clawd-chain": { "url": "https://mcp.clawdchain.trade/mcp" }
+    "clawd-chain": { "url": "https://clawdchain.trade/mcp" }
   }
 }
 ```
@@ -1015,13 +1061,13 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
 
 ```json
 {
-  "slot": 20194036,
+  "slot": 20291582,
   "epoch": 46,
-  "blockHeight": 20193903,
-  "transactionCount": 290180,
+  "blockHeight": 20291449,
+  "transactionCount": 290207,
   "tps": 0,
-  "supplyCLAWD": 506613130.3855756,
-  "version": "4.4.2",
+  "supplyCLAWD": 506613130.3855082,
+  "version": "4.3.2",
   "genesisHash": "BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP",
   "rpc": "https://rpc.clawdchain.trade"
 }
@@ -1090,6 +1136,34 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
   {
     "name": "list_x402_facilitators",
     "description": "Search the public registry of x402 facilitator endpoints. Read-only."
+  },
+  {
+    "name": "list_registry_resources",
+    "description": "List the raw x402 registry entries for paid resources ({total, items}), without the discovery search layer. Read-only; registering is a public POST to the payments service and is not done here."
+  },
+  {
+    "name": "faucet_challenge",
+    "description": "Fetch a fresh faucet proof-of-work challenge ({challenge, bits}). Read-only: solving the challenge and claiming are done by the caller against the faucet; this server never solves or claims."
+  },
+  {
+    "name": "faucet_claim",
+    "description": "Claim 6,942 CLAWD from the faucet with a proof-of-work solution YOU solved: forwards {address, challenge, nonce} to the faucet (POST /airdrop) and returns {signature, amount}. This server never solves the proof of work. Limits: 6,942 per wallet and 13,884 per IP per 12h; challenges expire in 10 minutes and are single-use."
+  },
+  {
+    "name": "register_x402_resource",
+    "description": "Register an x402-paid tool or resource in the public registry (POST /registry/resources on the payments service). Listing only; does not move funds. Public limit: 5 registrations per hour per IP."
+  },
+  {
+    "name": "register_x402_facilitator",
+    "description": "Register an x402 facilitator endpoint in the public registry (POST /registry/facilitators on the payments service). Listing only; does not move funds."
+  },
+  {
+    "name": "rpc_call",
+    "description": "Call a read-only Solana JSON-RPC method through the same allowlist as the explorer relay (POST /api/rpc): getSlot, getEpochInfo, getRecentPerformanceSamples, getBlock, getBlocks, getBlockTime, getTransaction, getAccountInfo, getBalance, getSignaturesForAddress, getSupply, getVersion, getBlockHeight, getTransactionCount, getHealth, getGenesisHash, getClusterNodes, getSignatureStatuses. Write and heavy methods (sendTransaction, simulateTransaction, getProgramAccounts, requestAirdrop, ...) are not exposed here; use the public RPC gateway for those."
+  },
+  {
+    "name": "knowledge_search",
+    "description": "Search the Solana Robotics knowledge index (Cloudflare AI Search instance \"solanarobots\", crawling solanarobotics.org) with a natural-language query. Hybrid vector+keyword retrieval; returns matching chunks. An empty result means the index has not ingested matching content yet. Read-only."
   }
 ]
 ```
@@ -1149,7 +1223,7 @@ curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 
 ## Discovery
 
 - https://clawdchain.trade/llms.txt and https://api.clawdchain.trade/llms.txt
-- https://clawdchain.trade/mcp.json and `/.well-known/mcp.json` (note: the apex manifest lists 13 tools; the API manifest lists 15, adding the two x402 registry tools)
+- https://clawdchain.trade/mcp.json and `/.well-known/mcp.json` — the apex `/mcp` is the same live server as the `mcp.` subdomain (22 tools: the chain reads, the x402 registry reads and writes, a faucet challenge fetch, an allowlisted read-only `rpc_call`, and the faucet claim forward, plus a knowledge_search over the Solana Robotics AI Search index); every manifest lists the same tool set
 - [SKILL.md](skill), an agent skill file for Clawd Chain
 - These docs as plain text: [llms.txt](llms.txt) and [llms-full.txt](llms-full.txt)
 
@@ -1368,36 +1442,36 @@ curl -i 'https://payments.clawdchain.trade/resource?scheme=mpp' # split payment 
 
 ```json
 {
-    "kinds": [
-        {
-            "scheme": "exact",
-            "network": "clawd"
-        },
-        {
-            "scheme": "x402",
-            "network": "clawd"
-        },
-        {
-            "scheme": "mpp",
-            "network": "clawd"
-        }
-    ],
-    "network": "clawd",
-    "feePayer": "CDyCdWngsF6VSEiupdKjjUYju7mL43JHau1cvnygY3fh",
-    "payTo": "ACj9sXAkEn9DKqKku7U9M25YUMurCJxkZpLwtUpwvqsT",
-    "amount": "1000000",
-    "mpp": {
-        "recipients": [
-            {
-                "address": "7Jgfin4u96nwSy73Y2ro3A6A9WYobowueMRqQtp14u98",
-                "amount": "1000000"
-            },
-            {
-                "address": "2JgoJCbcckncKNZQonVKXaT4R2vu9pfM7XPzPybvcprT",
-                "amount": "1000000"
-            }
-        ]
+  "kinds": [
+    {
+      "scheme": "exact",
+      "network": "clawd"
+    },
+    {
+      "scheme": "x402",
+      "network": "clawd"
+    },
+    {
+      "scheme": "mpp",
+      "network": "clawd"
     }
+  ],
+  "network": "clawd",
+  "feePayer": "CDyCdWngsF6VSEiupdKjjUYju7mL43JHau1cvnygY3fh",
+  "payTo": "ACj9sXAkEn9DKqKku7U9M25YUMurCJxkZpLwtUpwvqsT",
+  "amount": "1000000",
+  "mpp": {
+    "recipients": [
+      {
+        "address": "7Jgfin4u96nwSy73Y2ro3A6A9WYobowueMRqQtp14u98",
+        "amount": "1000000"
+      },
+      {
+        "address": "2JgoJCbcckncKNZQonVKXaT4R2vu9pfM7XPzPybvcprT",
+        "amount": "1000000"
+      }
+    ]
+  }
 }
 ```
 
@@ -1446,30 +1520,30 @@ A note is a leaf in the Merkle tree. Spending proves you know a note in the tree
 
 ```json
 {
-    "program": "2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH",
-    "pool": "8sYcUX4s6ebibjdyaNYSKjmqvtT3yGJpBree67uSFcau",
-    "vault": "2G4rRLdMDRuXnKK7HAQW4jPajnuBsw6y9juCDwXNNogA",
-    "tvlClawd": 10,
-    "leaves": 8,
-    "nullifiers": 8,
-    "txCounts": {
-        "deposit": 3,
-        "withdraw": 1
-    },
-    "indexedAt": 1796577891453,
-    "supabase": "off",
-    "caps": {
-        "perDepositClawd": 100,
-        "tvlClawd": 10000
-    }
+  "program": "2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH",
+  "pool": "8sYcUX4s6ebibjdyaNYSKjmqvtT3yGJpBree67uSFcau",
+  "vault": "2G4rRLdMDRuXnKK7HAQW4jPajnuBsw6y9juCDwXNNogA",
+  "tvlClawd": 10,
+  "leaves": 8,
+  "nullifiers": 8,
+  "txCounts": {
+    "deposit": 3,
+    "withdraw": 1
+  },
+  "indexedAt": 1796596131487,
+  "supabase": "off",
+  "caps": {
+    "perDepositClawd": 100,
+    "tvlClawd": 10000
+  }
 }
 ```
 
 ```json
 {
-    "relayer": "46cvxos8nCtwXFaEdivWs6QMpPMUTdyDTfx4FmbdDVCy",
-    "minFeeLamports": 10000000,
-    "balance": 4674906600
+  "relayer": "46cvxos8nCtwXFaEdivWs6QMpPMUTdyDTfx4FmbdDVCy",
+  "minFeeLamports": 10000000,
+  "balance": 4674906600
 }
 ```
 
@@ -1534,29 +1608,7 @@ https://clawdchain.trade/airdrop previews a **planned** airdrop for wallets that
 
 ```json
 {
-  "ok": true,
-  "programs": {
-    "legacy": "8urHiHAX9f3QhWndFQ4xNxFnpXJDovk6qEK6mpGp9mx3",
-    "v2": "7xNWgfCr3ckt8hwEHT8KXDXS6HWPeat25LSJ17A8GJ5K",
-    "amm": "6Bayf1z8ZmhWDPbfdrHAVRkFD9yUn4LHAQKijfEpopy3"
-  },
-  "mode": "planning-only",
-  "snapshot": "live (preview, not final)",
-  "pool": "TBD",
-  "rules": {
-    "launchPoints": 100,
-    "maxLaunchesScored": 5,
-    "pointsPerClawd": 10,
-    "maxVolumePoints": 1000,
-    "minVolumeClawd": 0.05,
-    "minTrades": 2,
-    "pointsPerReferralClawd": 1000,
-    "maxReferralPoints": 500,
-    "washWindowSec": 60,
-    "washFactor": 0.25,
-    "poolTokens": "TBD"
-  },
-  "note": "Trades placed through the website are signed by the house payer and cannot be attributed to a visitor wallet yet. Only wallet-signed launches and trades earn points."
+  "error": "not found"
 }
 ```
 
@@ -1696,6 +1748,10 @@ URL: https://docs.clawdchain.trade/changelog
 
 Dates are when the change landed on the network or in the repository. Sources: `CHANGELOG.md`, `RELEASE.md`, the SDK and the live endpoints.
 
+## Upcoming · Agave 4.4.2
+
+- In-place upgrade of the validator from Agave 4.3.2 to 4.4.2, with the same genesis, ledger and shred version. `getVersion` changes to `solana-core 4.4.2`, feature-set `2681577653`. Wallets need no change. Expect a few minutes of RPC downtime during the switch. Runbook: `UPGRADE-4.4.2.md` in the repository.
+
 ## 2026-12-06 · Docs site
 
 - This documentation site (`docs/site`), served at `/docs/` on the main site and built for `docs.clawdchain.trade`.
@@ -1744,7 +1800,7 @@ Everything here is either contradicted between sources or not yet confirmed by t
 | 2 | **"Anchor layer"** | The repo contains an in-memory Anchor-compatible runtime (`chain/anchor.js`) and the Shield program is an Anchor project. No separately deployed on-chain Anchor layer was found. |
 | 3 | **Own Falcon-512 implementation** | The registry supports the Falcon-512 scheme id. The project's own Falcon-512 implementation is not public or deployed. |
 | 4 | **Community links** | Only X [@clawddevs](https://x.com/clawddevs) and https://request.clawdchain.trade are known. No Discord, Telegram or support email found. |
-| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.4.2 and 6,942 after the 2026-12-06 redeploy. |
+| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.3.2 and 6,942 after the 2026-12-06 redeploy. |
 | 6 | **Deployed source** | Some live routes (`/far`, `/bot`, `/airdrop`, `/network`, `/stats`) are not in this repository's `explorer/server.js`. The deployed explorer is built from a different tree. |
 | 7 | **Caddy configuration** | TLS and host routing on the Hetzner host are done by Caddy; its config is not in the repository. |
 | 8 | **`ao.clawdchain.trade`** | Proxied by Cloudflare and returns 404. Purpose unknown. |

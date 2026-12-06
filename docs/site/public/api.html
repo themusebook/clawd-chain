@@ -13,27 +13,23 @@
 <div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
 <div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api" class="on" aria-current="page">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="api-reference">API reference</h1>
 <p>Interactive docs: <a href="https://api.clawdchain.trade" rel="noopener">https://api.clawdchain.trade</a> · Spec: <a href="https://api.clawdchain.trade/openapi.json" rel="noopener">https://api.clawdchain.trade/openapi.json</a> (OpenAPI title &quot;clawd chain API&quot;, version 1.0.0). A copy taken on 2026-12-06 is served here as <a href="openapi.snapshot.json">openapi.snapshot.json</a>.</p>
-<blockquote class="verify"><p>The OpenAPI description says Agave 4.4.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).</p></blockquote>
+<blockquote class="verify"><p>The OpenAPI description says Agave 4.3.2 with Alpenglow and its faucet route says 6,942 CLAWD per wallet and 13,884 per IP (updated in the 2026-12-06 redeploy; before that it said Agave 2.2.20 and 69 CLAWD).</p></blockquote>
 <h2 id="routes-in-the-openapi-spec">Routes in the OpenAPI spec <a class="anchor" href="#routes-in-the-openapi-spec">#</a></h2>
 <p>Generated from the spec. URLs use each route's server.</p>
 <div class="table"><table><thead><tr><th>Method</th><th>URL</th><th>Summary</th><th>Parameters</th></tr></thead><tbody><tr><td><code>POST</code></td><td><code>https://rpc.clawdchain.trade/rpc</code></td><td>Solana JSON-RPC 2.0</td><td>—</td></tr><tr><td><code>POST</code></td><td><code>https://clawdchain.trade/api/rpc</code></td><td>Explorer data relay (cached, read-only)</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/explorer</code></td><td>Explorer home (HTML)</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/tx/{signature}</code></td><td>Transaction page (HTML)</td><td><code>signature</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/address/{address}</code></td><td>Account page (HTML)</td><td><code>address</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/block/{slot}</code></td><td>Block page (HTML)</td><td><code>slot</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://faucet.clawdchain.trade/challenge</code></td><td>Faucet proof-of-work challenge</td><td>—</td></tr><tr><td><code>POST</code></td><td><code>https://faucet.clawdchain.trade/airdrop</code></td><td>Faucet airdrop (6,942 CLAWD/wallet/12h, 13,884/IP/12h)</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/nft/{address}</code></td><td>Read a Core NFT</td><td><code>address</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/token/{address}</code></td><td>Read a fungible token</td><td><code>address</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/agent/{address}</code></td><td>Read an agent identity</td><td><code>address</code> (path)</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/x402</code></td><td>x402 payment schemes</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/discovery/resources</code></td><td>x402 discovery: registered paid resources</td><td><code>q</code> (query), <code>network</code> (query), <code>limit</code> (query), <code>offset</code> (query)</td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/registry/resources</code></td><td>List registered x402 resources</td><td>—</td></tr><tr><td><code>POST</code></td><td><code>https://payments.clawdchain.trade/registry/resources</code></td><td>Register an x402-paid tool or resource</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/registry/facilitators</code></td><td>List registered x402 facilitators</td><td>—</td></tr><tr><td><code>POST</code></td><td><code>https://payments.clawdchain.trade/registry/facilitators</code></td><td>Register an x402 facilitator endpoint</td><td>—</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/payments</code></td><td>Clawd x402 payment facilitator info</td><td>—</td></tr></tbody></table></div>
 <h2 id="other-live-routes-not-in-the-spec">Other live routes (not in the spec) <a class="anchor" href="#other-live-routes-not-in-the-spec">#</a></h2>
-<div class="table"><table><thead><tr><th>Method</th><th>URL</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/health</code></td><td><code>ok</code></td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/llms.txt</code></td><td>LLM summary</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/.well-known/mcp.json</code></td><td>MCP manifest (15 tools)</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/nft</code> · <code>/token</code> · <code>/agent</code></td><td>Lookup description and program id</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/payments</code></td><td>Same body as <code>/x402</code></td></tr><tr><td><code>POST</code></td><td><code>https://mcp.clawdchain.trade/mcp</code></td><td>MCP JSON-RPC (<a href="mcp">MCP</a>)</td></tr><tr><td><code>GET</code></td><td><code>https://faucet.clawdchain.trade/quota?address=</code> · <code>/balance</code> · <code>/recent</code> · <code>/stream</code> · <code>/health</code></td><td><a href="faucet">Faucet</a></td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/supported</code> · <code>/health</code> · <code>/discovery/facilitators</code> · <code>/registry</code></td><td><a href="payments">Payments</a></td></tr><tr><td><code>POST</code></td><td><code>https://payments.clawdchain.trade/verify</code> · <code>/settle</code></td><td><a href="payments">Payments</a></td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/resource</code></td><td>Demo paid resource, HTTP 402 when unpaid</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/api/faucet/recent</code> · <code>/api/faucet/stream</code></td><td>Faucet feed relay</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/api/airdrop</code> · <code>/api/airdrop/&lt;wallet&gt;</code></td><td><a href="airdrop">Airdrop</a> points preview</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/mcp.json</code> · <code>/.well-known/mcp.json</code> · <code>/llms.txt</code></td><td>Discovery files</td></tr><tr><td><code>GET</code></td><td><code>https://shield.clawdchain.trade/api/stats</code> · <code>/api/commitments?from=0</code> · <code>/api/nullifiers</code> · <code>/api/txs</code> · <code>/api/relayer</code></td><td><a href="shield">Shield</a></td></tr><tr><td><code>POST</code></td><td><code>https://shield.clawdchain.trade/api/relay</code></td><td>Shield relayer</td></tr><tr><td><code>POST</code></td><td><code>https://launch.clawdchain.trade/mcp</code></td><td>Launchpad MCP (<a href="launch">Launchpad</a>)</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Method</th><th>URL</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/health</code></td><td><code>ok</code></td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/llms.txt</code></td><td>LLM summary</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/.well-known/mcp.json</code></td><td>MCP manifest (22 tools)</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/nft</code> · <code>/token</code> · <code>/agent</code></td><td>Lookup description and program id</td></tr><tr><td><code>GET</code></td><td><code>https://api.clawdchain.trade/payments</code></td><td>Same body as <code>/x402</code></td></tr><tr><td><code>POST</code></td><td><code>https://clawdchain.trade/mcp</code> · <code>https://mcp.clawdchain.trade/mcp</code></td><td>MCP JSON-RPC (<a href="mcp">MCP</a>)</td></tr><tr><td><code>GET</code></td><td><code>https://faucet.clawdchain.trade/quota?address=</code> · <code>/balance</code> · <code>/recent</code> · <code>/stream</code> · <code>/health</code></td><td><a href="faucet">Faucet</a></td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/supported</code> · <code>/health</code> · <code>/discovery/facilitators</code> · <code>/registry</code></td><td><a href="payments">Payments</a></td></tr><tr><td><code>POST</code></td><td><code>https://payments.clawdchain.trade/verify</code> · <code>/settle</code></td><td><a href="payments">Payments</a></td></tr><tr><td><code>GET</code></td><td><code>https://payments.clawdchain.trade/resource</code></td><td>Demo paid resource, HTTP 402 when unpaid</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/api/faucet/recent</code> · <code>/api/faucet/stream</code></td><td>Faucet feed relay</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/api/airdrop</code> · <code>/api/airdrop/&lt;wallet&gt;</code></td><td><a href="airdrop">Airdrop</a> points preview</td></tr><tr><td><code>GET</code></td><td><code>https://clawdchain.trade/mcp.json</code> · <code>/.well-known/mcp.json</code> · <code>/llms.txt</code></td><td>Discovery files</td></tr><tr><td><code>GET</code></td><td><code>https://shield.clawdchain.trade/api/stats</code> · <code>/api/commitments?from=0</code> · <code>/api/nullifiers</code> · <code>/api/txs</code> · <code>/api/relayer</code></td><td><a href="shield">Shield</a></td></tr><tr><td><code>POST</code></td><td><code>https://shield.clawdchain.trade/api/relay</code></td><td>Shield relayer</td></tr><tr><td><code>POST</code></td><td><code>https://launch.clawdchain.trade/mcp</code></td><td>Launchpad MCP (<a href="launch">Launchpad</a>)</td></tr></tbody></table></div>
 <h2 id="json-rpc">JSON-RPC <a class="anchor" href="#json-rpc">#</a></h2>
 <p><code>POST https://rpc.clawdchain.trade</code> accepts standard Solana JSON-RPC 2.0; <code>wss://rpc.clawdchain.trade</code> accepts subscriptions. Limits and disabled methods: <a href="network">Network endpoints</a>.</p>
 <pre><code class="lang-bash">curl -s https://rpc.clawdchain.trade -H 'content-type: application/json' \
   -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;getEpochInfo&quot;}'</code></pre>
 <pre><code class="lang-json">{
-    &quot;jsonrpc&quot;: &quot;2.0&quot;,
-    &quot;result&quot;: {
-        &quot;absoluteSlot&quot;: 20194007,
-        &quot;blockHeight&quot;: 20193874,
-        &quot;epoch&quot;: 46,
-        &quot;slotIndex&quot;: 322007,
-        &quot;slotsInEpoch&quot;: 432000,
-        &quot;transactionCount&quot;: 290180
-    },
-    &quot;id&quot;: 1
+  &quot;absoluteSlot&quot;: 20291454,
+  &quot;blockHeight&quot;: 20291321,
+  &quot;epoch&quot;: 46,
+  &quot;slotIndex&quot;: 419454,
+  &quot;slotsInEpoch&quot;: 432000,
+  &quot;transactionCount&quot;: 290207
 }</code></pre>
 <p><code>getFeeRateGovernor</code> (removed in recent Agave versions) returns <code>Method not found</code>.</p>
 <h2 id="explorer-relay">Explorer relay <a class="anchor" href="#explorer-relay">#</a></h2>
@@ -41,55 +37,55 @@
 <h2 id="account-reads">Account reads <a class="anchor" href="#account-reads">#</a></h2>
 <p><code>GET https://api.clawdchain.trade/{nft|token|agent}/{address}</code> decodes an account. When the account is not the expected kind, the response says <code>&quot;match&quot;: false</code>.</p>
 <pre><code class="lang-json">{
-    &quot;address&quot;: &quot;1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p&quot;,
-    &quot;exists&quot;: true,
-    &quot;owner&quot;: &quot;BPFLoaderUpgradeab1e11111111111111111111111&quot;,
-    &quot;program&quot;: &quot;other&quot;,
-    &quot;lamports&quot;: 1141440,
-    &quot;dataSize&quot;: 36,
-    &quot;match&quot;: false,
-    &quot;expected&quot;: &quot;agent&quot;
+  &quot;address&quot;: &quot;1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p&quot;,
+  &quot;exists&quot;: true,
+  &quot;owner&quot;: &quot;BPFLoaderUpgradeab1e11111111111111111111111&quot;,
+  &quot;program&quot;: &quot;other&quot;,
+  &quot;lamports&quot;: 1141440,
+  &quot;dataSize&quot;: 36,
+  &quot;match&quot;: false,
+  &quot;expected&quot;: &quot;agent&quot;
 }</code></pre>
 <pre><code class="lang-json">{
-    &quot;kind&quot;: &quot;nft&quot;,
-    &quot;program&quot;: &quot;CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d&quot;,
-    &quot;lookup&quot;: &quot;/nft/{address}&quot;,
-    &quot;readOnly&quot;: true
+  &quot;kind&quot;: &quot;nft&quot;,
+  &quot;program&quot;: &quot;CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d&quot;,
+  &quot;lookup&quot;: &quot;/nft/{address}&quot;,
+  &quot;readOnly&quot;: true
 }</code></pre>
 <h2 id="x402-info">x402 info <a class="anchor" href="#x402-info">#</a></h2>
 <pre><code class="lang-json">{
-    &quot;network&quot;: &quot;clawd&quot;,
-    &quot;asset&quot;: &quot;CLAWD&quot;,
-    &quot;schemes&quot;: [
-        &quot;exact&quot;,
-        &quot;x402&quot;,
-        &quot;mpp&quot;
-    ],
-    &quot;facilitator&quot;: &quot;https://payments.clawdchain.trade&quot;,
-    &quot;page&quot;: &quot;https://payments.clawdchain.trade&quot;,
-    &quot;registry&quot;: &quot;https://payments.clawdchain.trade/registry&quot;,
-    &quot;discovery&quot;: &quot;https://payments.clawdchain.trade/discovery/resources&quot;,
-    &quot;routes&quot;: [
-        &quot;GET /supported&quot;,
-        &quot;POST /verify&quot;,
-        &quot;POST /settle&quot;,
-        &quot;GET /resource&quot;
-    ],
-    &quot;feePayer&quot;: &quot;facilitator&quot;,
-    &quot;note&quot;: &quot;The client signs the CLAWD transfer. The facilitator pays the network fee and submits that authorized transaction. This tool does not sign, settle, or move funds.&quot;,
-    &quot;programs&quot;: {
-        &quot;core&quot;: &quot;CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d&quot;,
-        &quot;candyMachine&quot;: &quot;CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J&quot;,
-        &quot;candyGuard&quot;: &quot;CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ&quot;,
-        &quot;agentIdentity&quot;: &quot;1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p&quot;,
-        &quot;agentTools&quot;: &quot;TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S&quot;,
-        &quot;genesis&quot;: &quot;GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B&quot;,
-        &quot;token&quot;: &quot;TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA&quot;,
-        &quot;token2022&quot;: &quot;TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb&quot;,
-        &quot;tokenMetadata&quot;: &quot;metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s&quot;,
-        &quot;wrappedSol&quot;: &quot;So11111111111111111111111111111111111111112&quot;,
-        &quot;shield&quot;: &quot;2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH&quot;
-    }
+  &quot;network&quot;: &quot;clawd&quot;,
+  &quot;asset&quot;: &quot;CLAWD&quot;,
+  &quot;schemes&quot;: [
+    &quot;exact&quot;,
+    &quot;x402&quot;,
+    &quot;mpp&quot;
+  ],
+  &quot;facilitator&quot;: &quot;https://payments.clawdchain.trade&quot;,
+  &quot;page&quot;: &quot;https://payments.clawdchain.trade&quot;,
+  &quot;registry&quot;: &quot;https://payments.clawdchain.trade/registry&quot;,
+  &quot;discovery&quot;: &quot;https://payments.clawdchain.trade/discovery/resources&quot;,
+  &quot;routes&quot;: [
+    &quot;GET /supported&quot;,
+    &quot;POST /verify&quot;,
+    &quot;POST /settle&quot;,
+    &quot;GET /resource&quot;
+  ],
+  &quot;feePayer&quot;: &quot;facilitator&quot;,
+  &quot;note&quot;: &quot;The client signs the CLAWD transfer. The facilitator pays the network fee and submits that authorized transaction. This tool does not sign, settle, or move funds.&quot;,
+  &quot;programs&quot;: {
+    &quot;core&quot;: &quot;CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d&quot;,
+    &quot;candyMachine&quot;: &quot;CMACYFENjoBMHzapRXyo1JZkVS6EtaDDzkjMrmQLvr4J&quot;,
+    &quot;candyGuard&quot;: &quot;CMAGAKJ67e9hRZgfC5SFTbZH8MgEmtqazKXjmkaJjWTJ&quot;,
+    &quot;agentIdentity&quot;: &quot;1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p&quot;,
+    &quot;agentTools&quot;: &quot;TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S&quot;,
+    &quot;genesis&quot;: &quot;GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B&quot;,
+    &quot;token&quot;: &quot;TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA&quot;,
+    &quot;token2022&quot;: &quot;TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb&quot;,
+    &quot;tokenMetadata&quot;: &quot;metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s&quot;,
+    &quot;wrappedSol&quot;: &quot;So11111111111111111111111111111111111111112&quot;,
+    &quot;shield&quot;: &quot;2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH&quot;
+  }
 }</code></pre></article>
 <div class="pn"><a href="sdk">← SDK (Rust and JS)</a><a href="mcp">MCP server and agents →</a></div>
 <footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/api.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main><nav class="toc"><div class="nav-h">On this page</div><a class="l2" href="#routes-in-the-openapi-spec">Routes in the OpenAPI spec</a><a class="l2" href="#other-live-routes-not-in-the-spec">Other live routes (not in the spec)</a><a class="l2" href="#json-rpc">JSON-RPC</a><a class="l2" href="#explorer-relay">Explorer relay</a><a class="l2" href="#account-reads">Account reads</a><a class="l2" href="#x402-info">x402 info</a></nav></div>

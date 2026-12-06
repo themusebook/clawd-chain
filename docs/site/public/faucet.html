@@ -26,27 +26,81 @@
 <div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/</code></td><td>Faucet web page</td></tr><tr><td><code>GET</code></td><td><code>/challenge</code></td><td><code>{ challenge, bits }</code></td></tr><tr><td><code>POST</code></td><td><code>/airdrop</code></td><td>Transfer signature, or an error for bad address, bad or reused challenge, weak proof, or quota</td></tr><tr><td><code>GET</code></td><td><code>/quota?address=&lt;addr&gt;</code></td><td><code>{ walletRemaining, ipRemaining }</code> in CLAWD</td></tr><tr><td><code>GET</code></td><td><code>/balance</code></td><td>Faucet wallet address, its CLAWD balance and claims left</td></tr><tr><td><code>GET</code></td><td><code>/recent?limit=&lt;n&gt;</code></td><td>Recent drops: amount, explorer, items</td></tr><tr><td><code>GET</code></td><td><code>/stream</code></td><td>Server-sent events feed of new drops</td></tr><tr><td><code>GET</code></td><td><code>/pow.js</code></td><td>The browser proof-of-work script</td></tr><tr><td><code>GET</code></td><td><code>/health</code></td><td><code>{ &quot;ok&quot;: true }</code></td></tr></tbody></table></div>
 <p>Live responses:</p>
 <pre><code class="lang-json">{
-    &quot;challenge&quot;: &quot;1796577889207.28b548a5b19d0ffd.f6cf7fff8df62521d643226c4aea1147&quot;,
-    &quot;bits&quot;: 20
+  &quot;challenge&quot;: &quot;1796596122681.7b1973fd6f02a71f.4c41149bdbffecf4fca63c40ed45c6e6&quot;,
+  &quot;bits&quot;: 20
 }</code></pre>
 <pre><code class="lang-json">{
-    &quot;walletRemaining&quot;: 6942,
-    &quot;ipRemaining&quot;: 13884
+  &quot;walletRemaining&quot;: 6942,
+  &quot;ipRemaining&quot;: 13884
 }</code></pre>
 <pre><code class="lang-json">{
-    &quot;address&quot;: &quot;3gGxCtJ8Npqp26rDFfpa4u4Px8eniF3oxjPS3RMDqYJJ&quot;,
-    &quot;clawd&quot;: 499885216.99964,
-    &quot;claimsLeft&quot;: 72008
+  &quot;address&quot;: &quot;3gGxCtJ8Npqp26rDFfpa4u4Px8eniF3oxjPS3RMDqYJJ&quot;,
+  &quot;clawd&quot;: 499864390.999625,
+  &quot;claimsLeft&quot;: 72005
 }</code></pre>
 <pre><code class="lang-json">{
   &quot;amount&quot;: 6942,
   &quot;explorer&quot;: &quot;https://clawdchain.trade&quot;,
   &quot;items&quot;: [
     {
-      &quot;signature&quot;: &quot;&lt;signature&gt;&quot;,
-      &quot;to&quot;: &quot;&lt;wallet address&gt;&quot;,
+      &quot;signature&quot;: &quot;26Wn5DFnWnkYiyezvkWxcTbfBwtjQew1ei18xznUkN6oLUiHQzQefCb6ahFxabKdw3ZzfyV6EavmgXoy83wAZLqi&quot;,
+      &quot;to&quot;: &quot;4dDZ7EadeViSQjzvXSGgZR9dvQvhgacZxAetqQZ7mAMX&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796585079982
+    },
+    {
+      &quot;signature&quot;: &quot;3icyBZfuVupc8xp1okTNWbnMFdADafcfLY7n62ZSYFi8BJCirRJoAJEfS4etDn87R8gYLGSkoYS3aiUjjH8E4NZn&quot;,
+      &quot;to&quot;: &quot;aAxSNrfUnwHE636VxxgBqDdvWoQ8aHFc9jaD7GsHxfv&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796584917768
+    },
+    {
+      &quot;signature&quot;: &quot;5mT1uSSHbtdQRLuuGaWwaD87LEUDNoyTNJZJjoZ5cHhTUEw1SqDRJjzfWvuYdJcvG2ne7C7dSaDZuzKmCwHm2UUx&quot;,
+      &quot;to&quot;: &quot;BvfU7apVP48GBhFfoUgkyx6qx7ie6LuxKB55HmYFhFwH&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796584306468
+    },
+    {
+      &quot;signature&quot;: &quot;kMvUhaF7DmcuHGpAThhkHa1WQh3nh5HVoUdrD7ypc8NZF6X6yaih3JhGeX9Hw2AC7ribwyNECWjo2p5onB7U9bc&quot;,
+      &quot;to&quot;: &quot;5Q6L2rGTs9jHM8e9kETjqpEoR3rrxUajEF3JYCknQN48&quot;,
       &quot;amount&quot;: 6942,
       &quot;t&quot;: 1796577386974
+    },
+    {
+      &quot;signature&quot;: &quot;2JMTMAcuTjiqavryTjocoLZFUYmUG34t2gadAuuFGTVDEr2MbuYyGvJ7hrroMtSAYWKL6e4XbN2NQ9ZVbtWA79ej&quot;,
+      &quot;to&quot;: &quot;KDie6VejvbuwVZymAywM8rFfc55sA6b2mSwm8487f88&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796577267680
+    },
+    {
+      &quot;signature&quot;: &quot;wEgPM6Zs5gHCSmQoazwLP92zxgv7tmJD3oyAMABLbKfwvR5jA93ucVBquCgDqDwRfYDmFAAvSa8vGiNUvCPuFNs&quot;,
+      &quot;to&quot;: &quot;E4tKGJGG37itnXmrdVTjRHEuY1LxFfwgZeMy4a34Q91U&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796541766097
+    },
+    {
+      &quot;signature&quot;: &quot;5PzYeym8SkrqfXFbgdRuCry6CCv37fP1G3WBdc2fwMLQ4CBmEtWFjVWkUriLuhue2caaoUhTGJXFxwzNeAFXPGTw&quot;,
+      &quot;to&quot;: &quot;8jSKCRsgBJHUMn3jChB4GQeiCq4LqRBcXSUHWbBHyjPv&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796504561250
+    },
+    {
+      &quot;signature&quot;: &quot;48FzUbGpNuYHrXxqnCymwVUqG1YxLeEvDaaZs7q8y4yNyCGEA9F5nh834DqUvQj3PKGcMH75RqMvRBZLfM3fJxJo&quot;,
+      &quot;to&quot;: &quot;6Q6ZGN867DuX35vMz84BqJCzWVnD5snnxUbhKCMXwYeZ&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796487002855
+    },
+    {
+      &quot;signature&quot;: &quot;8uUyWWrxHuozucPq4cTU2ZbrRnRuwcUViEESbvJLYpeaj5E9Vcv2wYBzEgzViD2kgKE6rnWfnkU8aKNzZNvUu3M&quot;,
+      &quot;to&quot;: &quot;EUZ7DP1Q7mjyvz4ZNaGos4vLJpsqjKQa7AL51ofmrCFy&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796486915050
+    },
+    {
+      &quot;signature&quot;: &quot;5vjzMyfRdkSfa3Rv5g36zrsPTP4VPVADm7CJwnxqYXbhze1z3NkMRNE1HZZv2TAJzZBNWzJgy6TtErC1gnb9VvtY&quot;,
+      &quot;to&quot;: &quot;93wrNr7J55ZY3h8AGHLtehhoEecehymbEphTuaL41BsX&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796478273754
     }
   ]
 }</code></pre>

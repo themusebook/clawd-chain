@@ -17,29 +17,7 @@
 <h2 id="rules-live-api-airdrop-2026-12-06">Rules (live <code>/api/airdrop</code>, 2026-12-06) <a class="anchor" href="#rules-live-api-airdrop-2026-12-06">#</a></h2>
 <ul><li><strong>Launch:</strong> 100 points per token launched from your own wallet, up to 5 launches.</li><li><strong>Trade:</strong> 10 points per CLAWD of volume, up to 1,000 points. At least 0.05 CLAWD of volume and 2 trades.</li><li><strong>Fair play:</strong> quick buy→sell round trips on the same token within 60 s count at 25%. House, team and test wallets are excluded. Only trades signed by your own wallet count.</li><li>The API also lists referral parameters (<code>pointsPerReferralClawd</code> 1,000, <code>maxReferralPoints</code> 500) that the page does not describe: <span class="tv">to verify</span>.</li></ul>
 <pre><code class="lang-json">{
-  &quot;ok&quot;: true,
-  &quot;programs&quot;: {
-    &quot;legacy&quot;: &quot;8urHiHAX9f3QhWndFQ4xNxFnpXJDovk6qEK6mpGp9mx3&quot;,
-    &quot;v2&quot;: &quot;7xNWgfCr3ckt8hwEHT8KXDXS6HWPeat25LSJ17A8GJ5K&quot;,
-    &quot;amm&quot;: &quot;6Bayf1z8ZmhWDPbfdrHAVRkFD9yUn4LHAQKijfEpopy3&quot;
-  },
-  &quot;mode&quot;: &quot;planning-only&quot;,
-  &quot;snapshot&quot;: &quot;live (preview, not final)&quot;,
-  &quot;pool&quot;: &quot;TBD&quot;,
-  &quot;rules&quot;: {
-    &quot;launchPoints&quot;: 100,
-    &quot;maxLaunchesScored&quot;: 5,
-    &quot;pointsPerClawd&quot;: 10,
-    &quot;maxVolumePoints&quot;: 1000,
-    &quot;minVolumeClawd&quot;: 0.05,
-    &quot;minTrades&quot;: 2,
-    &quot;pointsPerReferralClawd&quot;: 1000,
-    &quot;maxReferralPoints&quot;: 500,
-    &quot;washWindowSec&quot;: 60,
-    &quot;washFactor&quot;: 0.25,
-    &quot;poolTokens&quot;: &quot;TBD&quot;
-  },
-  &quot;note&quot;: &quot;Trades placed through the website are signed by the house payer and cannot be attributed to a visitor wallet yet. Only wallet-signed launches and trades earn points.&quot;
+  &quot;error&quot;: &quot;not found&quot;
 }</code></pre>
 <h2 id="timeline-from-the-page">Timeline (from the page) <a class="anchor" href="#timeline-from-the-page">#</a></h2>
 <ol><li>Now: points preview.</li><li>Wallet-signed trading ships, so trades can be credited.</li><li>Final snapshot date announced, then the snapshot is taken.</li><li>Allocation published with a 7-day review window.</li><li>Claim opens.</li></ol>

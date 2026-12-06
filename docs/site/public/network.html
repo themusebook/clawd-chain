@@ -15,22 +15,18 @@
 <h2 id="core-parameters">Core parameters <a class="anchor" href="#core-parameters">#</a></h2>
 <div class="table"><table><thead><tr><th>Field</th><th>Value</th><th>How it was checked</th></tr></thead><tbody><tr><td>HTTP RPC</td><td><code>https://rpc.clawdchain.trade</code></td><td><code>getHealth</code> → <code>ok</code></td></tr><tr><td>WebSocket</td><td><code>wss://rpc.clawdchain.trade</code></td><td><code>slotSubscribe</code> notifications received (Backpack listing test, 2026-12-06)</td></tr><tr><td>Genesis hash</td><td><code>BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP</code></td><td><code>getGenesisHash</code></td></tr><tr><td>Previous genesis (retired 2026-10-22)</td><td><code>7nu7q65M7dhJu9j6Zo1XkL4VRfMdg8544Xy62KR8TiHY</code></td><td>README, CHANGELOG</td></tr><tr><td>Validator client</td><td>Agave <code>solana-core</code> 4.4.2, feature-set 2681577653</td><td><code>getVersion</code></td></tr><tr><td>Shred version</td><td>1106</td><td><code>getClusterNodes</code></td></tr><tr><td>Epoch schedule</td><td>432,000 slots per epoch, no warmup</td><td><code>getEpochSchedule</code></td></tr><tr><td>Native coin</td><td>CLAWD, 9 decimals</td><td>README, wrapped native mint decimals</td></tr><tr><td>CAIP-2 style id</td><td><code>solana:BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5</code></td><td>Derived by the Solana CAIP-2 convention (first 32 characters of the genesis hash). Not registered anywhere.</td></tr><tr><td>Gossip entrypoint</td><td><code>95.216.154.157:8000</code></td><td><code>getClusterNodes</code></td></tr><tr><td>Validators</td><td>1 current, 0 delinquent</td><td><code>getVoteAccounts</code></td></tr></tbody></table></div>
 <pre><code class="lang-json">{
-    &quot;jsonrpc&quot;: &quot;2.0&quot;,
-    &quot;result&quot;: {
-        &quot;feature-set&quot;: 2681577653,
-        &quot;solana-core&quot;: &quot;4.4.2&quot;
-    },
-    &quot;id&quot;: 1
+  &quot;feature-set&quot;: 3383571666,
+  &quot;solana-core&quot;: &quot;4.3.2&quot;
 }</code></pre>
 <h2 id="public-rpc-limits">Public RPC limits <a class="anchor" href="#public-rpc-limits">#</a></h2>
 <ul><li>About <strong>40 requests per 10 s per IP</strong>. A batch counts per call, maximum 10 calls per batch.</li><li><strong>5 concurrent WebSockets</strong> per IP.</li><li>Disabled: <code>getProgramAccounts</code>, <code>getLargestAccounts</code>, <code>requestAirdrop</code>. They return error <code>-32403</code>:</li></ul>
 <pre><code class="lang-json">{
-    &quot;jsonrpc&quot;: &quot;2.0&quot;,
-    &quot;id&quot;: 1,
-    &quot;error&quot;: {
-        &quot;code&quot;: -32403,
-        &quot;message&quot;: &quot;method getProgramAccounts disabled on public RPC&quot;
-    }
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;error&quot;: {
+    &quot;code&quot;: -32403,
+    &quot;message&quot;: &quot;method getProgramAccounts disabled on public RPC&quot;
+  }
 }</code></pre>
 <ul><li>CORS: <code>access-control-allow-origin: *</code>.</li><li><code>GET https://rpc.clawdchain.trade/</code> returns a plain-text hint: <code>clawd chain RPC. POST JSON-RPC here; wss:// for subscriptions.</code></li></ul>
 <p>Need program-account scans? Use the <a href="api">API</a> or <a href="mcp">MCP</a> lookups, or run your own validator (<a href="validators">Validators</a>).</p>

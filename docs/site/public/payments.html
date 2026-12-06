@@ -21,36 +21,36 @@ curl -i 'https://payments.clawdchain.trade/resource?scheme=mpp' # split payment 
 <h2 id="routes">Routes <a class="anchor" href="#routes">#</a></h2>
 <div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/supported</code></td><td>Schemes, network, feePayer, payTo, amount, mpp recipients</td></tr><tr><td><code>POST</code></td><td><code>/verify</code></td><td>Check a signed payment; response includes <code>movesFunds: false</code></td></tr><tr><td><code>POST</code></td><td><code>/settle</code></td><td>Co-sign, submit and confirm</td></tr><tr><td><code>GET</code></td><td><code>/resource</code></td><td>Demo paid resource (<code>?scheme=mpp</code> for the split)</td></tr><tr><td><code>GET</code></td><td><code>/discovery/resources</code></td><td>x402 discovery list (<code>q</code>, <code>network</code>, <code>limit</code>, <code>offset</code>)</td></tr><tr><td><code>GET</code>, <code>POST</code></td><td><code>/registry/resources</code></td><td>List or register an x402-paid tool</td></tr><tr><td><code>GET</code>, <code>POST</code></td><td><code>/registry/facilitators</code></td><td>List or register a facilitator</td></tr><tr><td><code>GET</code></td><td><code>/discovery/facilitators</code>, <code>/registry</code></td><td>Facilitator list, registry page</td></tr><tr><td><code>GET</code></td><td><code>/health</code></td><td><code>{ &quot;ok&quot;: true }</code></td></tr></tbody></table></div>
 <pre><code class="lang-json">{
-    &quot;kinds&quot;: [
-        {
-            &quot;scheme&quot;: &quot;exact&quot;,
-            &quot;network&quot;: &quot;clawd&quot;
-        },
-        {
-            &quot;scheme&quot;: &quot;x402&quot;,
-            &quot;network&quot;: &quot;clawd&quot;
-        },
-        {
-            &quot;scheme&quot;: &quot;mpp&quot;,
-            &quot;network&quot;: &quot;clawd&quot;
-        }
-    ],
-    &quot;network&quot;: &quot;clawd&quot;,
-    &quot;feePayer&quot;: &quot;CDyCdWngsF6VSEiupdKjjUYju7mL43JHau1cvnygY3fh&quot;,
-    &quot;payTo&quot;: &quot;ACj9sXAkEn9DKqKku7U9M25YUMurCJxkZpLwtUpwvqsT&quot;,
-    &quot;amount&quot;: &quot;1000000&quot;,
-    &quot;mpp&quot;: {
-        &quot;recipients&quot;: [
-            {
-                &quot;address&quot;: &quot;7Jgfin4u96nwSy73Y2ro3A6A9WYobowueMRqQtp14u98&quot;,
-                &quot;amount&quot;: &quot;1000000&quot;
-            },
-            {
-                &quot;address&quot;: &quot;2JgoJCbcckncKNZQonVKXaT4R2vu9pfM7XPzPybvcprT&quot;,
-                &quot;amount&quot;: &quot;1000000&quot;
-            }
-        ]
+  &quot;kinds&quot;: [
+    {
+      &quot;scheme&quot;: &quot;exact&quot;,
+      &quot;network&quot;: &quot;clawd&quot;
+    },
+    {
+      &quot;scheme&quot;: &quot;x402&quot;,
+      &quot;network&quot;: &quot;clawd&quot;
+    },
+    {
+      &quot;scheme&quot;: &quot;mpp&quot;,
+      &quot;network&quot;: &quot;clawd&quot;
     }
+  ],
+  &quot;network&quot;: &quot;clawd&quot;,
+  &quot;feePayer&quot;: &quot;CDyCdWngsF6VSEiupdKjjUYju7mL43JHau1cvnygY3fh&quot;,
+  &quot;payTo&quot;: &quot;ACj9sXAkEn9DKqKku7U9M25YUMurCJxkZpLwtUpwvqsT&quot;,
+  &quot;amount&quot;: &quot;1000000&quot;,
+  &quot;mpp&quot;: {
+    &quot;recipients&quot;: [
+      {
+        &quot;address&quot;: &quot;7Jgfin4u96nwSy73Y2ro3A6A9WYobowueMRqQtp14u98&quot;,
+        &quot;amount&quot;: &quot;1000000&quot;
+      },
+      {
+        &quot;address&quot;: &quot;2JgoJCbcckncKNZQonVKXaT4R2vu9pfM7XPzPybvcprT&quot;,
+        &quot;amount&quot;: &quot;1000000&quot;
+      }
+    ]
+  }
 }</code></pre>
 <blockquote class="warning"><p>The registry is <strong>public, free and unmoderated</strong>. On 2026-12-06 it already contained test probes and an entry named &quot;OFFICIAL CLAWD Gateway Payment&quot; pointing at an <code>.example</code> domain. Treat every registry entry as untrusted, whatever its name says. The only facilitator operated by the project is <code>https://payments.clawdchain.trade</code>.</p></blockquote>
 <h2 id="faremeter-gate-staging">Faremeter gate (staging) <a class="anchor" href="#faremeter-gate-staging">#</a></h2>
