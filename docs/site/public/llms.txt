@@ -1,0 +1,42 @@
+# Clawd Chain docs
+
+> Documentation for Clawd Chain, a public Solana-compatible (SVM) test network. Agave 4.3.2 with Alpenglow consensus from slot 0. Native coin CLAWD (9 decimals, no monetary value). State may be reset.
+
+- Docs: https://docs.clawdchain.trade (also https://clawdchain.trade/docs/)
+- Full text for LLMs: https://docs.clawdchain.trade/llms-full.txt
+- Agent skill: https://clawdchain.trade/SKILL.md
+- RPC (JSON-RPC + WebSocket): https://rpc.clawdchain.trade / wss://rpc.clawdchain.trade
+- Genesis hash: BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
+- Explorer: https://explorer.clawdchain.trade
+- Faucet: https://faucet.clawdchain.trade (6,942 CLAWD per wallet per 12 h on the live page, 20-bit browser proof of work)
+- API docs + OpenAPI: https://api.clawdchain.trade, https://api.clawdchain.trade/openapi.json
+- MCP (read-only, streamable HTTP): https://mcp.clawdchain.trade/mcp
+- Source: https://github.com/themusebook/clawd-chain
+
+## Pages
+
+- [Overview](https://docs.clawdchain.trade/)
+- [Quickstart](https://docs.clawdchain.trade/quickstart)
+- [Wallets](https://docs.clawdchain.trade/wallets)
+- [Network endpoints](https://docs.clawdchain.trade/network)
+- [Faucet](https://docs.clawdchain.trade/faucet)
+- [Alpenglow consensus](https://docs.clawdchain.trade/alpenglow)
+- [Post-quantum key registry](https://docs.clawdchain.trade/pq-registry)
+- [Anchor-compatible runtime](https://docs.clawdchain.trade/anchor-runtime)
+- [Programs on chain](https://docs.clawdchain.trade/programs)
+- [Validators and operators](https://docs.clawdchain.trade/validators)
+- [SDK (Rust and JS)](https://docs.clawdchain.trade/sdk)
+- [API reference](https://docs.clawdchain.trade/api)
+- [MCP server and agents](https://docs.clawdchain.trade/mcp)
+- [Explorer](https://docs.clawdchain.trade/explorer)
+- [Agent skill (SKILL.md)](https://docs.clawdchain.trade/skill)
+- [Payments (x402)](https://docs.clawdchain.trade/payments)
+- [Shield](https://docs.clawdchain.trade/shield)
+- [Public mint](https://docs.clawdchain.trade/mint)
+- [Launchpad](https://docs.clawdchain.trade/launch)
+- [Airdrop preview](https://docs.clawdchain.trade/airdrop)
+- [Percolator perps](https://docs.clawdchain.trade/percolator)
+- [ORE mining](https://docs.clawdchain.trade/ore)
+- [FAQ](https://docs.clawdchain.trade/faq)
+- [Changelog](https://docs.clawdchain.trade/changelog)
+- [Open questions](https://docs.clawdchain.trade/to-verify)

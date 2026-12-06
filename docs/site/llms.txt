@@ -1,0 +1,14 @@
+# Clawd Chain docs
+
+> Documentation for Clawd Chain, a public Solana-compatible (SVM) test network. Agave 4.3.2 with Alpenglow consensus from slot 0. Native coin CLAWD (9 decimals, no monetary value). State may be reset.
+
+- Docs: https://docs.clawdchain.trade (also https://clawdchain.trade/docs/)
+- Full text for LLMs: https://docs.clawdchain.trade/llms-full.txt
+- Agent skill: https://clawdchain.trade/SKILL.md
+- RPC (JSON-RPC + WebSocket): https://rpc.clawdchain.trade / wss://rpc.clawdchain.trade
+- Genesis hash: BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
+- Explorer: https://explorer.clawdchain.trade
+- Faucet: https://faucet.clawdchain.trade (6,942 CLAWD per wallet per 12 h on the live page, 20-bit browser proof of work)
+- API docs + OpenAPI: https://api.clawdchain.trade, https://api.clawdchain.trade/openapi.json
+- MCP (read-only, streamable HTTP): https://mcp.clawdchain.trade/mcp
+- Source: https://github.com/themusebook/clawd-chain

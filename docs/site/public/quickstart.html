@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quickstart · Clawd Chain docs</title><meta name="description" content="Connect to Clawd Chain, get test CLAWD and send your first transaction.">
+<link rel="canonical" href="https://docs.clawdchain.trade/quickstart"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart" class="on" aria-current="page">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="quickstart">Quickstart</h1>
+<p>Five minutes from nothing to a confirmed transaction on Clawd Chain.</p>
+<blockquote class="warning"><p>Use a <strong>fresh wallet</strong>. Do not reuse the wallet that holds your real funds. CLAWD is a test coin with no value.</p></blockquote>
+<h2 id="1-point-a-wallet-or-the-cli-at-the-rpc">1. Point a wallet or the CLI at the RPC <a class="anchor" href="#1-point-a-wallet-or-the-cli-at-the-rpc">#</a></h2>
+<p><strong>Wallet (Backpack, Phantom, Solflare):</strong> set a custom RPC of <code>https://rpc.clawdchain.trade</code> on the wallet's Solana network. Step-by-step: <a href="wallets">Wallets</a>.</p>
+<p><strong>Solana CLI:</strong></p>
+<pre><code class="lang-bash">solana config set --url https://rpc.clawdchain.trade
+solana genesis-hash      # BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP
+solana cluster-version   # 4.3.2
+solana-keygen new -o ~/clawd-test.json   # a throwaway key for this test network
+solana address -k ~/clawd-test.json</code></pre>
+<h2 id="2-get-free-test-clawd">2. Get free test CLAWD <a class="anchor" href="#2-get-free-test-clawd">#</a></h2>
+<p>Open <a href="https://faucet.clawdchain.trade" rel="noopener">https://faucet.clawdchain.trade</a>, paste your address and claim. Your browser solves a 20-bit proof of work (usually a few seconds). The live faucet pays 6,942 CLAWD per wallet every 12 hours. Details: <a href="faucet">Faucet</a>.</p>
+<p><code>solana airdrop</code> does <strong>not</strong> work: <code>requestAirdrop</code> is disabled on the public RPC.</p>
+<h2 id="3-send-a-transaction">3. Send a transaction <a class="anchor" href="#3-send-a-transaction">#</a></h2>
+<pre><code class="lang-bash">solana balance -k ~/clawd-test.json
+solana transfer --allow-unfunded-recipient -k ~/clawd-test.json &lt;RECIPIENT_ADDRESS&gt; 1</code></pre>
+<p>Open the signature in the explorer: <code>https://explorer.clawdchain.trade/tx/&lt;signature&gt;</code>.</p>
+<h2 id="4-read-the-chain-from-code">4. Read the chain from code <a class="anchor" href="#4-read-the-chain-from-code">#</a></h2>
+<pre><code class="lang-js">// npm i @solana/web3.js
+const { Connection, PublicKey, LAMPORTS_PER_SOL } = require('@solana/web3.js');
+const conn = new Connection('https://rpc.clawdchain.trade', { wsEndpoint: 'wss://rpc.clawdchain.trade', commitment: 'confirmed' });
+(async () =&gt; {
+  console.log(await conn.getVersion());                       // { 'solana-core': '4.3.2', ... }
+  const lamports = await conn.getBalance(new PublicKey('&lt;ADDRESS&gt;'));
+  console.log(lamports / LAMPORTS_PER_SOL, 'CLAWD');           // CLAWD uses 9 decimals, like SOL
+})();</code></pre>
+<h2 id="5-try-an-app">5. Try an app <a class="anchor" href="#5-try-an-app">#</a></h2>
+<p><a href="launch">Launchpad</a>, <a href="mint">Public mint</a>, <a href="percolator">Percolator</a>, <a href="shield">Shield</a> and the <a href="airdrop">Airdrop preview</a>. Agents can start with the <a href="mcp">MCP server</a> or <a href="skill">SKILL.md</a>.</p>
+<h2 id="troubleshooting">Troubleshooting <a class="anchor" href="#troubleshooting">#</a></h2>
+<div class="table"><table><thead><tr><th>Symptom</th><th>Fix</th></tr></thead><tbody><tr><td>Balance is 0 or looks like mainnet</td><td>Check the wallet's RPC is the custom Clawd Chain URL. The explorer is the source of truth.</td></tr><tr><td>Wallet errors after 2026-10-22</td><td>The chain moved to a new genesis. Remove the custom RPC and add it again.</td></tr><tr><td>HTTP 429</td><td>Public RPC limit (about 40 requests per 10 s per IP). Wait about ten seconds.</td></tr><tr><td><code>method ... disabled on public RPC</code></td><td><code>getProgramAccounts</code>, <code>getLargestAccounts</code> and <code>requestAirdrop</code> are off. Use the API, MCP, or faucet.</td></tr></tbody></table></div></article>
+<div class="pn"><a href="./">← Overview</a><a href="wallets">Wallets →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/quickstart.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main><nav class="toc"><div class="nav-h">On this page</div><a class="l2" href="#1-point-a-wallet-or-the-cli-at-the-rpc">1. Point a wallet or the CLI at the RPC</a><a class="l2" href="#2-get-free-test-clawd">2. Get free test CLAWD</a><a class="l2" href="#3-send-a-transaction">3. Send a transaction</a><a class="l2" href="#4-read-the-chain-from-code">4. Read the chain from code</a><a class="l2" href="#5-try-an-app">5. Try an app</a><a class="l2" href="#troubleshooting">Troubleshooting</a></nav></div>
+<script src="search.js" defer></script></body></html>

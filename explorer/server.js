@@ -4,6 +4,9 @@ const PORT = +process.env.PORT || 8080;
 const RPC = process.env.VALIDATOR_RPC || 'http://95.216.154.157:8080';
 const MINT_DIR = process.env.MINT_DIR || path.join(__dirname, '..', 'mint');
 const CHAIN_DIR = process.env.CHAIN_DIR || path.join(__dirname, '..', 'chain');
+// Docs site (docs/site/public, built by docs/site/build.js). Served at /docs/ and on the docs.* host.
+const DOCS_DIR = process.env.DOCS_DIR || path.join(__dirname, '..', 'docs', 'site', 'public');
+const DOCS_HOSTS = new Set((process.env.DOCS_HOSTS || 'docs.clawdchain.trade').split(',').map(h => h.trim().toLowerCase()).filter(Boolean));
 const ALLOW = new Set(['getSlot','getEpochInfo','getRecentPerformanceSamples','getBlock','getBlocks','getBlockTime','getTransaction',
   'getAccountInfo','getBalance','getSignaturesForAddress','getSupply','getVersion','getBlockHeight','getTransactionCount','getHealth','getGenesisHash','getClusterNodes','getSignatureStatuses','getTokenAccountsByOwner','getLatestBlockhash','getVoteAccounts']);
 const TTL = { getSlot: 1500, getEpochInfo: 2000, getRecentPerformanceSamples: 10000, getSupply: 30000, getVersion: 60000, getTransactionCount: 3000,
@@ -11,7 +14,7 @@ const TTL = { getSlot: 1500, getEpochInfo: 2000, getRecentPerformanceSamples: 10
 const MCP_MANIFEST = { name: 'clawd-chain', description: 'Read-only tools for the clawd SVM chain: Core NFTs, fungible tokens, agents, and x402 payments. Programs: Core CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d, Agent Identity 1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p, Agent Tools TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S, Genesis GNS1S5J5AspKXgpjz6SvKL66kPaKWAhaGRhCqPRxii2B, Token Metadata metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s, Token TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA, Token-2022 TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb.', transport: { type: 'streamable-http', url: 'https://mcp.clawdchain.trade/mcp' }, endpoints: { mcp: 'https://mcp.clawdchain.trade/mcp' },
   tools: ['get_slot','network_stats','get_balance','get_account','get_transaction','get_block','recent_blocks','search','faucet_info','get_nft','get_token','get_agent','payment_info'], docs: 'https://api.clawdchain.trade', llms: 'https://clawdchain.trade/llms.txt' };
 const cache = new Map(), inflight = new Map(), hits = new Map();
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
+const MIME = { '.xml': 'application/xml', '.md': 'text/markdown; charset=utf-8', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.txt': 'text/plain; charset=utf-8' };
 async function call(method, params) {
   const key = method + JSON.stringify(params || []);
   const c = cache.get(key); if (c && Date.now() < c.exp) return c.v;
@@ -45,6 +48,26 @@ function faucetStream(req, res) {
   up.on('error', () => { if (!res.headersSent) { res.writeHead(502, { 'content-type': 'text/plain' }); } res.end(); });
   req.on('close', () => up.destroy());
 }
+// Flat static docs: "" -> index.html, "<slug>" -> <slug>.html, files by exact name. No subdirectories.
+function serveDocs(res, rel) {
+  let name;
+  try { name = decodeURIComponent(rel || ''); } catch { name = '\u0000'; }
+  name = name.replace(/\/+$/, '');
+  const notFound = () => fs.readFile(path.join(DOCS_DIR, '404.html'), (e, d) => {
+    res.writeHead(404, { 'content-type': e ? 'text/plain' : MIME['.html'] }); res.end(e ? 'not found' : d);
+  });
+  if (name === '') name = 'index.html';
+  if (!/^[A-Za-z0-9][A-Za-z0-9._-]*$/.test(name) || name.includes('..')) return notFound();
+  if (!path.extname(name)) name += '.html';
+  const f = path.join(DOCS_DIR, name);
+  fs.readFile(f, (e, d) => {
+    if (e) return notFound();
+    const ext = path.extname(f), type = MIME[ext] || 'application/octet-stream';
+    const headers = { 'content-type': type, 'cache-control': ext === '.html' ? 'public, max-age=60' : 'public, max-age=300' };
+    if (ext === '.txt' || ext === '.md' || ext === '.json') headers['access-control-allow-origin'] = '*';
+    res.writeHead(200, headers); res.end(d);
+  });
+}
 const ipOf = r => (r.headers['x-forwarded-for'] || r.socket.remoteAddress || '').split(',')[0].trim();
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
@@ -66,6 +89,11 @@ http.createServer((req, res) => {
     });
     return;
   }
+  const reqHost = String(req.headers.host || '').split(':')[0].toLowerCase();
+  if (DOCS_HOSTS.has(reqHost) || process.env.SITE === 'docs') return serveDocs(res, url.pathname.slice(1));
+  if (url.pathname === '/docs') { res.writeHead(301, { location: '/docs/' + url.search }); return res.end(); }
+  if (url.pathname.startsWith('/docs/')) return serveDocs(res, url.pathname.slice(6));
+  if (url.pathname === '/SKILL.md' || url.pathname === '/skill.md') return serveDocs(res, 'SKILL.md');
   if (url.pathname === '/.well-known/mcp.json' || url.pathname === '/.well-known/mcp' || url.pathname === '/mcp.json') { res.writeHead(200, { 'content-type': 'application/json', 'access-control-allow-origin': '*' }); return res.end(JSON.stringify(MCP_MANIFEST, null, 2)); }
   const sendFile = (file, type) => fs.readFile(file, (err, buf) => {
     if (err || !buf || !buf.length) { res.writeHead(404, { 'content-type': 'text/plain' }); return res.end('not found'); }

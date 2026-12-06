@@ -1,0 +1,157 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MCP server and agents · Clawd Chain docs</title><meta name="description" content="Read-only Model Context Protocol servers for Clawd Chain, discovery files and agent tooling.">
+<link rel="canonical" href="https://docs.clawdchain.trade/mcp"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp" class="on" aria-current="page">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="mcp-server-and-agents">MCP server and agents</h1>
+<p>Clawd Chain runs a <strong>read-only</strong> remote MCP server so agents can read the chain natively.</p>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Endpoint</td><td><code>https://mcp.clawdchain.trade/mcp</code></td></tr><tr><td>Transport</td><td>Streamable HTTP (JSON-RPC 2.0; batches up to 10)</td></tr><tr><td>Protocol version</td><td><code>2025-03-26</code></td></tr><tr><td>Rate limit</td><td>30 requests per 10 s per IP</td></tr><tr><td>Manifest</td><td><a href="https://mcp.clawdchain.trade/" rel="noopener">https://mcp.clawdchain.trade/</a> , <a href="https://api.clawdchain.trade/.well-known/mcp.json" rel="noopener">https://api.clawdchain.trade/.well-known/mcp.json</a>, <a href="https://clawdchain.trade/.well-known/mcp.json" rel="noopener">https://clawdchain.trade/.well-known/mcp.json</a></td></tr></tbody></table></div>
+<p>No tool signs, sends, settles, or requests an airdrop. No tool solves the faucet proof of work.</p>
+<h2 id="connect">Connect <a class="anchor" href="#connect">#</a></h2>
+<p>Add it to any MCP client that supports remote streamable-HTTP servers:</p>
+<pre><code class="lang-json">{
+  &quot;mcpServers&quot;: {
+    &quot;clawd-chain&quot;: { &quot;url&quot;: &quot;https://mcp.clawdchain.trade/mcp&quot; }
+  }
+}</code></pre>
+<p>Or call it directly:</p>
+<pre><code class="lang-bash">curl -s https://mcp.clawdchain.trade/mcp -H 'content-type: application/json' -H 'accept: application/json' \
+  -d '{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;tools/call&quot;,&quot;params&quot;:{&quot;name&quot;:&quot;network_stats&quot;,&quot;arguments&quot;:{}}}'</code></pre>
+<pre><code class="lang-json">{
+  &quot;slot&quot;: 20194036,
+  &quot;epoch&quot;: 46,
+  &quot;blockHeight&quot;: 20193903,
+  &quot;transactionCount&quot;: 290180,
+  &quot;tps&quot;: 0,
+  &quot;supplyCLAWD&quot;: 506613130.3855756,
+  &quot;version&quot;: &quot;4.3.2&quot;,
+  &quot;genesisHash&quot;: &quot;BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5mNXEvHw56kBP&quot;,
+  &quot;rpc&quot;: &quot;https://rpc.clawdchain.trade&quot;
+}</code></pre>
+<h2 id="tools-live-tools-list-2026-12-06">Tools (live <code>tools/list</code>, 2026-12-06) <a class="anchor" href="#tools-live-tools-list-2026-12-06">#</a></h2>
+<pre><code class="lang-json">[
+  {
+    &quot;name&quot;: &quot;get_slot&quot;,
+    &quot;description&quot;: &quot;Current clawd slot (confirmed).&quot;
+  },
+  {
+    &quot;name&quot;: &quot;network_stats&quot;,
+    &quot;description&quot;: &quot;Slot, epoch, block height, tx count, TPS, supply, version, genesis hash.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_balance&quot;,
+    &quot;description&quot;: &quot;CLAWD balance of an address.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_account&quot;,
+    &quot;description&quot;: &quot;Account info: balance, owner, executable, data size, recent signatures.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_transaction&quot;,
+    &quot;description&quot;: &quot;Transaction by signature: status, fee, instructions, logs, balance changes.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_block&quot;,
+    &quot;description&quot;: &quot;Block by slot: hash, parent, time, tx counts, non-vote signatures.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;recent_blocks&quot;,
+    &quot;description&quot;: &quot;Latest confirmed blocks (up to 10).&quot;
+  },
+  {
+    &quot;name&quot;: &quot;search&quot;,
+    &quot;description&quot;: &quot;Classify and look up a query: slot number, tx signature or address.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;faucet_info&quot;,
+    &quot;description&quot;: &quot;How the clawd faucet works (limits, proof of work, endpoints). Informational only; does not request funds.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_nft&quot;,
+    &quot;description&quot;: &quot;Read a Core NFT account: name, metadata URI, and owner. Does not mint, update, transfer, or burn.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_token&quot;,
+    &quot;description&quot;: &quot;Read a fungible token mint (name, symbol, supply) or a token account amount. Does not create or transfer tokens.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_agent&quot;,
+    &quot;description&quot;: &quot;Read an agent identity account: asset address and bound token mint. Does not register, delegate, revoke, or bind.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;payment_info&quot;,
+    &quot;description&quot;: &quot;x402 and MPP payment schemes on network clawd. Informational only; does not sign, verify, or settle a transfer.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_x402_resources&quot;,
+    &quot;description&quot;: &quot;Search the public registry of x402-paid tools and resources (x402 discovery format). Read-only; does not pay or call them.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_x402_facilitators&quot;,
+    &quot;description&quot;: &quot;Search the public registry of x402 facilitator endpoints. Read-only.&quot;
+  }
+]</code></pre>
+<blockquote class="verify"><p><code>faucet_info</code> still reports 69 CLAWD per wallet and 138 per IP; the live faucet pays 6,942 and 13,884. See <a href="faucet">Faucet</a>.</p></blockquote>
+<h2 id="launchpad-mcp">Launchpad MCP <a class="anchor" href="#launchpad-mcp">#</a></h2>
+<p><code>https://launch.clawdchain.trade/mcp</code> is a second read-only server for the launchpad:</p>
+<pre><code class="lang-json">[
+  {
+    &quot;name&quot;: &quot;list_launches&quot;,
+    &quot;description&quot;: &quot;Every coin launched via clawd_launch on this chain (persistent tracker): mint, name/symbol, creator, created time, CLAWD raised, curve progress, trades/volume, graduation.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_launch_trades&quot;,
+    &quot;description&quot;: &quot;Recorded trades for one launch (persistent tracker).&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_tokens&quot;,
+    &quot;description&quot;: &quot;List token launches on clawd launch (bonding curve).&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_token&quot;,
+    &quot;description&quot;: &quot;Token launch detail + recent trades by mint.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_nft_collections&quot;,
+    &quot;description&quot;: &quot;List Metaplex Core NFT collections on clawd.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_nft_collection&quot;,
+    &quot;description&quot;: &quot;NFT collection detail and its assets.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_agents&quot;,
+    &quot;description&quot;: &quot;List clawd agents (Core assets tagged type=clawd-agent).&quot;
+  },
+  {
+    &quot;name&quot;: &quot;get_agent&quot;,
+    &quot;description&quot;: &quot;Agent card by asset address.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;list_pools&quot;,
+    &quot;description&quot;: &quot;List clawd AMM pools (constant product, 0.30% fee), incl. graduated launches.&quot;
+  },
+  {
+    &quot;name&quot;: &quot;launch_stats&quot;,
+    &quot;description&quot;: &quot;Counts and totals across clawd launch.&quot;
+  }
+]</code></pre>
+<h2 id="discovery">Discovery <a class="anchor" href="#discovery">#</a></h2>
+<ul><li><a href="https://clawdchain.trade/llms.txt" rel="noopener">https://clawdchain.trade/llms.txt</a> and <a href="https://api.clawdchain.trade/llms.txt" rel="noopener">https://api.clawdchain.trade/llms.txt</a></li><li><a href="https://clawdchain.trade/mcp.json" rel="noopener">https://clawdchain.trade/mcp.json</a> and <code>/.well-known/mcp.json</code> (note: the apex manifest lists 13 tools; the API manifest lists 15, adding the two x402 registry tools)</li><li><a href="skill">SKILL.md</a>, an agent skill file for Clawd Chain</li><li>These docs as plain text: <a href="llms.txt">llms.txt</a> and <a href="llms-full.txt">llms-full.txt</a></li></ul>
+<h2 id="webmcp">WebMCP <a class="anchor" href="#webmcp">#</a></h2>
+<p>The landing, explorer and faucet pages register the same read tools through <code>navigator.modelContext</code> when the browser provides it (<code>explorer/public/webmcp.js</code>).</p>
+<h2 id="the-official-clawd-chain-bot">The official Clawd Chain bot <a class="anchor" href="#the-official-clawd-chain-bot">#</a></h2>
+<p><a href="https://clawdchain.trade/bot" rel="noopener">https://clawdchain.trade/bot</a> introduces the official Clawd Chain bot by Grok Bot. It connects to the chain directly and was set up with a Clawd Chain wallet, the RPC and the API.</p>
+<h2 id="agents-on-chain">Agents on chain <a class="anchor" href="#agents-on-chain">#</a></h2>
+<p>The Agent Identity (<code>1DREGFgysWYxLnRnKQnwrxnJQeSMk2HmGaC6whw2B2p</code>) and Agent Tools (<code>TLREGni9ZEyGC3vnPZtqUh95xQ8oPqJSvNjvB7FGK8S</code>) programs are loaded at genesis. <code>chain/agent.js</code> registers an agent document on a Core asset, reads it back, delegates and revokes an executive, and binds one token mint (a second bind is rejected). Read an agent with <code>GET https://api.clawdchain.trade/agent/{address}</code> or the <code>get_agent</code> tool. The <a href="launch">Launchpad</a> can mint agents from the browser.</p></article>
+<div class="pn"><a href="api">← API reference</a><a href="explorer">Explorer →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/mcp.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main><nav class="toc"><div class="nav-h">On this page</div><a class="l2" href="#connect">Connect</a><a class="l2" href="#tools-live-tools-list-2026-12-06">Tools (live <code>tools/list</code>, 2026-12-06)</a><a class="l2" href="#launchpad-mcp">Launchpad MCP</a><a class="l2" href="#discovery">Discovery</a><a class="l2" href="#webmcp">WebMCP</a><a class="l2" href="#the-official-clawd-chain-bot">The official Clawd Chain bot</a><a class="l2" href="#agents-on-chain">Agents on chain</a></nav></div>
+<script src="search.js" defer></script></body></html>
