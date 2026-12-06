@@ -25,7 +25,7 @@ Notes on the choices:
 
 ## 2. Field 7: detailed overview (paste as is)
 
-The text is plain (no Markdown), about 4,300 characters.
+The text is plain (no Markdown), about 4,400 characters.
 
 ```text
 Clawd Chain: an independent SVM test network running Agave 4.3.2 with Alpenglow. Educate. Onboard. Entertain.
@@ -58,7 +58,7 @@ PROPOSED INTEGRATION
 Network selection with native CLAWD; signing and submission; explorer routing; SPL Token, Token-2022 and Metaplex Core assets; faucet link for new users; discovery of Clawd Chain apps in Explore.
 
 DISCLOSURES
-Single-validator test network. State may be reset (it was re-genesised on 22 Oct 2026). No bridge. The post-quantum registry (whose upgrade authority is currently a hot test wallet), Shield, Percolator and the launchpad are experimental, unaudited and must not protect real funds.
+Single-validator test network. A second validator host is planned. State may be reset (it was re-genesised on 22 Oct 2026). No bridge. The post-quantum registry (whose upgrade authority is currently a hot test wallet), Shield, Percolator and the launchpad are experimental, unaudited and must not protect real funds.
 
 DOCS
 Repo: https://github.com/themusebook/clawd-chain
@@ -96,7 +96,7 @@ Apps to list in Explore (all live and answering on 2026-12-06): Explorer https:/
 | RPC limits "40 req/10 s, 5 WebSockets" | Reworded to "rate limited" | Documented in the repo but not reproduced: 60 parallel `getSlot` calls all returned 200 and 8 concurrent WebSockets opened |
 | `getProgramAccounts` and other methods disabled | Kept, with the full list | `getProgramAccounts`, `getLargestAccounts`, `requestAirdrop` return "disabled on public RPC" |
 | "validator on dedicated infrastructure, other services hosted on Railway" | Railway dropped | The README says dedicated Hetzner host; no source confirms Railway today |
-| "A second validator host is planned" | Dropped from field 7 | Owner statement only; `getVoteAccounts` shows one validator. Add it back if you want it said |
+| "A second validator host is planned" | Added to the Disclosures line, after "Single-validator test network" | Owner-confirmed on 2026-12-06. Today's truth stays "single validator" (`getVoteAccounts` shows one) |
 | A private research project named in your v2 draft | Removed | Not public and not deployed; never linked |
 | "Anchor-compatible runtime for program testing" (v2) | "In development" only | Your instruction: no details yet. The old Anchor-compatible runtime text is not repeated |
 | `clawdcompute.us/pq` link | Removed | The page is a different project's (Clawd Compute) registry page, not Clawd Chain |
@@ -121,6 +121,5 @@ Known mismatch to fix after merging: the live OpenAPI document (`https://api.cla
 - [ ] Merge the listing PR so the links in field 7 (including `docs/chain-metadata.json` and the `docs/backpack-listing` folder) resolve on `main`.
 - [ ] Redeploy `api/` (OpenAPI says Agave 4.3.2) and `faucet/` plus `explorer/` so the live pages and MCP text show 6,942.
 - [ ] Confirm the contact address Cheshireterminal@gmail.com is the one you want Backpack to reply to.
-- [ ] Decide whether to mention the planned second validator host.
 - [ ] Open the form in a browser, check the field list still matches section 1, paste the answers, and submit it yourself. Nothing was submitted for you.
 - [ ] After submitting, test the interim route: add the custom RPC in Backpack with a fresh wallet ([ONBOARDING.md](ONBOARDING.md)).

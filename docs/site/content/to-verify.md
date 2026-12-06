@@ -8,11 +8,11 @@ Everything here is either contradicted between sources or not yet confirmed by t
 
 | # | Question | What the sources say |
 |---|---|---|
-| 1 | **Faucet amount** | Live page, `/quota`, `/recent` and the SDK's `clawd-chain-cluster` crate: **6,942** CLAWD per wallet per 12 h (IP cap 13,884). `faucet/server.js` default, Hetzner compose and README: 69,420. CHANGELOG and MCP `faucet_info`: 69 (IP cap 138). Repo pages `/alpenglow`, `/ore`, `/readme` and the home page still say 69. |
+| 1 | **Faucet amount** | Resolved: live page, `/quota`, `/recent`, the SDK's `clawd-chain-cluster` crate, the repository defaults, the README and the MCP `faucet_info` tool all say **6,942** CLAWD per wallet per 12 h (IP cap 13,884) after the 2026-12-06 alignment and redeploy. Older changelog entries keep earlier values. |
 | 2 | **"Anchor layer"** | The repo contains an in-memory Anchor-compatible runtime (`chain/anchor.js`) and the Shield program is an Anchor project. No separately deployed on-chain Anchor layer was found. |
 | 3 | **Own Falcon-512 implementation** | The registry supports the Falcon-512 scheme id. The project's own Falcon-512 implementation is not public or deployed. |
 | 4 | **Community links** | Only X [@clawddevs](https://x.com/clawddevs) and https://request.clawdchain.trade are known. No Discord, Telegram or support email found. |
-| 5 | **OpenAPI text** | The live spec says "Agave 2.2.20"; the validator reports 4.3.2. Fixed in `api/server.js` in this change; needs a deploy. |
+| 5 | **OpenAPI text** | Fixed: the spec said "Agave 2.2.20" and a 69 CLAWD faucet; it now says 4.3.2 and 6,942 after the 2026-12-06 redeploy. |
 | 6 | **Deployed source** | Some live routes (`/far`, `/bot`, `/airdrop`, `/network`, `/stats`) are not in this repository's `explorer/server.js`. The deployed explorer is built from a different tree. |
 | 7 | **Caddy configuration** | TLS and host routing on the Hetzner host are done by Caddy; its config is not in the repository. |
 | 8 | **`ao.clawdchain.trade`** | Proxied by Cloudflare and returns 404. Purpose unknown. |

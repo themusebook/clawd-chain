@@ -16,7 +16,7 @@ https://faucet.clawdchain.trade gives free **test** CLAWD. No account and no wal
 | Anti-bot | 20-bit proof of work, solved in your browser |
 
 > [!VERIFY]
-> The live faucet page, `/quota` and `/recent` all report **6,942** CLAWD per claim. The repository says other numbers: `faucet/server.js` defaults to 69,420 (and the Hetzner compose file sets `AIRDROP_SOL=69420`), the README says 69,420, the CHANGELOG and the MCP `faucet_info` tool say 69 (IP cap 138). The live value is documented here; the intended value is to verify.
+> The live faucet page, `/quota`, `/recent`, the MCP `faucet_info` tool, the README and the repository defaults (`faucet/server.js`, Hetzner compose) all report **6,942** CLAWD per claim and **13,884** per IP per 12 h as of the 2026-12-06 alignment. Older entries in the [Changelog](changelog) show earlier values (5, 69, 69,420).
 
 ## How a claim works
 
