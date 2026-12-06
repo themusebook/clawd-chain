@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shield · Clawd Chain docs</title><meta name="description" content="Private CLAWD transfers with zero-knowledge notes on Clawd Chain (testnet, unaudited).">
+<link rel="canonical" href="https://docs.clawdchain.trade/shield"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield" class="on" aria-current="page">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="shield">Shield</h1>
+<p><a href="https://shield.clawdchain.trade" rel="noopener">https://shield.clawdchain.trade</a> lets you shield CLAWD into zero-knowledge notes, send privately to a shielded address and withdraw to any wallet through a relayer.</p>
+<blockquote class="warning"><p><strong>Testnet, unaudited, DEV trusted setup (not a ceremony).</strong> CLAWD has no value. Your shielded key lives in the browser's local storage: back it up. Do not use with anything of value.</p></blockquote>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Program</td><td><code>2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH</code></td></tr><tr><td>Proof system</td><td>Groth16 on BN254, proofs generated in your browser</td></tr><tr><td>Notes</td><td><code>Poseidon(amount, pubKey, blinding, asset)</code>, 2-in / 2-out</td></tr><tr><td>Tree</td><td>Poseidon Merkle tree, depth 20</td></tr><tr><td>Caps</td><td>100 CLAWD per deposit, 10,000 CLAWD pool total</td></tr><tr><td>Source</td><td><code>clawd-shield-main/</code> (Anchor program and circuits)</td></tr></tbody></table></div>
+<h2 id="how-it-works">How it works <a class="anchor" href="#how-it-works">#</a></h2>
+<p>A note is a leaf in the Merkle tree. Spending proves you know a note in the tree and reveals only its nullifier, which the program records so the note cannot be spent twice. Recipient, amount, fee and encrypted notes are hashed into the proof, so a relayer cannot redirect a withdrawal. Amounts inside the pool are hidden; deposits and withdrawals show public amounts.</p>
+<h2 id="api">API <a class="anchor" href="#api">#</a></h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/stats</code></td><td>Program, pool, vault, TVL, leaves, nullifiers, caps</td></tr><tr><td><code>GET</code></td><td><code>/api/commitments?from=0</code></td><td>Note commitments and encrypted notes</td></tr><tr><td><code>GET</code></td><td><code>/api/nullifiers</code></td><td>Spent nullifiers</td></tr><tr><td><code>GET</code></td><td><code>/api/txs</code></td><td>Pool transactions</td></tr><tr><td><code>GET</code></td><td><code>/api/relayer</code></td><td>Relayer address, minimum fee, balance</td></tr><tr><td><code>POST</code></td><td><code>/api/relay</code></td><td>Submit a withdrawal through the relayer</td></tr><tr><td><code>GET</code></td><td><code>/llms.txt</code></td><td>Summary for agents</td></tr></tbody></table></div>
+<pre><code class="lang-json">{
+    &quot;program&quot;: &quot;2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH&quot;,
+    &quot;pool&quot;: &quot;8sYcUX4s6ebibjdyaNYSKjmqvtT3yGJpBree67uSFcau&quot;,
+    &quot;vault&quot;: &quot;2G4rRLdMDRuXnKK7HAQW4jPajnuBsw6y9juCDwXNNogA&quot;,
+    &quot;tvlClawd&quot;: 10,
+    &quot;leaves&quot;: 8,
+    &quot;nullifiers&quot;: 8,
+    &quot;txCounts&quot;: {
+        &quot;deposit&quot;: 3,
+        &quot;withdraw&quot;: 1
+    },
+    &quot;indexedAt&quot;: 1796577891453,
+    &quot;supabase&quot;: &quot;off&quot;,
+    &quot;caps&quot;: {
+        &quot;perDepositClawd&quot;: 100,
+        &quot;tvlClawd&quot;: 10000
+    }
+}</code></pre>
+<pre><code class="lang-json">{
+    &quot;relayer&quot;: &quot;46cvxos8nCtwXFaEdivWs6QMpPMUTdyDTfx4FmbdDVCy&quot;,
+    &quot;minFeeLamports&quot;: 10000000,
+    &quot;balance&quot;: 4674906600
+}</code></pre>
+<p>The old pool was reset; 1.99 test CLAWD left in it stays stuck (wallet README).</p></article>
+<div class="pn"><a href="payments">← Payments (x402)</a><a href="mint">Public mint →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/shield.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main></div>
+<script src="search.js" defer></script></body></html>

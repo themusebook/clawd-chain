@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faucet · Clawd Chain docs</title><meta name="description" content="Get free test CLAWD from the Clawd Chain faucet, limits, proof of work and the faucet HTTP API.">
+<link rel="canonical" href="https://docs.clawdchain.trade/faucet"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet" class="on" aria-current="page">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="faucet">Faucet</h1>
+<p><a href="https://faucet.clawdchain.trade" rel="noopener">https://faucet.clawdchain.trade</a> gives free <strong>test</strong> CLAWD. No account and no wallet connection are needed: paste any Solana-style address, or connect Phantom, Solflare or Backpack.</p>
+<h2 id="limits-live-2026-12-06">Limits (live, 2026-12-06) <a class="anchor" href="#limits-live-2026-12-06">#</a></h2>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Per claim</td><td><strong>6,942 CLAWD</strong></td></tr><tr><td>Per wallet</td><td>1 claim per rolling 12 hours</td></tr><tr><td>Per IP</td><td>13,884 CLAWD per 12 hours</td></tr><tr><td>Anti-bot</td><td>20-bit proof of work, solved in your browser</td></tr></tbody></table></div>
+<blockquote class="verify"><p>The live faucet page, <code>/quota</code> and <code>/recent</code> all report <strong>6,942</strong> CLAWD per claim. The repository says other numbers: <code>faucet/server.js</code> defaults to 69,420 (and the Hetzner compose file sets <code>AIRDROP_SOL=69420</code>), the README says 69,420, the CHANGELOG and the MCP <code>faucet_info</code> tool say 69 (IP cap 138). The live value is documented here; the intended value is <span class="tv">to verify</span>.</p></blockquote>
+<h2 id="how-a-claim-works">How a claim works <a class="anchor" href="#how-a-claim-works">#</a></h2>
+<ol><li><code>GET /challenge</code> returns a signed challenge and the difficulty.</li><li>Find a <code>nonce</code> such that <code>sha256(challenge + &quot;:&quot; + nonce)</code> has at least <code>bits</code> leading zero bits. The faucet page does this in your browser.</li><li><code>POST /airdrop</code> with JSON <code>{ &quot;address&quot;: &quot;&lt;base58&gt;&quot;, &quot;challenge&quot;: &quot;&lt;challenge&gt;&quot;, &quot;nonce&quot;: &quot;&lt;nonce&gt;&quot; }</code>.</li><li>The faucet sends the transfer, waits for confirmation (up to 30 s) and returns the signature.</li></ol>
+<p>Challenges expire after 10 minutes and cannot be reused. The faucet also checks per-wallet and per-IP quotas.</p>
+<h2 id="faucet-api">Faucet API <a class="anchor" href="#faucet-api">#</a></h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/</code></td><td>Faucet web page</td></tr><tr><td><code>GET</code></td><td><code>/challenge</code></td><td><code>{ challenge, bits }</code></td></tr><tr><td><code>POST</code></td><td><code>/airdrop</code></td><td>Transfer signature, or an error for bad address, bad or reused challenge, weak proof, or quota</td></tr><tr><td><code>GET</code></td><td><code>/quota?address=&lt;addr&gt;</code></td><td><code>{ walletRemaining, ipRemaining }</code> in CLAWD</td></tr><tr><td><code>GET</code></td><td><code>/balance</code></td><td>Faucet wallet address, its CLAWD balance and claims left</td></tr><tr><td><code>GET</code></td><td><code>/recent?limit=&lt;n&gt;</code></td><td>Recent drops: amount, explorer, items</td></tr><tr><td><code>GET</code></td><td><code>/stream</code></td><td>Server-sent events feed of new drops</td></tr><tr><td><code>GET</code></td><td><code>/pow.js</code></td><td>The browser proof-of-work script</td></tr><tr><td><code>GET</code></td><td><code>/health</code></td><td><code>{ &quot;ok&quot;: true }</code></td></tr></tbody></table></div>
+<p>Live responses:</p>
+<pre><code class="lang-json">{
+    &quot;challenge&quot;: &quot;1796577889207.28b548a5b19d0ffd.f6cf7fff8df62521d643226c4aea1147&quot;,
+    &quot;bits&quot;: 20
+}</code></pre>
+<pre><code class="lang-json">{
+    &quot;walletRemaining&quot;: 6942,
+    &quot;ipRemaining&quot;: 13884
+}</code></pre>
+<pre><code class="lang-json">{
+    &quot;address&quot;: &quot;3gGxCtJ8Npqp26rDFfpa4u4Px8eniF3oxjPS3RMDqYJJ&quot;,
+    &quot;clawd&quot;: 499885216.99964,
+    &quot;claimsLeft&quot;: 72008
+}</code></pre>
+<pre><code class="lang-json">{
+  &quot;amount&quot;: 6942,
+  &quot;explorer&quot;: &quot;https://clawdchain.trade&quot;,
+  &quot;items&quot;: [
+    {
+      &quot;signature&quot;: &quot;&lt;signature&gt;&quot;,
+      &quot;to&quot;: &quot;&lt;wallet address&gt;&quot;,
+      &quot;amount&quot;: 6942,
+      &quot;t&quot;: 1796577386974
+    }
+  ]
+}</code></pre>
+<p>The explorer relays the same feed at <code>https://clawdchain.trade/api/faucet/recent</code> and <code>https://clawdchain.trade/api/faucet/stream</code>.</p>
+<h2 id="for-agents">For agents <a class="anchor" href="#for-agents">#</a></h2>
+<p>The MCP server's <code>faucet_info</code> tool describes the flow but will not solve the proof of work or request funds. Send people to the faucet page. Do not automate claims.</p></article>
+<div class="pn"><a href="network">← Network endpoints</a><a href="alpenglow">Alpenglow consensus →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/faucet.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main><nav class="toc"><div class="nav-h">On this page</div><a class="l2" href="#limits-live-2026-12-06">Limits (live, 2026-12-06)</a><a class="l2" href="#how-a-claim-works">How a claim works</a><a class="l2" href="#faucet-api">Faucet API</a><a class="l2" href="#for-agents">For agents</a></nav></div>
+<script src="search.js" defer></script></body></html>

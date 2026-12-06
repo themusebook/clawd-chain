@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Airdrop preview · Clawd Chain docs</title><meta name="description" content="The planned Clawd Chain airdrop points preview. Nothing has been sent.">
+<link rel="canonical" href="https://docs.clawdchain.trade/airdrop"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop" class="on" aria-current="page">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="airdrop-preview">Airdrop preview</h1>
+<p><a href="https://clawdchain.trade/airdrop" rel="noopener">https://clawdchain.trade/airdrop</a> previews a <strong>planned</strong> airdrop for wallets that launch tokens or trade on the Clawd launchpad. Points update live from the chain.</p>
+<blockquote class="warning"><p>Preview only. <strong>Nothing has been sent</strong>, the pool size is <strong>not set (TBD)</strong>, and the rules may change before the final snapshot. The API reports <code>&quot;mode&quot;: &quot;planning-only&quot;</code>.</p></blockquote>
+<h2 id="rules-live-api-airdrop-2026-12-06">Rules (live <code>/api/airdrop</code>, 2026-12-06) <a class="anchor" href="#rules-live-api-airdrop-2026-12-06">#</a></h2>
+<ul><li><strong>Launch:</strong> 100 points per token launched from your own wallet, up to 5 launches.</li><li><strong>Trade:</strong> 10 points per CLAWD of volume, up to 1,000 points. At least 0.05 CLAWD of volume and 2 trades.</li><li><strong>Fair play:</strong> quick buy→sell round trips on the same token within 60 s count at 25%. House, team and test wallets are excluded. Only trades signed by your own wallet count.</li><li>The API also lists referral parameters (<code>pointsPerReferralClawd</code> 1,000, <code>maxReferralPoints</code> 500) that the page does not describe: <span class="tv">to verify</span>.</li></ul>
+<pre><code class="lang-json">{
+  &quot;ok&quot;: true,
+  &quot;programs&quot;: {
+    &quot;legacy&quot;: &quot;8urHiHAX9f3QhWndFQ4xNxFnpXJDovk6qEK6mpGp9mx3&quot;,
+    &quot;v2&quot;: &quot;7xNWgfCr3ckt8hwEHT8KXDXS6HWPeat25LSJ17A8GJ5K&quot;,
+    &quot;amm&quot;: &quot;6Bayf1z8ZmhWDPbfdrHAVRkFD9yUn4LHAQKijfEpopy3&quot;
+  },
+  &quot;mode&quot;: &quot;planning-only&quot;,
+  &quot;snapshot&quot;: &quot;live (preview, not final)&quot;,
+  &quot;pool&quot;: &quot;TBD&quot;,
+  &quot;rules&quot;: {
+    &quot;launchPoints&quot;: 100,
+    &quot;maxLaunchesScored&quot;: 5,
+    &quot;pointsPerClawd&quot;: 10,
+    &quot;maxVolumePoints&quot;: 1000,
+    &quot;minVolumeClawd&quot;: 0.05,
+    &quot;minTrades&quot;: 2,
+    &quot;pointsPerReferralClawd&quot;: 1000,
+    &quot;maxReferralPoints&quot;: 500,
+    &quot;washWindowSec&quot;: 60,
+    &quot;washFactor&quot;: 0.25,
+    &quot;poolTokens&quot;: &quot;TBD&quot;
+  },
+  &quot;note&quot;: &quot;Trades placed through the website are signed by the house payer and cannot be attributed to a visitor wallet yet. Only wallet-signed launches and trades earn points.&quot;
+}</code></pre>
+<h2 id="timeline-from-the-page">Timeline (from the page) <a class="anchor" href="#timeline-from-the-page">#</a></h2>
+<ol><li>Now: points preview.</li><li>Wallet-signed trading ships, so trades can be credited.</li><li>Final snapshot date announced, then the snapshot is taken.</li><li>Allocation published with a 7-day review window.</li><li>Claim opens.</li></ol>
+<p>API: <code>GET https://clawdchain.trade/api/airdrop</code> and <code>GET https://clawdchain.trade/api/airdrop/&lt;wallet&gt;</code>.</p></article>
+<div class="pn"><a href="launch">← Launchpad</a><a href="percolator">Percolator perps →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/airdrop.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main></div>
+<script src="search.js" defer></script></body></html>
