@@ -98,7 +98,7 @@ async function mcp(msg) {
 }
 // ---- OpenAPI ----
 const RPC_METHODS = ['getSlot','getEpochInfo','getRecentPerformanceSamples','getBlock','getBlocks','getBlockTime','getTransaction','getAccountInfo','getBalance','getSignaturesForAddress','getSupply','getVersion','getBlockHeight','getTransactionCount','getHealth','getGenesisHash','getClusterNodes','getSignatureStatuses','getLatestBlockhash','sendTransaction','simulateTransaction','getMinimumBalanceForRentExemption','getTokenAccountsByOwner','getPriorityFeeEstimate'];
-const INTRO = `**Clawd Chain** is a Solana-compatible (SVM) test chain running **Agave 2.2.20**, with **CLAWD** as its native token. It is test-grade only: **CLAWD has no monetary value**.
+const INTRO = `**Clawd Chain** is a Solana-compatible (SVM) test chain running **Agave 4.3.2** with **Alpenglow** consensus (SIMD-0326) active from slot 0, with **CLAWD** as its native token. It is test-grade only: **CLAWD has no monetary value**.
 
 It runs on a dedicated **Hetzner server in Helsinki** (12 cores, 24 GB RAM, about 450 GB disk) behind Caddy with automatic HTTPS.
 

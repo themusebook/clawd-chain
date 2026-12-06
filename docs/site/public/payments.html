@@ -1,0 +1,60 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Payments (x402) · Clawd Chain docs</title><meta name="description" content="The Clawd Chain x402 facilitator, its schemes, routes and the open registry.">
+<link rel="canonical" href="https://docs.clawdchain.trade/payments"><link rel="icon" href="logo.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt"></head><body>
+<header class="top"><button class="menu" aria-label="Menu" onclick="document.body.classList.toggle('nav-open')">☰</button><a class="brand" href="./"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3b5c"/><stop offset="1" stop-color="#ff8a3d"/></linearGradient></defs>
+<g fill="url(#g)"><path d="M14 10c-7 4-8 14-2 18l6-5c-3-2-3-6 0-8l2 6 5-4c-1-5-6-9-11-7z"/><path d="M50 10c7 4 8 14 2 18l-6-5c3-2 3-6 0-8l-2 6-5-4c1-5 6-9 11-7z"/>
+<ellipse cx="32" cy="38" rx="13" ry="16"/><path d="M20 34l-9 3M20 40l-9 5M20 46l-8 7M44 34l9 3M44 40l9 5M44 46l8 7" stroke="url(#g)" stroke-width="3" stroke-linecap="round"/></g>
+<circle cx="27" cy="30" r="3.2" fill="#07060d"/><circle cx="37" cy="30" r="3.2" fill="#07060d"/><circle cx="28" cy="29" r="1.1" fill="#2ef2ff"/><circle cx="38" cy="29" r="1.1" fill="#2ef2ff"/>
+<path d="M27 15l-3-7M37 15l3-7" stroke="#ff3b5c" stroke-width="2" stroke-linecap="round"/></svg>
+<span>Clawd Chain <b>docs</b></span></a>
+<input id="q" type="search" placeholder="Search docs…" aria-label="Search docs" autocomplete="off"><div id="qr" hidden></div>
+<nav class="links"><a href="https://clawdchain.trade">Site</a><a href="https://explorer.clawdchain.trade">Explorer</a><a href="https://faucet.clawdchain.trade">Faucet</a><a href="https://github.com/themusebook/clawd-chain">GitHub</a></nav></header>
+<div class="banner">Test network · CLAWD has no monetary value · state may be reset</div>
+<div class="wrap"><aside class="side"><div class="nav-sec"><div class="nav-h">Get started</div><a href="./">Overview</a><a href="quickstart">Quickstart</a><a href="wallets">Wallets</a><a href="network">Network endpoints</a><a href="faucet">Faucet</a></div><div class="nav-sec"><div class="nav-h">The chain</div><a href="alpenglow">Alpenglow consensus</a><a href="pq-registry">Post-quantum key registry</a><a href="anchor-runtime">Anchor-compatible runtime</a><a href="programs">Programs on chain</a><a href="validators">Validators and operators</a></div><div class="nav-sec"><div class="nav-h">Build</div><a href="sdk">SDK (Rust and JS)</a><a href="api">API reference</a><a href="mcp">MCP server and agents</a><a href="explorer">Explorer</a><a href="skill">Agent skill (SKILL.md)</a></div><div class="nav-sec"><div class="nav-h">Apps</div><a href="payments" class="on" aria-current="page">Payments (x402)</a><a href="shield">Shield</a><a href="mint">Public mint</a><a href="launch">Launchpad</a><a href="airdrop">Airdrop preview</a><a href="percolator">Percolator perps</a><a href="ore">ORE mining</a></div><div class="nav-sec"><div class="nav-h">Reference</div><a href="faq">FAQ</a><a href="changelog">Changelog</a><a href="to-verify">Open questions</a></div></aside><main><article><h1 id="payments-x402">Payments (x402)</h1>
+<p><a href="https://payments.clawdchain.trade" rel="noopener">https://payments.clawdchain.trade</a> is a self-hosted <a href="https://www.x402.org" rel="noopener">x402</a> facilitator that settles machine payments in CLAWD on network <code>clawd</code>. No account and no API key.</p>
+<div class="table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Network</td><td><code>clawd</code></td></tr><tr><td>Asset</td><td>CLAWD (native)</td></tr><tr><td>Schemes</td><td><code>exact</code>, <code>x402</code>, <code>mpp</code> (split to several recipients)</td></tr><tr><td>Fee payer</td><td>The facilitator pays the network fee</td></tr><tr><td>Source</td><td><code>payments/</code> (<code>payments/server.js</code>, <code>lib/payments.js</code>)</td></tr></tbody></table></div>
+<h2 id="how-a-client-pays">How a client pays <a class="anchor" href="#how-a-client-pays">#</a></h2>
+<ol><li><strong>Request the resource.</strong> An unpaid call returns <code>402 Payment Required</code> with the amount, <code>payTo</code>, <code>feePayer</code> and a nonce.</li><li><strong>Sign a transfer</strong> of <code>amount</code> lamports to each recipient, with <code>feePayer</code> set to the facilitator. Sign as the payer only, on your own machine.</li><li><strong>Retry with the proof</strong> in the <code>X-PAYMENT</code> header (base64 payload). <code>POST /verify</code> checks it and does not move funds; <code>POST /settle</code> co-signs, submits and confirms.</li><li><strong>Read the receipt.</strong> A paid <code>GET /resource</code> returns the body with an <code>X-PAYMENT-RESPONSE</code> header. The demo body is the text <code>CLAWD_PROTECTED_RESOURCE</code>.</li></ol>
+<pre><code class="lang-bash">curl -i https://payments.clawdchain.trade/resource            # 402 with a challenge
+curl -i 'https://payments.clawdchain.trade/resource?scheme=mpp' # split payment challenge</code></pre>
+<h2 id="routes">Routes <a class="anchor" href="#routes">#</a></h2>
+<div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Purpose</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/supported</code></td><td>Schemes, network, feePayer, payTo, amount, mpp recipients</td></tr><tr><td><code>POST</code></td><td><code>/verify</code></td><td>Check a signed payment; response includes <code>movesFunds: false</code></td></tr><tr><td><code>POST</code></td><td><code>/settle</code></td><td>Co-sign, submit and confirm</td></tr><tr><td><code>GET</code></td><td><code>/resource</code></td><td>Demo paid resource (<code>?scheme=mpp</code> for the split)</td></tr><tr><td><code>GET</code></td><td><code>/discovery/resources</code></td><td>x402 discovery list (<code>q</code>, <code>network</code>, <code>limit</code>, <code>offset</code>)</td></tr><tr><td><code>GET</code>, <code>POST</code></td><td><code>/registry/resources</code></td><td>List or register an x402-paid tool</td></tr><tr><td><code>GET</code>, <code>POST</code></td><td><code>/registry/facilitators</code></td><td>List or register a facilitator</td></tr><tr><td><code>GET</code></td><td><code>/discovery/facilitators</code>, <code>/registry</code></td><td>Facilitator list, registry page</td></tr><tr><td><code>GET</code></td><td><code>/health</code></td><td><code>{ &quot;ok&quot;: true }</code></td></tr></tbody></table></div>
+<pre><code class="lang-json">{
+    &quot;kinds&quot;: [
+        {
+            &quot;scheme&quot;: &quot;exact&quot;,
+            &quot;network&quot;: &quot;clawd&quot;
+        },
+        {
+            &quot;scheme&quot;: &quot;x402&quot;,
+            &quot;network&quot;: &quot;clawd&quot;
+        },
+        {
+            &quot;scheme&quot;: &quot;mpp&quot;,
+            &quot;network&quot;: &quot;clawd&quot;
+        }
+    ],
+    &quot;network&quot;: &quot;clawd&quot;,
+    &quot;feePayer&quot;: &quot;CDyCdWngsF6VSEiupdKjjUYju7mL43JHau1cvnygY3fh&quot;,
+    &quot;payTo&quot;: &quot;ACj9sXAkEn9DKqKku7U9M25YUMurCJxkZpLwtUpwvqsT&quot;,
+    &quot;amount&quot;: &quot;1000000&quot;,
+    &quot;mpp&quot;: {
+        &quot;recipients&quot;: [
+            {
+                &quot;address&quot;: &quot;7Jgfin4u96nwSy73Y2ro3A6A9WYobowueMRqQtp14u98&quot;,
+                &quot;amount&quot;: &quot;1000000&quot;
+            },
+            {
+                &quot;address&quot;: &quot;2JgoJCbcckncKNZQonVKXaT4R2vu9pfM7XPzPybvcprT&quot;,
+                &quot;amount&quot;: &quot;1000000&quot;
+            }
+        ]
+    }
+}</code></pre>
+<blockquote class="warning"><p>The registry is <strong>public, free and unmoderated</strong>. On 2026-12-06 it already contained test probes and an entry named &quot;OFFICIAL CLAWD Gateway Payment&quot; pointing at an <code>.example</code> domain. Treat every registry entry as untrusted, whatever its name says. The only facilitator operated by the project is <code>https://payments.clawdchain.trade</code>.</p></blockquote>
+<h2 id="faremeter-gate-staging">Faremeter gate (staging) <a class="anchor" href="#faremeter-gate-staging">#</a></h2>
+<p><code>payments/x402/</code> is a separate <a href="https://github.com/faremeter/faremeter" rel="noopener">Faremeter</a> stack: a facilitator plus a gate charging 0.001 CLAWD for <code>GET /api/premium/chain-stats</code>. It uses wrapped CLAWD (<code>So11111111111111111111111111111111111111112</code>) because <code>exact</code> there is an SPL transfer, and the CAIP-2 network <code>solana:BjbvUdJLreJzCfVEQZHi3D4QttNyp3P5</code>. Tested locally on 2026-10-22 (settlement tx <code>3qU8aesdAfyG6SyChhFuqZP4tzhGovP2koVR92oGovbwo8WaPDLzDEvfLtnCFPqvujo6pme29n3UmpQUeN2mveeB</code>); not deployed publicly.</p></article>
+<div class="pn"><a href="skill">← Agent skill (SKILL.md)</a><a href="shield">Shield →</a></div>
+<footer>Clawd Chain docs · <a href="https://github.com/themusebook/clawd-chain/tree/main/docs/site/content/payments.md">Page source</a> · <a href="llms.txt">llms.txt</a> · <a href="SKILL.md">SKILL.md</a> · Facts marked <span class="tv">to verify</span> are unconfirmed.</footer></main><nav class="toc"><div class="nav-h">On this page</div><a class="l2" href="#how-a-client-pays">How a client pays</a><a class="l2" href="#routes">Routes</a><a class="l2" href="#faremeter-gate-staging">Faremeter gate (staging)</a></nav></div>
+<script src="search.js" defer></script></body></html>
