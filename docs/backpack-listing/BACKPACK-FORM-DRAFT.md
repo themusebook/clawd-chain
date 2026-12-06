@@ -6,7 +6,7 @@ Form: https://airtable.com/appzUl7DuSHXwdOIh/pag882i6yBlVVLerW/form
 
 This route is the wallet collaboration / technical integration application, not a Backpack Exchange token listing.
 
-Source drafts (the owner's v1, v2, v3) are kept unchanged in [drafts/](drafts/). This file replaces them.
+This is the complete form draft. Earlier working versions are not in this public repository.
 
 ## 1. Fields 1 to 6 (paste as is)
 
