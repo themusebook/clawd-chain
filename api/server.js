@@ -1,4 +1,6 @@
-// clawd API docs (api.) + read-only remote MCP server (mcp.). No secrets, no faucet bypass.
+// clawd API docs (api.) + remote MCP server (mcp.): chain/registry reads, a faucet-claim
+// forward for caller-solved PoW, and the public x402 registry writes. No secrets; the
+// server never solves faucet proof of work and never signs or settles transfers.
 const http = require('http');
 const { describeAccount, PROGRAMS } = require('./lib/read');
 const PORT = +process.env.PORT || 8080;
@@ -7,17 +9,34 @@ const SITE = process.env.SITE_URL || 'https://clawdchain.trade';
 const FAUCET = process.env.FAUCET_URL || 'https://faucet.clawdchain.trade';
 const PUBRPC = process.env.PUBLIC_RPC || 'https://rpc.clawdchain.trade';
 const MCPURL = process.env.MCP_URL || 'https://mcp.clawdchain.trade/mcp';
+const APEXMCP = (process.env.SITE_URL || 'https://clawdchain.trade') + '/mcp';
 const PAYURL = process.env.FACILITATOR_URL || 'https://payments.clawdchain.trade';
 const PAYINT = process.env.PAYMENTS_INTERNAL || PAYURL;
 const MINTURL = process.env.MINT_URL || 'https://mint.clawdchain.trade';
 const EXPLORER = process.env.EXPLORER_URL || 'https://explorer.clawdchain.trade';
 const SOURCE = 'https://github.com/Solizardking/clawd-chain';
+const AISEARCH = process.env.AI_SEARCH_MCP || 'https://db0ba952-8518-48c4-b6ef-f62bd9ca15af.search.ai.cloudflare.com/mcp';
+async function aiSearch(query, maxResults) {
+  const r = await fetch(AISEARCH, { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json, text/event-stream' }, body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'search', arguments: { query, ai_search_options: { retrieval: { max_num_results: maxResults || 10 } } } } }), signal: AbortSignal.timeout(20000) });
+  const text = await r.text();
+  const line = text.split('\n').find(l => l.startsWith('data:'));
+  const msg = JSON.parse(line ? line.slice(5).trim() : text);
+  if (msg.error) throw new Error('ai search error: ' + (msg.error.message || JSON.stringify(msg.error)));
+  const inner = msg?.result?.content?.[0]?.text;
+  try { return JSON.parse(inner); } catch { return { raw: inner || text }; }
+}
 async function registryRead(route, args = {}) {
   const q = new URLSearchParams();
   for (const k of ['q', 'network', 'limit', 'offset']) if (args[k] !== undefined) q.set(k, String(args[k]));
   const r = await fetch(`${PAYINT}${route}?${q}`, { signal: AbortSignal.timeout(5000) });
   if (!r.ok) throw new Error('registry unavailable: ' + r.status);
   return r.json();
+}
+async function registryPost(route, body) {
+  const r = await fetch(`${PAYINT}${route}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error('registry rejected the registration (' + r.status + '): ' + (j.error || JSON.stringify(j)));
+  return j;
 }
 const REGQ = { q: { type: 'string' }, network: { type: 'string' }, limit: { type: 'integer', minimum: 1, maximum: 100 }, offset: { type: 'integer', minimum: 0 } };
 const LAM = 1e9, VOTE = 'Vote111111111111111111111111111111111111111';
@@ -31,6 +50,8 @@ async function rpc(method, params = [], ttl = 2000) {
   cache.set(key, { v: j.result, exp: Date.now() + ttl }); return j.result;
 }
 const isAddr = s => /^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(s || ''), isSig = s => /^[1-9A-HJ-NP-Za-km-z]{80,90}$/.test(s || '');
+// Read-only JSON-RPC allowlist, identical to the explorer relay (POST /api/rpc) in the OpenAPI spec below.
+const RELAY_METHODS = ['getSlot','getEpochInfo','getRecentPerformanceSamples','getBlock','getBlocks','getBlockTime','getTransaction','getAccountInfo','getBalance','getSignaturesForAddress','getSupply','getVersion','getBlockHeight','getTransactionCount','getHealth','getGenesisHash','getClusterNodes','getSignatureStatuses'];
 const S = (props, req = []) => ({ type: 'object', properties: props, required: req, additionalProperties: false });
 const TOOLS = {
   get_slot: { d: 'Current clawd slot (confirmed).', s: S({}), f: async () => ({ slot: await rpc('getSlot', [{ commitment: 'confirmed' }], 1000) }) },
@@ -62,7 +83,7 @@ const TOOLS = {
     return { kind: 'unknown' }; } },
   faucet_info: { d: 'How the clawd faucet works (limits, proof of work, endpoints). Informational only; does not request funds.', s: S({}), f: async () => {
     let bits = 20; try { bits = (await (await fetch(FAUCET + '/challenge')).json()).bits; } catch {}
-    return { url: FAUCET, amountPerWalletPer12h: 6942, ipCapPer12h: 13884, windowHours: 12, powBits: bits, flow: ['GET /challenge -> {challenge,bits}', 'find nonce so sha256(challenge+":"+nonce) has >= bits leading zero bits (in your browser)', 'POST /airdrop {address,challenge,nonce}'], note: 'Use the faucet web page; this MCP server will not solve PoW or request airdrops.' }; } },
+    return { url: FAUCET, amountPerWalletPer12h: 6942, ipCapPer12h: 13884, windowHours: 12, powBits: bits, flow: ['GET /challenge -> {challenge,bits} (tool: faucet_challenge)', 'find nonce so sha256(challenge+":"+nonce) has >= bits leading zero bits (you solve it; this server never solves PoW)', 'POST /airdrop {address,challenge,nonce} (tool: faucet_claim)'], note: 'Claims forward a caller-solved challenge to the faucet; the faucet web page works too.' }; } },
   get_nft: { d: 'Read a Core NFT account: name, metadata URI, and owner. Does not mint, update, transfer, or burn.', s: S({ address: { type: 'string' } }, ['address']), f: async ({ address }) => assetRead(address, 'nft') },
   get_token: { d: 'Read a fungible token mint (name, symbol, supply) or a token account amount. Does not create or transfer tokens.', s: S({ address: { type: 'string' } }, ['address']), f: async ({ address }) => assetRead(address, 'token') },
   get_agent: { d: 'Read an agent identity account: asset address and bound token mint. Does not register, delegate, revoke, or bind.', s: S({ address: { type: 'string' } }, ['address']), f: async ({ address }) => assetRead(address, 'agent') },
@@ -75,6 +96,29 @@ const TOOLS = {
     programs: PROGRAMS }) },
   list_x402_resources: { d: 'Search the public registry of x402-paid tools and resources (x402 discovery format). Read-only; does not pay or call them.', s: { type: 'object', properties: REGQ, required: [], additionalProperties: false }, f: async (a = {}) => registryRead('/discovery/resources', a) },
   list_x402_facilitators: { d: 'Search the public registry of x402 facilitator endpoints. Read-only.', s: { type: 'object', properties: REGQ, required: [], additionalProperties: false }, f: async (a = {}) => registryRead('/registry/facilitators', a) },
+  list_registry_resources: { d: 'List the raw x402 registry entries for paid resources ({total, items}), without the discovery search layer. Read-only; registering is a public POST to the payments service and is not done here.', s: { type: 'object', properties: REGQ, required: [], additionalProperties: false }, f: async (a = {}) => registryRead('/registry/resources', a) },
+  faucet_challenge: { d: 'Fetch a fresh faucet proof-of-work challenge ({challenge, bits}). Read-only: solving the challenge and claiming are done by the caller against the faucet; this server never solves or claims.', s: S({}), f: async () => {
+    const r = await fetch(FAUCET + '/challenge', { signal: AbortSignal.timeout(10000) });
+    if (!r.ok) throw new Error('faucet unavailable: ' + r.status);
+    const c = await r.json();
+    return { ...c, expiresInSeconds: 600, singleUse: true, claim: 'POST ' + FAUCET + '/airdrop {address, challenge, nonce} once you have a nonce whose sha256(challenge+":"+nonce) has >= bits leading zero bits' }; } },
+  faucet_claim: { w: true, d: 'Claim 6,942 CLAWD from the faucet with a proof-of-work solution YOU solved: forwards {address, challenge, nonce} to the faucet (POST /airdrop) and returns {signature, amount}. This server never solves the proof of work. Limits: 6,942 per wallet and 13,884 per IP per 12h; challenges expire in 10 minutes and are single-use.', s: S({ address: { type: 'string' }, challenge: { type: 'string' }, nonce: { type: 'integer', minimum: 0 } }, ['address', 'challenge', 'nonce']), f: async ({ address, challenge, nonce }) => {
+    if (!isAddr(address)) throw new Error('invalid address');
+    if (typeof challenge !== 'string' || !challenge) throw new Error('challenge required (get one with faucet_challenge)');
+    if (!Number.isInteger(nonce) || nonce < 0) throw new Error('nonce must be a non-negative integer');
+    const r = await fetch(FAUCET + '/airdrop', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ address, challenge, nonce }), signal: AbortSignal.timeout(15000) });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error('faucet rejected the claim (' + r.status + '): ' + (j.error || JSON.stringify(j)));
+    return { ...j, explorer: j.signature ? `${SITE}/tx/${j.signature}` : undefined }; } },
+  register_x402_resource: { w: true, d: 'Register an x402-paid tool or resource in the public registry (POST /registry/resources on the payments service). Listing only; does not move funds. Public limit: 5 registrations per hour per IP.', s: S({ name: { type: 'string' }, url: { type: 'string' }, price: { type: 'string', description: 'base units (lamports)' }, payTo: { type: 'string' }, description: { type: 'string' }, network: { type: 'string', default: 'clawd' }, schemes: { type: 'array', items: { type: 'string', enum: ['exact', 'x402', 'mpp'] } }, asset: { type: 'string', default: 'CLAWD' }, method: { type: 'string', enum: ['GET', 'POST'] }, facilitator: { type: 'string' }, tags: { type: 'array', items: { type: 'string' } }, contact: { type: 'string' } }, ['name', 'url', 'price', 'payTo']), f: async (a) => registryPost('/registry/resources', a) },
+  register_x402_facilitator: { w: true, d: 'Register an x402 facilitator endpoint in the public registry (POST /registry/facilitators on the payments service). Listing only; does not move funds.', s: S({ name: { type: 'string' }, url: { type: 'string' }, description: { type: 'string' }, network: { type: 'string' }, schemes: { type: 'array', items: { type: 'string' } }, feePayer: { type: 'string' } }, ['name', 'url']), f: async (a) => registryPost('/registry/facilitators', a) },
+  rpc_call: { d: 'Call a read-only Solana JSON-RPC method through the same allowlist as the explorer relay (POST /api/rpc): ' + 'getSlot, getEpochInfo, getRecentPerformanceSamples, getBlock, getBlocks, getBlockTime, getTransaction, getAccountInfo, getBalance, getSignaturesForAddress, getSupply, getVersion, getBlockHeight, getTransactionCount, getHealth, getGenesisHash, getClusterNodes, getSignatureStatuses' + '. Write and heavy methods (sendTransaction, simulateTransaction, getProgramAccounts, requestAirdrop, ...) are not exposed here; use the public RPC gateway for those.', s: S({ method: { type: 'string' }, params: { type: 'array' } }, ['method']), f: async ({ method, params = [] }) => {
+    if (!RELAY_METHODS.includes(method)) throw new Error('method not in the read-only relay allowlist: ' + method);
+    if (!Array.isArray(params)) throw new Error('params must be an array');
+    return rpc(method, params); } },
+  knowledge_search: { d: 'Search the Solana Robotics knowledge index (Cloudflare AI Search instance "solanarobots", crawling solanarobotics.org) with a natural-language query. Hybrid vector+keyword retrieval; returns matching chunks. An empty result means the index has not ingested matching content yet. Read-only.', s: S({ query: { type: 'string' }, max_num_results: { type: 'integer', minimum: 1, maximum: 50 } }, ['query']), f: async ({ query, max_num_results }) => {
+    if (typeof query !== 'string' || !query.trim()) throw new Error('query required');
+    return aiSearch(query, max_num_results); } },
 };
 async function assetRead(address, expected) {
   if (!isAddr(address)) throw new Error('invalid address');
@@ -87,9 +131,9 @@ async function assetRead(address, expected) {
 // ---- MCP (streamable HTTP, stateless JSON responses) ----
 async function mcp(msg) {
   const { id, method, params } = msg, ok = result => ({ jsonrpc: '2.0', id, result }), er = (code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
-  if (method === 'initialize') return ok({ protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'clawd-chain', version: '1.0.0' }, instructions: 'Read-only tools for the clawd SVM chain.' });
+  if (method === 'initialize') return ok({ protocolVersion: params?.protocolVersion || '2025-06-18', capabilities: { tools: { listChanged: false } }, serverInfo: { name: 'clawd-chain', version: '1.3.0' }, instructions: 'Tools for the clawd SVM chain: chain and registry reads, a faucet claim forward (caller-solved proof of work only; the server never solves PoW), and x402 registry registration. Also served at ' + APEXMCP + '.' });
   if (method === 'ping') return ok({});
-  if (method === 'tools/list') return ok({ tools: Object.entries(TOOLS).map(([name, t]) => ({ name, description: t.d, inputSchema: t.s, annotations: { readOnlyHint: true, openWorldHint: true } })) });
+  if (method === 'tools/list') return ok({ tools: Object.entries(TOOLS).map(([name, t]) => ({ name, description: t.d, inputSchema: t.s, annotations: t.w ? { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: true } : { readOnlyHint: true, openWorldHint: true } })) });
   if (method === 'tools/call') { const t = TOOLS[params?.name]; if (!t) return er(-32602, 'unknown tool');
     try { const r = await t.f(params.arguments || {}); return ok({ content: [{ type: 'text', text: JSON.stringify(r, null, 2) }], structuredContent: Array.isArray(r) ? { items: r } : r }); }
     catch (e) { return ok({ content: [{ type: 'text', text: 'error: ' + e.message }], isError: true }); } }
@@ -98,7 +142,7 @@ async function mcp(msg) {
 }
 // ---- OpenAPI ----
 const RPC_METHODS = ['getSlot','getEpochInfo','getRecentPerformanceSamples','getBlock','getBlocks','getBlockTime','getTransaction','getAccountInfo','getBalance','getSignaturesForAddress','getSupply','getVersion','getBlockHeight','getTransactionCount','getHealth','getGenesisHash','getClusterNodes','getSignatureStatuses','getLatestBlockhash','sendTransaction','simulateTransaction','getMinimumBalanceForRentExemption','getTokenAccountsByOwner','getPriorityFeeEstimate'];
-const INTRO = `**Clawd Chain** is a Solana-compatible (SVM) test chain running **Agave 4.4.2** with **Alpenglow** consensus (SIMD-0326) active from slot 0, with **CLAWD** as its native token. It is test-grade only: **CLAWD has no monetary value**.
+const INTRO = `**Clawd Chain** is a Solana-compatible (SVM) test chain running **Agave 4.3.2** with **Alpenglow** consensus (SIMD-0326) active from slot 0, with **CLAWD** as its native token. It is test-grade only: **CLAWD has no monetary value**.
 
 It runs on a dedicated **Hetzner server in Helsinki** (12 cores, 24 GB RAM, about 450 GB disk) behind Caddy with automatic HTTPS.
 
@@ -110,7 +154,7 @@ It runs on a dedicated **Hetzner server in Helsinki** (12 cores, 24 GB RAM, abou
 | RPC gateway (HTTP + WebSocket) | [rpc.clawdchain.trade](${PUBRPC}) |
 | Faucet | [faucet.clawdchain.trade](${FAUCET}) |
 | API docs (this page) | [api.clawdchain.trade](https://api.clawdchain.trade) · [openapi.json](https://api.clawdchain.trade/openapi.json) · [llms.txt](https://api.clawdchain.trade/llms.txt) |
-| MCP server (read-only, streamable HTTP) | [mcp.clawdchain.trade/mcp](${MCPURL}) |
+| MCP server (read-only, streamable HTTP) | [clawdchain.trade/mcp](${APEXMCP}) · [mcp.clawdchain.trade/mcp](${MCPURL}) |
 | x402 payments facilitator ✅ live | [payments.clawdchain.trade](${PAYURL}) |
 | Mint page ✅ live | [mint.clawdchain.trade](${MINTURL}) |
 
@@ -162,8 +206,8 @@ const DOCS = `<!doctype html><html><head><meta charset="utf-8"><title>clawd chai
 <nav><a class="brand" href="${SITE}/"><img src="${SITE}/logo.svg" width="28" height="28" alt=""> clawd</a><a href="${SITE}/">Home</a><a href="${SITE}/explorer">Explorer</a><a class="hot" href="${EXPLORER}/launchpad">Launchpad</a><a href="${SITE}/readme">Wallet</a><a href="${FAUCET}">Faucet</a><a href="${PAYURL}">Payments</a><a href="${MINTURL}">Mint</a><a class="on" href="https://api.clawdchain.trade">API</a><a href="https://github.com/Solizardking/clawd-chain">GitHub</a></nav>
 <script id="api-reference" data-url="/openapi.json"></script><script>document.getElementById('api-reference').dataset.configuration=JSON.stringify({theme:'purple',darkMode:true,metaData:{title:'clawd chain API'}})</script>
 <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script></body></html>`;
-const LLMS = () => `# clawd chain\n\n> Public Solana-compatible (SVM) test chain. Native coin CLAWD (9 decimals, no monetary value).\n\n- Site: ${SITE}\n- Explorer: ${SITE}/explorer\n- RPC (JSON-RPC + WebSocket): ${PUBRPC}\n- Faucet: ${FAUCET} (6,942 CLAWD per wallet every 12h, browser proof of work)\n- API docs: https://api.clawdchain.trade (OpenAPI: https://api.clawdchain.trade/openapi.json)\n- MCP (streamable HTTP, read-only): ${MCPURL}\n- Explorer (subdomain): ${EXPLORER}\n- x402 payments facilitator: ${PAYURL} (schemes exact, x402, mpp; network clawd)\n- x402 registry: ${PAYURL}/registry (POST /registry/resources, POST /registry/facilitators; discovery ${PAYURL}/discovery/resources)\n- Mint page: ${MINTURL}\n- Far demo: ${SITE}/far (in-memory named accounts, scoped keys, two shards, net-zero intents, CLAWD credits for model work; FIPS 204 ML-DSA-65; does not spend Agave CLAWD)\n- Source: ${SOURCE}\n\n## MCP tools\n${Object.entries(TOOLS).map(([n, t]) => `- ${n}: ${t.d}`).join('\n')}\n\n## Programs\n${Object.entries(PROGRAMS).map(([name, id]) => `- ${name}: ${id}`).join('\n')}\n\n## Notes\n- Public RPC is rate limited (~40 req/10s per IP); getProgramAccounts, getLargestAccounts, requestAirdrop disabled.\n- Core NFTs, fungible tokens (Token-2022), agents, and x402 payments are read here. MCP does not solve faucet proof of work, airdrop, or sign transfers.\n- Metaplex Core, Candy Machine, Candy Guard, Agent Identity, Agent Tools, Genesis, and Token Metadata load with the validator. SPL Token and Token-2022 are built in.\n`;
-const WELL = () => ({ name: 'clawd-chain', description: 'Read-only tools for the clawd SVM chain', version: '1.0.0', transport: { type: 'streamable-http', url: MCPURL }, endpoints: { mcp: MCPURL }, tools: Object.keys(TOOLS), docs: 'https://api.clawdchain.trade', llms: 'https://api.clawdchain.trade/llms.txt' });
+const LLMS = () => `# clawd chain\n\n> Public Solana-compatible (SVM) test chain. Native coin CLAWD (9 decimals, no monetary value).\n\n- Site: ${SITE}\n- Explorer: ${SITE}/explorer\n- RPC (JSON-RPC + WebSocket): ${PUBRPC}\n- Faucet: ${FAUCET} (6,942 CLAWD per wallet every 12h, browser proof of work)\n- API docs: https://api.clawdchain.trade (OpenAPI: https://api.clawdchain.trade/openapi.json)\n- MCP (streamable HTTP): ${MCPURL} · also at ${APEXMCP}\n- Explorer (subdomain): ${EXPLORER}\n- x402 payments facilitator: ${PAYURL} (schemes exact, x402, mpp; network clawd)\n- x402 registry: ${PAYURL}/registry (POST /registry/resources, POST /registry/facilitators; discovery ${PAYURL}/discovery/resources)\n- Mint page: ${MINTURL}\n- Far demo: ${SITE}/far (in-memory named accounts, scoped keys, two shards, net-zero intents, CLAWD credits for model work; FIPS 204 ML-DSA-65; does not spend Agave CLAWD)\n- Source: ${SOURCE}\n\n## MCP tools\n${Object.entries(TOOLS).map(([n, t]) => `- ${n}: ${t.d}`).join('\n')}\n\n## Programs\n${Object.entries(PROGRAMS).map(([name, id]) => `- ${name}: ${id}`).join('\n')}\n\n## Notes\n- Public RPC is rate limited (~40 req/10s per IP); getProgramAccounts, getLargestAccounts, requestAirdrop disabled.\n- Core NFTs, fungible tokens (Token-2022), agents, and x402 payments are read here. The MCP server never solves faucet proof of work and never signs transfers; faucet_claim forwards a caller-solved challenge to the faucet, and the register tools perform the public x402 registry writes.\n- Metaplex Core, Candy Machine, Candy Guard, Agent Identity, Agent Tools, Genesis, and Token Metadata load with the validator. SPL Token and Token-2022 are built in.\n`;
+const WELL = () => ({ name: 'clawd-chain', description: 'Tools for the clawd SVM chain: reads, a faucet claim forward (caller-solved PoW), and x402 registry writes', version: '1.3.0', transport: { type: 'streamable-http', url: MCPURL }, endpoints: { mcp: MCPURL, apex: APEXMCP }, tools: Object.keys(TOOLS), docs: 'https://api.clawdchain.trade', llms: 'https://api.clawdchain.trade/llms.txt' });
 const ipOf = r => (r.headers['x-forwarded-for'] || r.socket.remoteAddress || '').split(',')[0].trim();
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-headers': 'content-type,mcp-session-id,mcp-protocol-version,accept,authorization', 'access-control-allow-methods': 'GET,POST,DELETE,OPTIONS', 'access-control-expose-headers': 'mcp-session-id' };
 const send = (res, code, body, type = 'application/json') => { res.writeHead(code, { ...CORS, 'content-type': type }); res.end(typeof body === 'string' ? body : JSON.stringify(body, null, 2)); };

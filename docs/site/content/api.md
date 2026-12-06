@@ -21,10 +21,10 @@ Generated from the spec. URLs use each route's server.
 |---|---|---|
 | `GET` | `https://api.clawdchain.trade/health` | `ok` |
 | `GET` | `https://api.clawdchain.trade/llms.txt` | LLM summary |
-| `GET` | `https://api.clawdchain.trade/.well-known/mcp.json` | MCP manifest (15 tools) |
+| `GET` | `https://api.clawdchain.trade/.well-known/mcp.json` | MCP manifest (22 tools) |
 | `GET` | `https://api.clawdchain.trade/nft` · `/token` · `/agent` | Lookup description and program id |
 | `GET` | `https://api.clawdchain.trade/payments` | Same body as `/x402` |
-| `POST` | `https://mcp.clawdchain.trade/mcp` | MCP JSON-RPC ([MCP](mcp)) |
+| `POST` | `https://clawdchain.trade/mcp` · `https://mcp.clawdchain.trade/mcp` | MCP JSON-RPC ([MCP](mcp)) |
 | `GET` | `https://faucet.clawdchain.trade/quota?address=` · `/balance` · `/recent` · `/stream` · `/health` | [Faucet](faucet) |
 | `GET` | `https://payments.clawdchain.trade/supported` · `/health` · `/discovery/facilitators` · `/registry` | [Payments](payments) |
 | `POST` | `https://payments.clawdchain.trade/verify` · `/settle` | [Payments](payments) |

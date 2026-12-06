@@ -1,0 +1,33 @@
+# Apex MCP routing for clawdchain.trade — apply on the Hetzner host.
+#
+# The api service (api/server.js) already answers POST /mcp and
+# /.well-known/mcp.json on any Host; it is published on the host as
+# 127.0.0.1:9902 (see docker-compose.yml, service "api"). The apex site
+# block only needs to hand those two paths to it. Everything else on the
+# apex stays exactly as it is.
+#
+# Add these handle blocks INSIDE the existing `clawdchain.trade { ... }`
+# site block in the host Caddyfile, then:
+#   caddy validate --config /etc/caddy/Caddyfile
+#   systemctl reload caddy
+# Verify afterwards:
+#   curl -s https://clawdchain.trade/mcp -H 'content-type: application/json' \
+#     -H 'accept: application/json' \
+#     -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+#   curl -s https://clawdchain.trade/.well-known/mcp.json
+
+	handle /mcp {
+		reverse_proxy 127.0.0.1:9902
+	}
+
+	handle /mcp/* {
+		reverse_proxy 127.0.0.1:9902
+	}
+
+	handle /.well-known/mcp.json {
+		reverse_proxy 127.0.0.1:9902
+	}
+
+	handle /.well-known/mcp {
+		reverse_proxy 127.0.0.1:9902
+	}

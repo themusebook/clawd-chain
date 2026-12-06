@@ -20,27 +20,27 @@
 <h2 id="api">API <a class="anchor" href="#api">#</a></h2>
 <div class="table"><table><thead><tr><th>Method</th><th>Path</th><th>Returns</th></tr></thead><tbody><tr><td><code>GET</code></td><td><code>/api/stats</code></td><td>Program, pool, vault, TVL, leaves, nullifiers, caps</td></tr><tr><td><code>GET</code></td><td><code>/api/commitments?from=0</code></td><td>Note commitments and encrypted notes</td></tr><tr><td><code>GET</code></td><td><code>/api/nullifiers</code></td><td>Spent nullifiers</td></tr><tr><td><code>GET</code></td><td><code>/api/txs</code></td><td>Pool transactions</td></tr><tr><td><code>GET</code></td><td><code>/api/relayer</code></td><td>Relayer address, minimum fee, balance</td></tr><tr><td><code>POST</code></td><td><code>/api/relay</code></td><td>Submit a withdrawal through the relayer</td></tr><tr><td><code>GET</code></td><td><code>/llms.txt</code></td><td>Summary for agents</td></tr></tbody></table></div>
 <pre><code class="lang-json">{
-    &quot;program&quot;: &quot;2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH&quot;,
-    &quot;pool&quot;: &quot;8sYcUX4s6ebibjdyaNYSKjmqvtT3yGJpBree67uSFcau&quot;,
-    &quot;vault&quot;: &quot;2G4rRLdMDRuXnKK7HAQW4jPajnuBsw6y9juCDwXNNogA&quot;,
-    &quot;tvlClawd&quot;: 10,
-    &quot;leaves&quot;: 8,
-    &quot;nullifiers&quot;: 8,
-    &quot;txCounts&quot;: {
-        &quot;deposit&quot;: 3,
-        &quot;withdraw&quot;: 1
-    },
-    &quot;indexedAt&quot;: 1796577891453,
-    &quot;supabase&quot;: &quot;off&quot;,
-    &quot;caps&quot;: {
-        &quot;perDepositClawd&quot;: 100,
-        &quot;tvlClawd&quot;: 10000
-    }
+  &quot;program&quot;: &quot;2AMyS5oLqvh2j4We5EUe9cHryd2vrCuVSdZtsZrP2PVH&quot;,
+  &quot;pool&quot;: &quot;8sYcUX4s6ebibjdyaNYSKjmqvtT3yGJpBree67uSFcau&quot;,
+  &quot;vault&quot;: &quot;2G4rRLdMDRuXnKK7HAQW4jPajnuBsw6y9juCDwXNNogA&quot;,
+  &quot;tvlClawd&quot;: 10,
+  &quot;leaves&quot;: 8,
+  &quot;nullifiers&quot;: 8,
+  &quot;txCounts&quot;: {
+    &quot;deposit&quot;: 3,
+    &quot;withdraw&quot;: 1
+  },
+  &quot;indexedAt&quot;: 1796596131487,
+  &quot;supabase&quot;: &quot;off&quot;,
+  &quot;caps&quot;: {
+    &quot;perDepositClawd&quot;: 100,
+    &quot;tvlClawd&quot;: 10000
+  }
 }</code></pre>
 <pre><code class="lang-json">{
-    &quot;relayer&quot;: &quot;46cvxos8nCtwXFaEdivWs6QMpPMUTdyDTfx4FmbdDVCy&quot;,
-    &quot;minFeeLamports&quot;: 10000000,
-    &quot;balance&quot;: 4674906600
+  &quot;relayer&quot;: &quot;46cvxos8nCtwXFaEdivWs6QMpPMUTdyDTfx4FmbdDVCy&quot;,
+  &quot;minFeeLamports&quot;: 10000000,
+  &quot;balance&quot;: 4674906600
 }</code></pre>
 <p>The old pool was reset; 1.99 test CLAWD left in it stays stuck (wallet README).</p></article>
 <div class="pn"><a href="payments">← Payments (x402)</a><a href="mint">Public mint →</a></div>

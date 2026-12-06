@@ -64,8 +64,27 @@ test('openapi and mcp name NFT, token, agent, and x402 without a signer', async 
     const tools = (await listed.json()).result.tools;
     const names = tools.map(tool => tool.name);
     for (const name of ['get_nft', 'get_token', 'get_agent', 'payment_info']) assert.ok(names.includes(name), name);
+    for (const name of ['faucet_challenge', 'rpc_call', 'list_registry_resources']) assert.ok(names.includes(name), name);
+    for (const name of ['knowledge_search']) assert.ok(names.includes(name), name);
+    for (const name of ['faucet_claim', 'register_x402_resource', 'register_x402_facilitator']) assert.ok(names.includes(name), name);
+    assert.equal(names.length, 22);
     assert.equal(names.some(name => /airdrop|solve|pow/i.test(name)), false);
-    assert.equal(tools.every(tool => tool.annotations.readOnlyHint === true), true);
+    const writeTools = tools.filter(tool => tool.annotations.readOnlyHint === false).map(tool => tool.name).sort();
+    assert.deepEqual(writeTools, ['faucet_claim', 'register_x402_facilitator', 'register_x402_resource']);
+    const badClaim = await fetch(`${base}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'faucet_claim', arguments: { address: 'not-an-address', challenge: 'x', nonce: 0 } } }),
+    });
+    assert.equal((await badClaim.json()).result.isError, true);
+    const blocked = await fetch(`${base}/mcp`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', accept: 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'rpc_call', arguments: { method: 'sendTransaction', params: [] } } }),
+    });
+    const blockedBody = await blocked.json();
+    assert.equal(blockedBody.result.isError, true);
+    assert.match(blockedBody.result.content[0].text, /allowlist/);
     const pay = await (await fetch(`${base}/x402`)).json();
     assert.equal(pay.network, 'clawd');
     assert.ok(pay.schemes.includes('x402'));
