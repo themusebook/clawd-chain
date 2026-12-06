@@ -31,7 +31,7 @@ Nothing has been submitted. This is what the owner needs to do, in order.
 | Project goals / description | NETWORK-LISTING.md sections 1 and 2 |
 | Network details | NETWORK-LISTING.md section 3 and [network.json](network.json) |
 | Unique aspects | sections 4 (Alpenglow), 5 (PQ key registry), 7 (ecosystem) |
-| Documentation links | https://clawdchain.trade, https://clawdchain.trade/alpenglow, https://clawdchain.trade/sdk, https://api.clawdchain.trade, https://github.com/Solizardking/clawd-chain, [ONBOARDING.md](ONBOARDING.md) |
+| Documentation links | https://clawdchain.trade, https://clawdchain.trade/alpenglow, https://clawdchain.trade/sdk, https://api.clawdchain.trade, https://github.com/themusebook/clawd-chain, [ONBOARDING.md](ONBOARDING.md) |
 | Logos | `logos/clawd-chain-icon-1024.png`, `-512`, `-256`, `-128`, `-64`, `-32`, `clawd-chain-icon.svg`, `clawd-chain-mark.svg` |
 | Token metadata | [token/clawd.token.json](token/clawd.token.json) |
 | Risks | NETWORK-LISTING.md section 9 |

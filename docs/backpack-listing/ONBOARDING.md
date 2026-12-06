@@ -88,4 +88,4 @@ bash docs/backpack-listing/verify-rpc.sh
 
 Safety: CLAWD on this chain is a test coin. The Solana mainnet `$CLAWD` community token is a different asset and cannot be moved here. Nobody from the project will ask for your recovery phrase.
 
-Support: open an issue at https://github.com/Solizardking/clawd-chain/issues or a request at https://request.clawdchain.trade.
+Support: open an issue at https://github.com/themusebook/clawd-chain/issues or a request at https://request.clawdchain.trade.

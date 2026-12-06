@@ -10,7 +10,7 @@
   "wrappedMint": "So11111111111111111111111111111111111111112",
   "description": "Native test coin of Clawd Chain, a public SVM test network running Alpenglow. No monetary value.",
   "logoURI": "https://clawdchain.trade/logo.svg",
-  "logoURIAfterMerge": "https://raw.githubusercontent.com/Solizardking/clawd-chain/main/docs/backpack-listing/logos/clawd-chain-icon-512.png",
+  "logoURIAfterMerge": "https://raw.githubusercontent.com/themusebook/clawd-chain/main/docs/backpack-listing/logos/clawd-chain-icon-512.png",
   "website": "https://clawdchain.trade",
   "explorer": "https://explorer.clawdchain.trade",
   "faucet": "https://faucet.clawdchain.trade",

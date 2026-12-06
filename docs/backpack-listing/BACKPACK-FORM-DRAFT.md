@@ -100,7 +100,7 @@ Apps to list in Explore (all live and answering on 2026-12-06): Explorer https:/
 | A private research project named in your v2 draft | Removed | Not public and not deployed; never linked |
 | "Anchor-compatible runtime for program testing" (v2) | "In development" only | Your instruction: no details yet. The old Anchor-compatible runtime text is not repeated |
 | `clawdcompute.us/pq` link | Removed | The page is a different project's (Clawd Compute) registry page, not Clawd Chain |
-| Links to Lean Solana client, Son of Anton, `Solizardking/clawd-chain` | Removed | Only `themusebook/clawd-chain` and `Solizardking/clawd-chain-sdk` are linked. The Lean 4 registry model is mentioned because it ships in the SDK |
+| Links to Lean Solana client, Son of Anton, `themusebook/clawd-chain` | Removed | Only `themusebook/clawd-chain` and `Solizardking/clawd-chain-sdk` are linked. The Lean 4 registry model is mentioned because it ships in the SDK |
 | `docs/chain-metadata.json` | Kept | File exists in `themusebook/clawd-chain` main; `https://clawdchain.trade/chain-metadata.json` returns 404, so the GitHub link is used |
 | `https://clawdchain.trade/docs` | Not linked | Returns 404; `/sdk` is used |
 | Percolator "perps and insurance pools" | Kept as "perpetual markets" | Public site page answers; no bounty or other private detail included |

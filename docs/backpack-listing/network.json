@@ -59,7 +59,7 @@
     "llms": "https://clawdchain.trade/llms.txt"
   },
   "website": "https://clawdchain.trade",
-  "source": "https://github.com/Solizardking/clawd-chain",
+  "source": "https://github.com/themusebook/clawd-chain",
   "sdk": "https://github.com/Solizardking/clawd-chain-sdk",
   "walletExtension": {
     "name": "Clawd Chain Wallet",

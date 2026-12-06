@@ -37,7 +37,7 @@ Mission from the repo: **Educate · Onboard · Entertain.** A real chain, with r
 | Faucet | https://faucet.clawdchain.trade, 20-bit browser proof of work | live. Amount: **6,942 CLAWD per wallet per 12 h** (live page; SDK constant `FAUCET_PAYOUT_LAMPORTS`; the faucet wallet balance fell by exactly two payouts between two checks). Older docs differ, see section 12 |
 | API / OpenAPI | https://api.clawdchain.trade, `/openapi.json` | live, 200 |
 | Read-only MCP | https://mcp.clawdchain.trade/mcp (13 documented tools, more for x402) | live `tools/call` works |
-| Site / source | https://clawdchain.trade · https://github.com/Solizardking/clawd-chain | |
+| Site / source | https://clawdchain.trade · https://github.com/themusebook/clawd-chain | |
 | Operations | Production validator on a dedicated Hetzner host; Railway runs the API service | README |
 | Gossip entrypoint | `95.216.154.157:8000` | README, `getClusterNodes` |
 
@@ -166,7 +166,7 @@ Mascot: Clawd. Icons at 1024/512/256/128/64/32 px plus the vector mark are in [l
 
 | Item | Value |
 |---|---|
-| GitHub | https://github.com/Solizardking/clawd-chain |
+| GitHub | https://github.com/themusebook/clawd-chain |
 | Feature requests | https://request.clawdchain.trade |
 | X | https://x.com/clawddevs (from the owner's profile; the site does not link it) |
 | Discord, Telegram, support email | none found in the repo or on the site. **to verify** |
