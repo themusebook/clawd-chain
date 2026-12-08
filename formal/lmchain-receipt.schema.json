@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "genesis",
+    "programId",
+    "programData",
+    "deploymentSlot",
+    "binarySha256",
+    "sourceCommit",
+    "compilerCommit",
+    "claims"
+  ],
+  "properties": {
+    "genesis": {
+      "type": "string",
+      "minLength": 1
+    },
+    "programId": {
+      "type": "string",
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+    },
+    "programData": {
+      "type": "string",
+      "pattern": "^[1-9A-HJ-NP-Za-km-z]{32,44}$"
+    },
+    "deploymentSlot": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]*)$"
+    },
+    "binarySha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "sourceCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "compilerCommit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "status",
+          "assumptions"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "source-theorem",
+              "bytecode-refinement",
+              "cpi-model",
+              "differential-test",
+              "deployed-byte-match"
+            ]
+          },
+          "status": {
+            "enum": [
+              "unchecked",
+              "passed",
+              "failed",
+              "unsupported"
+            ]
+          },
+          "assumptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidenceSha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      }
+    }
+  }
+}
