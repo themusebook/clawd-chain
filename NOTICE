@@ -1,0 +1,19 @@
+LeanChain by Solana Clawd
+Copyright 2026 Solana Clawd
+
+This product includes software developed by the LeanChain by Solana Clawd
+project and its contributors.
+
+Third-party software included in or used with this product remains the
+property of its respective copyright holders and is licensed under its
+respective terms. In particular:
+
+- Solana SDK components are Copyright Anza Technology, Inc. and Solana
+  contributors, licensed under the Apache License, Version 2.0.
+- lean-svm components are Copyright Anatoly Yakovenko and contributors,
+  licensed under the Apache License, Version 2.0.
+- Lean Solana Kit components are Copyright 2026 MidTermDev and contributors,
+  licensed under the Apache License, Version 2.0.
+
+See COPYRIGHT.md for the project's copyright statement and LICENSE for the
+Apache License, Version 2.0 text.
