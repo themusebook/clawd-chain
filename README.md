@@ -8,6 +8,10 @@ Metaplex Core, Core Candy Machine and Core Candy Guard are preloaded (cloned fro
 
 > Test/dev-grade network: one validator, no bridge, tokens have no monetary value. State may be reset.
 
+## LeanChain by Solana Clawd
+
+**Don't just execute. Prove.** LeanChain is the experimental formal verification layer for Clawd Chain: a read-only program inspection client, a proposed Lean-powered verifier and prover, and Block-0 Guard, a proposed batch-allocation token launch protocol. See [LeanChain](formal/LEANCHAIN.md) for implementation status and security boundaries. Clawd Chain remains the underlying independent SVM test network; no genesis, token, or protocol identity changes are implied.
+
 ## The story: forking Solana with SVMKit
 
 Solana's execution layer — the Solana Virtual Machine — is not welded to Solana the network. [SVMKit](https://github.com/abklabs/svmkit), by ABK Labs, is the operational toolchain built on that fact: a suite for building, maintaining, and operating SVM blockchains, with genesis configuration, fast cluster deployment, network management, and RPC + wallet integration. Its ethos is the whole point: **fork, customize, and contribute.**
