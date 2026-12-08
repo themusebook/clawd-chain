@@ -1,4 +1,6 @@
-# LMChain client
+# LeanChain Client — by Solana Clawd
+
+LeanChain is the formal verification initiative for Clawd Chain. The existing `lmchain-*` filenames are retained for compatibility.
 
 Node 20+: node formal/lmchain-client.cjs PROGRAM_ID
 
